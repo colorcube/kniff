@@ -1,0 +1,364 @@
+# cs translation of kniff (image).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 11:23+0100\n"
+"PO-Revision-Date: 2026-11-22 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: kniff-image-cli
+msgid "Image tools"
+msgstr "Nástroje pro obrázky"
+
+#: kniff-image-cli
+msgid "Resize image"
+msgstr "Změnit velikost obrázku"
+
+#: kniff-image-cli
+msgid "Compress image"
+msgstr "Komprimovat obrázek"
+
+#: kniff-image-cli
+msgid "Convert image"
+msgstr "Převést obrázek"
+
+#: kniff-image-cli
+msgid "Rotate image"
+msgstr "Otočit obrázek"
+
+#: kniff-image-cli
+msgid "Image metadata"
+msgstr "Metadata obrázku"
+
+#: kniff-image-cli
+msgid "Resize to 800 px"
+msgstr "Změnit velikost na 800 px"
+
+#: kniff-image-cli
+msgid "Resize to 1280 px"
+msgstr "Změnit velikost na 1280 px"
+
+#: kniff-image-cli
+msgid "Resize to 1920 px"
+msgstr "Změnit velikost na 1920 px"
+
+#: kniff-image-cli
+msgid "Resize to 50 %"
+msgstr "Změnit velikost na 50 %"
+
+#: kniff-image-cli
+msgid "Resize for sharing (1600 px, no metadata)"
+msgstr "Změnit velikost pro sdílení (1600 px, bez metadat)"
+
+#: kniff-image-cli
+msgid "Resize for social media (1200 × 630)"
+msgstr "Změnit velikost pro sociální sítě (1200 × 630)"
+
+#: kniff-image-cli
+msgid "Compress: high quality (90)"
+msgstr "Komprimovat: vysoká kvalita (90)"
+
+#: kniff-image-cli
+msgid "Compress: medium quality (80)"
+msgstr "Komprimovat: střední kvalita (80)"
+
+#: kniff-image-cli
+msgid "Compress: small file (70)"
+msgstr "Komprimovat: malý soubor (70)"
+
+#: kniff-image-cli
+msgid "Optimise for web"
+msgstr "Optimalizovat pro web"
+
+#: kniff-image-cli
+msgid "Convert to JPEG"
+msgstr "Převést do JPEG"
+
+#: kniff-image-cli
+msgid "Convert to PNG"
+msgstr "Převést do PNG"
+
+#: kniff-image-cli
+msgid "Convert to WebP"
+msgstr "Převést do WebP"
+
+#: kniff-image-cli
+msgid "Convert to AVIF"
+msgstr "Převést do AVIF"
+
+#: kniff-image-cli
+msgid "Rotate 90° clockwise"
+msgstr "Otočit o 90° po směru hodinových ručiček"
+
+#: kniff-image-cli
+msgid "Rotate 90° counter-clockwise"
+msgstr "Otočit o 90° proti směru hodinových ručiček"
+
+#: kniff-image-cli
+msgid "Rotate 180°"
+msgstr "Otočit o 180°"
+
+#: kniff-image-cli
+msgid "Mirror horizontally"
+msgstr "Zrcadlit vodorovně"
+
+#: kniff-image-cli
+msgid "Mirror vertically"
+msgstr "Zrcadlit svisle"
+
+#: kniff-image-cli
+msgid "Straighten using Exif orientation"
+msgstr "Narovnat podle orientace Exif"
+
+#: kniff-image-cli
+msgid "Remove all metadata"
+msgstr "Odstranit všechna metadata"
+
+#: kniff-image-cli
+msgid "Resize…"
+msgstr "Změnit velikost…"
+
+#: kniff-image-cli
+msgid "Compress…"
+msgstr "Komprimovat…"
+
+#: kniff-image-cli
+msgid "Convert to…"
+msgstr "Převést do…"
+
+#: kniff-image-cli
+msgid "Settings…"
+msgstr "Nastavení…"
+
+#: kniff-image-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Již dobře komprimováno — výsledek by nebyl menší"
+
+#: qt-shell/image/PresetForm.cpp:40
+msgid "Preset"
+msgstr "Předvolba"
+
+#: qt-shell/image/PresetForm.cpp:49
+msgid "Show in the context menu"
+msgstr "Zobrazit v kontextové nabídce"
+
+#: qt-shell/image/PresetForm.cpp:61
+msgid "Name:"
+msgstr "Název:"
+
+#: qt-shell/image/PresetForm.cpp:62
+msgid "Icon:"
+msgstr "Ikona:"
+
+#: qt-shell/image/PresetForm.cpp:63
+msgid "Group:"
+msgstr "Skupina:"
+
+#: qt-shell/image/PresetForm.cpp:73
+msgid "Image"
+msgstr "Obrázek"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Fill and crop"
+msgstr "Vyplnit a oříznout"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Fit inside"
+msgstr "Přizpůsobit dovnitř"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Longer side"
+msgstr "Delší strana"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Percent"
+msgstr "Procenta"
+
+#: qt-shell/image/PresetForm.cpp:76 qt-shell/image/PresetForm.cpp:89
+msgid "Unchanged"
+msgstr "Beze změny"
+
+#: qt-shell/image/PresetForm.cpp:87
+msgid "Enlarge smaller images"
+msgstr "Zvětšit menší obrázky"
+
+#: qt-shell/image/PresetForm.cpp:91
+msgid "Size:"
+msgstr "Velikost:"
+
+#: qt-shell/image/PresetForm.cpp:94
+msgid "Rotate:"
+msgstr "Otočit:"
+
+#: qt-shell/image/PresetForm.cpp:98
+msgid "File"
+msgstr "Soubor"
+
+#: qt-shell/image/PresetForm.cpp:101
+msgid "Keep format"
+msgstr "Zachovat formát"
+
+#: qt-shell/image/PresetForm.cpp:102
+msgid "Quality:"
+msgstr "Kvalita:"
+
+#: qt-shell/image/PresetForm.cpp:110
+msgid "Progressive JPEG"
+msgstr "Progresivní JPEG"
+
+#: qt-shell/image/PresetForm.cpp:111
+msgid "Remove metadata (Exif, GPS, XMP, comments)"
+msgstr "Odstranit metadata (Exif, GPS, XMP, komentáře)"
+
+#: qt-shell/image/PresetForm.cpp:112
+msgid "Keep colour profile"
+msgstr "Zachovat barevný profil"
+
+#: qt-shell/image/PresetForm.cpp:113
+msgid "Format:"
+msgstr "Formát:"
+
+#: qt-shell/image/PresetForm.cpp:121
+msgid "Save as"
+msgstr "Uložit jako"
+
+#: qt-shell/image/PresetForm.cpp:126
+msgid "(same folder)"
+msgstr "(stejná složka)"
+
+#: qt-shell/image/PresetForm.cpp:127
+msgid "Overwrite existing files, including the original"
+msgstr "Přepsat existující soubory včetně originálu"
+
+#: qt-shell/image/PresetForm.cpp:128
+msgid "Name suffix:"
+msgstr "Přípona názvu:"
+
+#: qt-shell/image/PresetForm.cpp:129
+msgid "Subfolder:"
+msgstr "Podsložka:"
+
+#: qt-shell/image/SettingsDialog.cpp:32
+msgid "Image tools – Settings"
+msgstr "Nástroje pro obrázky – Nastavení"
+
+#: qt-shell/image/SettingsDialog.cpp:40
+msgid "Add"
+msgstr "Přidat"
+
+#: qt-shell/image/SettingsDialog.cpp:41
+msgid "Remove"
+msgstr "Odstranit"
+
+#: qt-shell/image/SettingsDialog.cpp:48
+msgid "Move up"
+msgstr "Posunout nahoru"
+
+#: qt-shell/image/SettingsDialog.cpp:49
+msgid "Move down"
+msgstr "Posunout dolů"
+
+#: qt-shell/image/SettingsDialog.cpp:75
+msgid "One “Image tools” submenu"
+msgstr "Jedna podnabídka „Nástroje pro obrázky“"
+
+#: qt-shell/image/SettingsDialog.cpp:76
+msgid "One submenu per task"
+msgstr "Jedna podnabídka pro každou úlohu"
+
+#: qt-shell/image/SettingsDialog.cpp:77
+msgid "All entries directly in the context menu"
+msgstr "Všechny položky přímo v kontextové nabídce"
+
+#: qt-shell/image/SettingsDialog.cpp:78
+msgid "Use the last option if the submenus do not appear (Plasma 6.7, KDE bug 524239)."
+msgstr "Pokud se podnabídky nezobrazují, použijte poslední možnost (Plasma 6.7, chyba KDE 524239)."
+
+#: qt-shell/image/SettingsDialog.cpp:79
+msgid "Show at the top level of the context menu (not under “Actions”)"
+msgstr "Zobrazit v nejvyšší úrovni kontextové nabídky (ne v „Akce“)"
+
+#: qt-shell/image/SettingsDialog.cpp:81
+msgid "Context menu:"
+msgstr "Kontextová nabídka:"
+
+#: qt-shell/image/SettingsDialog.cpp:85
+msgid "Save"
+msgstr "Uložit"
+
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: qt-shell/image/SettingsDialog.cpp:87
+msgid "Restore defaults"
+msgstr "Obnovit výchozí"
+
+#: qt-shell/image/SettingsDialog.cpp:228
+#, c++-format
+msgid "Copy of {0}"
+msgstr "Kopie {0}"
+
+#: qt-shell/image/SettingsDialog.cpp:228
+msgid "New preset"
+msgstr "Nová předvolba"
+
+#: qt-shell/image/SettingsDialog.cpp:267
+msgid "Replace all presets with the built-in defaults?"
+msgstr "Nahradit všechny předvolby vestavěnými výchozími?"
+
+#: qt-shell/image/SettingsDialog.cpp:285
+#, c++-format
+msgid ""
+"The presets could not be saved:\n"
+"{0}"
+msgstr ""
+"Předvolby nelze uložit:\n"
+"{0}"
+
+#: qt-shell/image/main.cpp:71
+#, c++-format
+msgid "Process {0} files"
+msgstr "Zpracovat soubory: {0}"
+
+#: qt-shell/image/main.cpp:98
+msgid "Resize, compress, convert and rotate images, remove metadata."
+msgstr "Změna velikosti, komprese, převod a otáčení obrázků, odstranění metadat."
+
+#: qt-shell/image/main.cpp:101
+msgid "Run the preset with this id."
+msgstr "Spustit předvolbu s tímto ID."
+
+#: qt-shell/image/main.cpp:102
+msgid "Ask for the options of this submenu, then run."
+msgstr "Zeptat se na volby této podnabídky a poté spustit."
+
+#: qt-shell/image/main.cpp:103
+msgid "Open the preset editor at this submenu."
+msgstr "Otevřít editor předvoleb u této podnabídky."
+
+#: qt-shell/image/main.cpp:105
+msgid "Images to process."
+msgstr "Obrázky ke zpracování."
+
+#: qt-shell/image/main.cpp:117
+msgid "No images selected."
+msgstr "Nejsou vybrány žádné obrázky."
+
+#: qt-shell/image/main.cpp:139
+#, c++-format
+msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
+msgstr "Předvolba „{0}“ již neexistuje. Otevřete nastavení a aktualizujte kontextovou nabídku."
+
+#: qt-shell/image/main.cpp:153
+msgid "The preset is invalid."
+msgstr "Předvolba je neplatná."

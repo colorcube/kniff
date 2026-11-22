@@ -1,0 +1,74 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the kniff package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 11:23+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: qt-shell/common/BatchSession.cpp:65
+#, c++-format
+msgid "Processing {0} files…"
+msgstr ""
+
+#: qt-shell/common/BatchSession.cpp:71
+msgid "Cancel"
+msgstr ""
+
+#: qt-shell/common/BatchSession.cpp:75
+msgid "Cancelling…"
+msgstr ""
+
+#: qt-shell/common/BatchSession.cpp:91
+#, c++-format
+msgid "{0} of {1}: {2}"
+msgstr ""
+
+#: qt-shell/common/BatchSession.cpp:119
+#, c++-format
+msgid "Cancelled after {0} files"
+msgstr ""
+
+#: qt-shell/common/BatchSession.cpp:121
+#, c++-format
+msgid "Saved {0}"
+msgstr ""
+
+#: qt-shell/common/BatchSession.cpp:123
+#, c++-format
+msgid "{0} files saved"
+msgstr ""
+
+#: qt-shell/common/BatchSession.cpp:127
+#, c++-format
+msgid "{0} → {1}"
+msgstr ""
+
+#: qt-shell/common/BatchSession.cpp:129
+#, c++-format
+msgid "{0} files unchanged:"
+msgstr ""
+
+#: qt-shell/common/BatchSession.cpp:131
+msgid "No files changed"
+msgstr ""
+
+#: qt-shell/common/BatchSession.cpp:145
+msgid "Show in folder"
+msgstr ""
+
+#: qt-shell/common/BatchSession.cpp:193
+#, c++-format
+msgid "{0} of {1} files could not be processed."
+msgstr ""

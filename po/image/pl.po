@@ -1,0 +1,364 @@
+# pl translation of kniff (image).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 11:23+0100\n"
+"PO-Revision-Date: 2026-11-22 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: kniff-image-cli
+msgid "Image tools"
+msgstr "Narzędzia obrazów"
+
+#: kniff-image-cli
+msgid "Resize image"
+msgstr "Zmień rozmiar obrazu"
+
+#: kniff-image-cli
+msgid "Compress image"
+msgstr "Skompresuj obraz"
+
+#: kniff-image-cli
+msgid "Convert image"
+msgstr "Konwertuj obraz"
+
+#: kniff-image-cli
+msgid "Rotate image"
+msgstr "Obróć obraz"
+
+#: kniff-image-cli
+msgid "Image metadata"
+msgstr "Metadane obrazu"
+
+#: kniff-image-cli
+msgid "Resize to 800 px"
+msgstr "Zmień rozmiar na 800 px"
+
+#: kniff-image-cli
+msgid "Resize to 1280 px"
+msgstr "Zmień rozmiar na 1280 px"
+
+#: kniff-image-cli
+msgid "Resize to 1920 px"
+msgstr "Zmień rozmiar na 1920 px"
+
+#: kniff-image-cli
+msgid "Resize to 50 %"
+msgstr "Zmień rozmiar na 50 %"
+
+#: kniff-image-cli
+msgid "Resize for sharing (1600 px, no metadata)"
+msgstr "Zmień rozmiar do udostępniania (1600 px, bez metadanych)"
+
+#: kniff-image-cli
+msgid "Resize for social media (1200 × 630)"
+msgstr "Zmień rozmiar dla mediów społecznościowych (1200 × 630)"
+
+#: kniff-image-cli
+msgid "Compress: high quality (90)"
+msgstr "Skompresuj: wysoka jakość (90)"
+
+#: kniff-image-cli
+msgid "Compress: medium quality (80)"
+msgstr "Skompresuj: średnia jakość (80)"
+
+#: kniff-image-cli
+msgid "Compress: small file (70)"
+msgstr "Skompresuj: mały plik (70)"
+
+#: kniff-image-cli
+msgid "Optimise for web"
+msgstr "Optymalizuj dla sieci"
+
+#: kniff-image-cli
+msgid "Convert to JPEG"
+msgstr "Konwertuj do JPEG"
+
+#: kniff-image-cli
+msgid "Convert to PNG"
+msgstr "Konwertuj do PNG"
+
+#: kniff-image-cli
+msgid "Convert to WebP"
+msgstr "Konwertuj do WebP"
+
+#: kniff-image-cli
+msgid "Convert to AVIF"
+msgstr "Konwertuj do AVIF"
+
+#: kniff-image-cli
+msgid "Rotate 90° clockwise"
+msgstr "Obróć o 90° w prawo"
+
+#: kniff-image-cli
+msgid "Rotate 90° counter-clockwise"
+msgstr "Obróć o 90° w lewo"
+
+#: kniff-image-cli
+msgid "Rotate 180°"
+msgstr "Obróć o 180°"
+
+#: kniff-image-cli
+msgid "Mirror horizontally"
+msgstr "Odbij w poziomie"
+
+#: kniff-image-cli
+msgid "Mirror vertically"
+msgstr "Odbij w pionie"
+
+#: kniff-image-cli
+msgid "Straighten using Exif orientation"
+msgstr "Wyprostuj według orientacji Exif"
+
+#: kniff-image-cli
+msgid "Remove all metadata"
+msgstr "Usuń wszystkie metadane"
+
+#: kniff-image-cli
+msgid "Resize…"
+msgstr "Zmień rozmiar…"
+
+#: kniff-image-cli
+msgid "Compress…"
+msgstr "Skompresuj…"
+
+#: kniff-image-cli
+msgid "Convert to…"
+msgstr "Konwertuj do…"
+
+#: kniff-image-cli
+msgid "Settings…"
+msgstr "Ustawienia…"
+
+#: kniff-image-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Już dobrze skompresowany — wynik nie byłby mniejszy"
+
+#: qt-shell/image/PresetForm.cpp:40
+msgid "Preset"
+msgstr "Ustawienie wstępne"
+
+#: qt-shell/image/PresetForm.cpp:49
+msgid "Show in the context menu"
+msgstr "Pokaż w menu kontekstowym"
+
+#: qt-shell/image/PresetForm.cpp:61
+msgid "Name:"
+msgstr "Nazwa:"
+
+#: qt-shell/image/PresetForm.cpp:62
+msgid "Icon:"
+msgstr "Ikona:"
+
+#: qt-shell/image/PresetForm.cpp:63
+msgid "Group:"
+msgstr "Grupa:"
+
+#: qt-shell/image/PresetForm.cpp:73
+msgid "Image"
+msgstr "Obraz"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Fill and crop"
+msgstr "Wypełnij i przytnij"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Fit inside"
+msgstr "Dopasuj do wnętrza"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Longer side"
+msgstr "Dłuższy bok"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Percent"
+msgstr "Procent"
+
+#: qt-shell/image/PresetForm.cpp:76 qt-shell/image/PresetForm.cpp:89
+msgid "Unchanged"
+msgstr "Bez zmian"
+
+#: qt-shell/image/PresetForm.cpp:87
+msgid "Enlarge smaller images"
+msgstr "Powiększaj mniejsze obrazy"
+
+#: qt-shell/image/PresetForm.cpp:91
+msgid "Size:"
+msgstr "Rozmiar:"
+
+#: qt-shell/image/PresetForm.cpp:94
+msgid "Rotate:"
+msgstr "Obrót:"
+
+#: qt-shell/image/PresetForm.cpp:98
+msgid "File"
+msgstr "Plik"
+
+#: qt-shell/image/PresetForm.cpp:101
+msgid "Keep format"
+msgstr "Zachowaj format"
+
+#: qt-shell/image/PresetForm.cpp:102
+msgid "Quality:"
+msgstr "Jakość:"
+
+#: qt-shell/image/PresetForm.cpp:110
+msgid "Progressive JPEG"
+msgstr "Progresywny JPEG"
+
+#: qt-shell/image/PresetForm.cpp:111
+msgid "Remove metadata (Exif, GPS, XMP, comments)"
+msgstr "Usuń metadane (Exif, GPS, XMP, komentarze)"
+
+#: qt-shell/image/PresetForm.cpp:112
+msgid "Keep colour profile"
+msgstr "Zachowaj profil barw"
+
+#: qt-shell/image/PresetForm.cpp:113
+msgid "Format:"
+msgstr "Format:"
+
+#: qt-shell/image/PresetForm.cpp:121
+msgid "Save as"
+msgstr "Zapisz jako"
+
+#: qt-shell/image/PresetForm.cpp:126
+msgid "(same folder)"
+msgstr "(ten sam katalog)"
+
+#: qt-shell/image/PresetForm.cpp:127
+msgid "Overwrite existing files, including the original"
+msgstr "Zastępuj istniejące pliki, w tym oryginał"
+
+#: qt-shell/image/PresetForm.cpp:128
+msgid "Name suffix:"
+msgstr "Przyrostek nazwy:"
+
+#: qt-shell/image/PresetForm.cpp:129
+msgid "Subfolder:"
+msgstr "Podkatalog:"
+
+#: qt-shell/image/SettingsDialog.cpp:32
+msgid "Image tools – Settings"
+msgstr "Narzędzia obrazów – Ustawienia"
+
+#: qt-shell/image/SettingsDialog.cpp:40
+msgid "Add"
+msgstr "Dodaj"
+
+#: qt-shell/image/SettingsDialog.cpp:41
+msgid "Remove"
+msgstr "Usuń"
+
+#: qt-shell/image/SettingsDialog.cpp:48
+msgid "Move up"
+msgstr "Przesuń w górę"
+
+#: qt-shell/image/SettingsDialog.cpp:49
+msgid "Move down"
+msgstr "Przesuń w dół"
+
+#: qt-shell/image/SettingsDialog.cpp:75
+msgid "One “Image tools” submenu"
+msgstr "Jedno podmenu „Narzędzia obrazów”"
+
+#: qt-shell/image/SettingsDialog.cpp:76
+msgid "One submenu per task"
+msgstr "Jedno podmenu na zadanie"
+
+#: qt-shell/image/SettingsDialog.cpp:77
+msgid "All entries directly in the context menu"
+msgstr "Wszystkie pozycje bezpośrednio w menu kontekstowym"
+
+#: qt-shell/image/SettingsDialog.cpp:78
+msgid "Use the last option if the submenus do not appear (Plasma 6.7, KDE bug 524239)."
+msgstr "Użyj ostatniej opcji, jeśli podmenu się nie pojawiają (Plasma 6.7, błąd KDE 524239)."
+
+#: qt-shell/image/SettingsDialog.cpp:79
+msgid "Show at the top level of the context menu (not under “Actions”)"
+msgstr "Pokaż na najwyższym poziomie menu kontekstowego (nie w „Działania”)"
+
+#: qt-shell/image/SettingsDialog.cpp:81
+msgid "Context menu:"
+msgstr "Menu kontekstowe:"
+
+#: qt-shell/image/SettingsDialog.cpp:85
+msgid "Save"
+msgstr "Zapisz"
+
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: qt-shell/image/SettingsDialog.cpp:87
+msgid "Restore defaults"
+msgstr "Przywróć domyślne"
+
+#: qt-shell/image/SettingsDialog.cpp:228
+#, c++-format
+msgid "Copy of {0}"
+msgstr "Kopia {0}"
+
+#: qt-shell/image/SettingsDialog.cpp:228
+msgid "New preset"
+msgstr "Nowe ustawienie wstępne"
+
+#: qt-shell/image/SettingsDialog.cpp:267
+msgid "Replace all presets with the built-in defaults?"
+msgstr "Zastąpić wszystkie ustawienia wstępne wbudowanymi domyślnymi?"
+
+#: qt-shell/image/SettingsDialog.cpp:285
+#, c++-format
+msgid ""
+"The presets could not be saved:\n"
+"{0}"
+msgstr ""
+"Nie udało się zapisać ustawień wstępnych:\n"
+"{0}"
+
+#: qt-shell/image/main.cpp:71
+#, c++-format
+msgid "Process {0} files"
+msgstr "Przetwórz pliki: {0}"
+
+#: qt-shell/image/main.cpp:98
+msgid "Resize, compress, convert and rotate images, remove metadata."
+msgstr "Zmiana rozmiaru, kompresja, konwersja i obracanie obrazów, usuwanie metadanych."
+
+#: qt-shell/image/main.cpp:101
+msgid "Run the preset with this id."
+msgstr "Wykonaj ustawienie wstępne o tym identyfikatorze."
+
+#: qt-shell/image/main.cpp:102
+msgid "Ask for the options of this submenu, then run."
+msgstr "Zapytaj o opcje tego podmenu, a następnie wykonaj."
+
+#: qt-shell/image/main.cpp:103
+msgid "Open the preset editor at this submenu."
+msgstr "Otwórz edytor ustawień wstępnych na tym podmenu."
+
+#: qt-shell/image/main.cpp:105
+msgid "Images to process."
+msgstr "Obrazy do przetworzenia."
+
+#: qt-shell/image/main.cpp:117
+msgid "No images selected."
+msgstr "Nie wybrano obrazów."
+
+#: qt-shell/image/main.cpp:139
+#, c++-format
+msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
+msgstr "Ustawienie wstępne „{0}” już nie istnieje. Otwórz ustawienia, aby uaktualnić menu kontekstowe."
+
+#: qt-shell/image/main.cpp:153
+msgid "The preset is invalid."
+msgstr "Ustawienie wstępne jest nieprawidłowe."

@@ -1,0 +1,157 @@
+cmake_minimum_required(VERSION 3.22)
+project(kniff VERSION 0.1.0 DESCRIPTION "Small KDE tools for Dolphin's context menu" LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_AUTOMOC ON)
+
+include(GNUInstallDirs)
+
+# Every tool is built and packaged on its own (kniff-image, kniff-pdf, ...).
+option(KNIFF_BUILD_IMAGE "Build kniff-image" ON)
+option(KNIFF_CARGO_OFFLINE "Pass --offline to Cargo (sandboxed builds)" OFF)
+
+find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets DBus)
+
+# ---------------------------------------------------------------------------------------------
+# Rust: one static library with the C ABI (crates/ffi) plus the headless CLIs
+find_program(CARGO_EXECUTABLE cargo REQUIRED)
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    set(CARGO_PROFILE_ARGS "")
+    set(CARGO_TARGET_SUBDIR "debug")
+else()
+    set(CARGO_PROFILE_ARGS "--release")
+    set(CARGO_TARGET_SUBDIR "release")
+endif()
+set(CARGO_EXTRA_ARGS "")
+if(KNIFF_CARGO_OFFLINE)
+    list(APPEND CARGO_EXTRA_ARGS "--offline")
+endif()
+
+set(KNIFF_CARGO_TARGET_DIR "${CMAKE_BINARY_DIR}/cargo-target")
+set(KNIFF_RUST_OUT "${KNIFF_CARGO_TARGET_DIR}/${CARGO_TARGET_SUBDIR}")
+set(KNIFF_FFI_LIB "${KNIFF_RUST_OUT}/libkniff_ffi.a")
+
+file(GLOB_RECURSE KNIFF_RUST_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/Cargo.toml"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Cargo.lock"
+    "${CMAKE_CURRENT_SOURCE_DIR}/crates/*.rs"
+    "${CMAKE_CURRENT_SOURCE_DIR}/crates/*.toml"
+    "${CMAKE_CURRENT_SOURCE_DIR}/apps/*.rs"
+    "${CMAKE_CURRENT_SOURCE_DIR}/apps/*.toml"
+    "${CMAKE_CURRENT_SOURCE_DIR}/po/*.po"
+)
+
+set(CARGO_PKGS -p kniff-ffi)
+set(CARGO_OUTPUTS "${KNIFF_FFI_LIB}")
+if(KNIFF_BUILD_IMAGE)
+    list(APPEND CARGO_PKGS -p kniff-image-cli)
+    list(APPEND CARGO_OUTPUTS "${KNIFF_RUST_OUT}/kniff-image-cli")
+endif()
+
+add_custom_command(
+    OUTPUT ${CARGO_OUTPUTS}
+    COMMAND "${CARGO_EXECUTABLE}" build ${CARGO_PKGS} ${CARGO_PROFILE_ARGS} ${CARGO_EXTRA_ARGS} --target-dir "${KNIFF_CARGO_TARGET_DIR}"
+    DEPENDS ${KNIFF_RUST_SOURCES}
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    COMMENT "Building Rust core (cargo)…"
+    USES_TERMINAL
+)
+add_custom_target(kniff_rust ALL DEPENDS ${CARGO_OUTPUTS})
+
+# ---------------------------------------------------------------------------------------------
+# Shared Qt code, linked statically into every tool (no runtime -common package)
+add_library(kniff_qt_common STATIC
+    qt-shell/common/Kniff.h
+    qt-shell/common/JobRunner.h
+    qt-shell/common/JobRunner.cpp
+    qt-shell/common/BatchSession.h
+    qt-shell/common/BatchSession.cpp
+)
+add_dependencies(kniff_qt_common kniff_rust)
+target_include_directories(kniff_qt_common PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/crates/ffi/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/qt-shell/common"
+)
+target_compile_options(kniff_qt_common PUBLIC -Wall -Wextra -Wpedantic)
+target_compile_definitions(kniff_qt_common PUBLIC KNIFF_VERSION="${PROJECT_VERSION}" QT_NO_KEYWORDS)
+target_link_libraries(kniff_qt_common PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::DBus "${KNIFF_FFI_LIB}" dl pthread m)
+
+set(KNIFF_SERVICEMENU_DIR "${CMAKE_INSTALL_DATADIR}/kio/servicemenus")
+
+# ---------------------------------------------------------------------------------------------
+# kniff-image
+if(KNIFF_BUILD_IMAGE)
+    add_executable(kniff-image
+        qt-shell/image/main.cpp
+        qt-shell/image/PresetForm.h
+        qt-shell/image/PresetForm.cpp
+        qt-shell/image/SettingsDialog.h
+        qt-shell/image/SettingsDialog.cpp
+    )
+    target_link_libraries(kniff-image PRIVATE kniff_qt_common)
+    target_link_options(kniff-image PRIVATE $<$<CONFIG:Release>:-Wl,--gc-sections -s>)
+
+    # The packaged service menu is generated from the built-in presets by the same code the
+    # settings dialog uses for the user's menu.
+    set(IMAGE_MENU_DIR "${CMAKE_BINARY_DIR}/servicemenus/image")
+    add_custom_command(
+        OUTPUT "${IMAGE_MENU_DIR}/.stamp"
+        COMMAND "${CMAKE_COMMAND}" -E rm -rf "${IMAGE_MENU_DIR}"
+        COMMAND "${KNIFF_RUST_OUT}/kniff-image-cli" servicemenu print --dir "${IMAGE_MENU_DIR}" --exec kniff-image
+        COMMAND "${CMAKE_COMMAND}" -E touch "${IMAGE_MENU_DIR}/.stamp"
+        DEPENDS "${KNIFF_RUST_OUT}/kniff-image-cli"
+        COMMENT "Generating kniff-image service menu…"
+    )
+    add_custom_target(kniff_image_servicemenu ALL DEPENDS "${IMAGE_MENU_DIR}/.stamp")
+
+    install(TARGETS kniff-image RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT image)
+    install(PROGRAMS "${KNIFF_RUST_OUT}/kniff-image-cli" DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT image)
+    install(DIRECTORY "${IMAGE_MENU_DIR}/" DESTINATION "${KNIFF_SERVICEMENU_DIR}" COMPONENT image
+            FILE_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+            FILES_MATCHING PATTERN "*.desktop")
+    install(FILES resources/de.colorcube.kniff.image.desktop DESTINATION "${CMAKE_INSTALL_DATADIR}/applications" COMPONENT image)
+    install(FILES resources/icons/de.colorcube.kniff.image.svg DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps" COMPONENT image)
+    install(FILES packaging/de.colorcube.kniff.image.metainfo.xml DESTINATION "${CMAKE_INSTALL_DATADIR}/metainfo" COMPONENT image)
+endif()
+
+# ---------------------------------------------------------------------------------------------
+# Packaging: one .deb/.rpm per tool (CPack components)
+set(CPACK_PACKAGE_NAME "kniff")
+set(CPACK_PACKAGE_VENDOR "colorcube")
+set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+set(CPACK_PACKAGE_CONTACT "René Fritz <rf@colorcube.de>")
+set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE")
+set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")
+set(CPACK_GENERATOR "DEB;RPM")
+set(CPACK_COMPONENTS_GROUPING IGNORE)
+set(CPACK_STRIP_FILES ON)
+
+set(CPACK_DEB_COMPONENT_INSTALL ON)
+set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+set(CPACK_DEBIAN_PACKAGE_SECTION "graphics")
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+set(CPACK_DEBIAN_PACKAGE_HOMEPAGE "https://github.com/colorcube/kniff")
+
+set(CPACK_RPM_COMPONENT_INSTALL ON)
+set(CPACK_RPM_FILE_NAME RPM-DEFAULT)
+set(CPACK_RPM_PACKAGE_LICENSE "GPL-3.0-or-later")
+set(CPACK_RPM_PACKAGE_URL "https://github.com/colorcube/kniff")
+set(CPACK_RPM_PACKAGE_AUTOREQPROV ON)
+list(APPEND CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION
+    "/usr/share/applications" "/usr/share/icons" "/usr/share/icons/hicolor" "/usr/share/icons/hicolor/scalable"
+    "/usr/share/icons/hicolor/scalable/apps" "/usr/share/metainfo" "/usr/share/kio" "/usr/share/kio/servicemenus")
+
+if(KNIFF_BUILD_IMAGE)
+    set(CPACK_COMPONENT_IMAGE_DISPLAY_NAME "kniff-image")
+    set(CPACK_COMPONENT_IMAGE_DESCRIPTION
+        "Image tools for Dolphin's context menu\n Resize, compress, convert (JPEG, PNG, WebP, AVIF) and rotate images and remove\n metadata, with presets you can edit. No ImageMagick needed.")
+    set(CPACK_DEBIAN_IMAGE_PACKAGE_NAME "kniff-image")
+    set(CPACK_DEBIAN_IMAGE_PACKAGE_SECTION "graphics")
+    set(CPACK_RPM_IMAGE_PACKAGE_NAME "kniff-image")
+    set(CPACK_RPM_IMAGE_PACKAGE_SUMMARY "Image tools for Dolphin's context menu")
+    set(CPACK_RPM_IMAGE_PACKAGE_GROUP "Applications/Multimedia")
+endif()
+
+include(CPack)

@@ -1,0 +1,57 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/image-ops",
+    "crates/ffi",
+    "apps/kniff-image-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.95"
+repository = "https://github.com/colorcube/kniff"
+
+[workspace.dependencies]
+kniff-core = { path = "crates/core" }
+kniff-image-ops = { path = "crates/image-ops" }
+
+# craft-libs: unreleased and changing daily, so it is pinned to a commit. For local development
+# against the checkout, see scripts/dev-patch.sh (writes a git-ignored .cargo/config.toml).
+craft-image-codecs = { git = "https://github.com/storytold/craft-libs", rev = "a49329e71e32ad93794ab595c41f33209a7d2220", features = ["avif", "heif", "threads"] }
+
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.9"
+rayon = "1"
+fast_image_resize = "5"
+clap = { version = "4", features = ["derive"] }
+tempfile = "3"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unimplemented = "deny"
+todo = "deny"
+unreachable = "deny"
+dbg_macro = "warn"
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

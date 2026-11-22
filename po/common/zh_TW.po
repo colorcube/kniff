@@ -1,0 +1,72 @@
+# zh_TW translation of kniff (common).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 11:23+0100\n"
+"PO-Revision-Date: 2026-11-22 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: qt-shell/common/BatchSession.cpp:65
+#, c++-format
+msgid "Processing {0} files…"
+msgstr "正在處理 {0} 個檔案…"
+
+#: qt-shell/common/BatchSession.cpp:71
+msgid "Cancel"
+msgstr "取消"
+
+#: qt-shell/common/BatchSession.cpp:75
+msgid "Cancelling…"
+msgstr "正在取消…"
+
+#: qt-shell/common/BatchSession.cpp:91
+#, c++-format
+msgid "{0} of {1}: {2}"
+msgstr "{0}/{1}：{2}"
+
+#: qt-shell/common/BatchSession.cpp:119
+#, c++-format
+msgid "Cancelled after {0} files"
+msgstr "已在處理 {0} 個檔案後取消"
+
+#: qt-shell/common/BatchSession.cpp:121
+#, c++-format
+msgid "Saved {0}"
+msgstr "已儲存 {0}"
+
+#: qt-shell/common/BatchSession.cpp:123
+#, c++-format
+msgid "{0} files saved"
+msgstr "已儲存 {0} 個檔案"
+
+#: qt-shell/common/BatchSession.cpp:127
+#, c++-format
+msgid "{0} → {1}"
+msgstr "{0} → {1}"
+
+#: qt-shell/common/BatchSession.cpp:129
+#, c++-format
+msgid "{0} files unchanged:"
+msgstr "{0} 個檔案未變更："
+
+#: qt-shell/common/BatchSession.cpp:131
+msgid "No files changed"
+msgstr "沒有檔案被變更"
+
+#: qt-shell/common/BatchSession.cpp:145
+msgid "Show in folder"
+msgstr "在資料夾中顯示"
+
+#: qt-shell/common/BatchSession.cpp:193
+#, c++-format
+msgid "{0} of {1} files could not be processed."
+msgstr "{1} 個檔案中有 {0} 個無法處理。"

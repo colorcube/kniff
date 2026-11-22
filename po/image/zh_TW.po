@@ -1,0 +1,364 @@
+# zh_TW translation of kniff (image).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 11:23+0100\n"
+"PO-Revision-Date: 2026-11-22 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: kniff-image-cli
+msgid "Image tools"
+msgstr "影像工具"
+
+#: kniff-image-cli
+msgid "Resize image"
+msgstr "調整影像大小"
+
+#: kniff-image-cli
+msgid "Compress image"
+msgstr "壓縮影像"
+
+#: kniff-image-cli
+msgid "Convert image"
+msgstr "轉換影像"
+
+#: kniff-image-cli
+msgid "Rotate image"
+msgstr "旋轉影像"
+
+#: kniff-image-cli
+msgid "Image metadata"
+msgstr "影像中繼資料"
+
+#: kniff-image-cli
+msgid "Resize to 800 px"
+msgstr "調整大小為 800 px"
+
+#: kniff-image-cli
+msgid "Resize to 1280 px"
+msgstr "調整大小為 1280 px"
+
+#: kniff-image-cli
+msgid "Resize to 1920 px"
+msgstr "調整大小為 1920 px"
+
+#: kniff-image-cli
+msgid "Resize to 50 %"
+msgstr "調整大小為 50 %"
+
+#: kniff-image-cli
+msgid "Resize for sharing (1600 px, no metadata)"
+msgstr "調整大小以便分享（1600 px，無中繼資料）"
+
+#: kniff-image-cli
+msgid "Resize for social media (1200 × 630)"
+msgstr "調整為社群媒體尺寸（1200 × 630）"
+
+#: kniff-image-cli
+msgid "Compress: high quality (90)"
+msgstr "壓縮：高品質（90）"
+
+#: kniff-image-cli
+msgid "Compress: medium quality (80)"
+msgstr "壓縮：中等品質（80）"
+
+#: kniff-image-cli
+msgid "Compress: small file (70)"
+msgstr "壓縮：小檔案（70）"
+
+#: kniff-image-cli
+msgid "Optimise for web"
+msgstr "針對網頁最佳化"
+
+#: kniff-image-cli
+msgid "Convert to JPEG"
+msgstr "轉換為 JPEG"
+
+#: kniff-image-cli
+msgid "Convert to PNG"
+msgstr "轉換為 PNG"
+
+#: kniff-image-cli
+msgid "Convert to WebP"
+msgstr "轉換為 WebP"
+
+#: kniff-image-cli
+msgid "Convert to AVIF"
+msgstr "轉換為 AVIF"
+
+#: kniff-image-cli
+msgid "Rotate 90° clockwise"
+msgstr "順時針旋轉 90°"
+
+#: kniff-image-cli
+msgid "Rotate 90° counter-clockwise"
+msgstr "逆時針旋轉 90°"
+
+#: kniff-image-cli
+msgid "Rotate 180°"
+msgstr "旋轉 180°"
+
+#: kniff-image-cli
+msgid "Mirror horizontally"
+msgstr "水平鏡像"
+
+#: kniff-image-cli
+msgid "Mirror vertically"
+msgstr "垂直鏡像"
+
+#: kniff-image-cli
+msgid "Straighten using Exif orientation"
+msgstr "依 Exif 方向校正"
+
+#: kniff-image-cli
+msgid "Remove all metadata"
+msgstr "移除所有中繼資料"
+
+#: kniff-image-cli
+msgid "Resize…"
+msgstr "調整大小…"
+
+#: kniff-image-cli
+msgid "Compress…"
+msgstr "壓縮…"
+
+#: kniff-image-cli
+msgid "Convert to…"
+msgstr "轉換為…"
+
+#: kniff-image-cli
+msgid "Settings…"
+msgstr "設定…"
+
+#: kniff-image-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "已充分壓縮 — 結果不會更小"
+
+#: qt-shell/image/PresetForm.cpp:40
+msgid "Preset"
+msgstr "預設集"
+
+#: qt-shell/image/PresetForm.cpp:49
+msgid "Show in the context menu"
+msgstr "在右鍵選單中顯示"
+
+#: qt-shell/image/PresetForm.cpp:61
+msgid "Name:"
+msgstr "名稱："
+
+#: qt-shell/image/PresetForm.cpp:62
+msgid "Icon:"
+msgstr "圖示："
+
+#: qt-shell/image/PresetForm.cpp:63
+msgid "Group:"
+msgstr "群組："
+
+#: qt-shell/image/PresetForm.cpp:73
+msgid "Image"
+msgstr "影像"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Fill and crop"
+msgstr "填滿並裁切"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Fit inside"
+msgstr "符合內部"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Longer side"
+msgstr "長邊"
+
+#: qt-shell/image/PresetForm.cpp:76
+msgid "Percent"
+msgstr "百分比"
+
+#: qt-shell/image/PresetForm.cpp:76 qt-shell/image/PresetForm.cpp:89
+msgid "Unchanged"
+msgstr "不變"
+
+#: qt-shell/image/PresetForm.cpp:87
+msgid "Enlarge smaller images"
+msgstr "放大較小的影像"
+
+#: qt-shell/image/PresetForm.cpp:91
+msgid "Size:"
+msgstr "大小："
+
+#: qt-shell/image/PresetForm.cpp:94
+msgid "Rotate:"
+msgstr "旋轉："
+
+#: qt-shell/image/PresetForm.cpp:98
+msgid "File"
+msgstr "檔案"
+
+#: qt-shell/image/PresetForm.cpp:101
+msgid "Keep format"
+msgstr "保留格式"
+
+#: qt-shell/image/PresetForm.cpp:102
+msgid "Quality:"
+msgstr "品質："
+
+#: qt-shell/image/PresetForm.cpp:110
+msgid "Progressive JPEG"
+msgstr "漸進式 JPEG"
+
+#: qt-shell/image/PresetForm.cpp:111
+msgid "Remove metadata (Exif, GPS, XMP, comments)"
+msgstr "移除中繼資料（Exif、GPS、XMP、註解）"
+
+#: qt-shell/image/PresetForm.cpp:112
+msgid "Keep colour profile"
+msgstr "保留色彩描述檔"
+
+#: qt-shell/image/PresetForm.cpp:113
+msgid "Format:"
+msgstr "格式："
+
+#: qt-shell/image/PresetForm.cpp:121
+msgid "Save as"
+msgstr "儲存方式"
+
+#: qt-shell/image/PresetForm.cpp:126
+msgid "(same folder)"
+msgstr "（同一資料夾）"
+
+#: qt-shell/image/PresetForm.cpp:127
+msgid "Overwrite existing files, including the original"
+msgstr "覆寫現有檔案，包括原始檔案"
+
+#: qt-shell/image/PresetForm.cpp:128
+msgid "Name suffix:"
+msgstr "名稱後綴："
+
+#: qt-shell/image/PresetForm.cpp:129
+msgid "Subfolder:"
+msgstr "子資料夾："
+
+#: qt-shell/image/SettingsDialog.cpp:32
+msgid "Image tools – Settings"
+msgstr "影像工具 – 設定"
+
+#: qt-shell/image/SettingsDialog.cpp:40
+msgid "Add"
+msgstr "新增"
+
+#: qt-shell/image/SettingsDialog.cpp:41
+msgid "Remove"
+msgstr "移除"
+
+#: qt-shell/image/SettingsDialog.cpp:48
+msgid "Move up"
+msgstr "上移"
+
+#: qt-shell/image/SettingsDialog.cpp:49
+msgid "Move down"
+msgstr "下移"
+
+#: qt-shell/image/SettingsDialog.cpp:75
+msgid "One “Image tools” submenu"
+msgstr "單一「影像工具」子選單"
+
+#: qt-shell/image/SettingsDialog.cpp:76
+msgid "One submenu per task"
+msgstr "每項工作一個子選單"
+
+#: qt-shell/image/SettingsDialog.cpp:77
+msgid "All entries directly in the context menu"
+msgstr "所有項目直接顯示在右鍵選單中"
+
+#: qt-shell/image/SettingsDialog.cpp:78
+msgid "Use the last option if the submenus do not appear (Plasma 6.7, KDE bug 524239)."
+msgstr "如果子選單沒有出現，請使用最後一個選項（Plasma 6.7，KDE 錯誤 524239）。"
+
+#: qt-shell/image/SettingsDialog.cpp:79
+msgid "Show at the top level of the context menu (not under “Actions”)"
+msgstr "顯示在右鍵選單的最上層（而非「動作」之下）"
+
+#: qt-shell/image/SettingsDialog.cpp:81
+msgid "Context menu:"
+msgstr "右鍵選單："
+
+#: qt-shell/image/SettingsDialog.cpp:85
+msgid "Save"
+msgstr "儲存"
+
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+msgid "Cancel"
+msgstr "取消"
+
+#: qt-shell/image/SettingsDialog.cpp:87
+msgid "Restore defaults"
+msgstr "還原預設值"
+
+#: qt-shell/image/SettingsDialog.cpp:228
+#, c++-format
+msgid "Copy of {0}"
+msgstr "{0} 的副本"
+
+#: qt-shell/image/SettingsDialog.cpp:228
+msgid "New preset"
+msgstr "新增預設集"
+
+#: qt-shell/image/SettingsDialog.cpp:267
+msgid "Replace all presets with the built-in defaults?"
+msgstr "要以內建預設值取代所有預設集嗎？"
+
+#: qt-shell/image/SettingsDialog.cpp:285
+#, c++-format
+msgid ""
+"The presets could not be saved:\n"
+"{0}"
+msgstr ""
+"無法儲存預設集：\n"
+"{0}"
+
+#: qt-shell/image/main.cpp:71
+#, c++-format
+msgid "Process {0} files"
+msgstr "處理 {0} 個檔案"
+
+#: qt-shell/image/main.cpp:98
+msgid "Resize, compress, convert and rotate images, remove metadata."
+msgstr "調整影像大小、壓縮、轉換與旋轉影像，移除中繼資料。"
+
+#: qt-shell/image/main.cpp:101
+msgid "Run the preset with this id."
+msgstr "執行具有此 ID 的預設集。"
+
+#: qt-shell/image/main.cpp:102
+msgid "Ask for the options of this submenu, then run."
+msgstr "詢問此子選單的選項，然後執行。"
+
+#: qt-shell/image/main.cpp:103
+msgid "Open the preset editor at this submenu."
+msgstr "在此子選單開啟預設集編輯器。"
+
+#: qt-shell/image/main.cpp:105
+msgid "Images to process."
+msgstr "要處理的影像。"
+
+#: qt-shell/image/main.cpp:117
+msgid "No images selected."
+msgstr "未選取影像。"
+
+#: qt-shell/image/main.cpp:139
+#, c++-format
+msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
+msgstr "預設集「{0}」已不存在。請開啟設定以更新右鍵選單。"
+
+#: qt-shell/image/main.cpp:153
+msgid "The preset is invalid."
+msgstr "預設集無效。"

@@ -1,0 +1,72 @@
+# pt_BR translation of kniff (common).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 11:23+0100\n"
+"PO-Revision-Date: 2026-11-22 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: qt-shell/common/BatchSession.cpp:65
+#, c++-format
+msgid "Processing {0} files…"
+msgstr "Processando {0} arquivos…"
+
+#: qt-shell/common/BatchSession.cpp:71
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: qt-shell/common/BatchSession.cpp:75
+msgid "Cancelling…"
+msgstr "Cancelando…"
+
+#: qt-shell/common/BatchSession.cpp:91
+#, c++-format
+msgid "{0} of {1}: {2}"
+msgstr "{0} de {1}: {2}"
+
+#: qt-shell/common/BatchSession.cpp:119
+#, c++-format
+msgid "Cancelled after {0} files"
+msgstr "Cancelado após {0} arquivos"
+
+#: qt-shell/common/BatchSession.cpp:121
+#, c++-format
+msgid "Saved {0}"
+msgstr "{0} salvo"
+
+#: qt-shell/common/BatchSession.cpp:123
+#, c++-format
+msgid "{0} files saved"
+msgstr "{0} arquivos salvos"
+
+#: qt-shell/common/BatchSession.cpp:127
+#, c++-format
+msgid "{0} → {1}"
+msgstr "{0} → {1}"
+
+#: qt-shell/common/BatchSession.cpp:129
+#, c++-format
+msgid "{0} files unchanged:"
+msgstr "{0} arquivos inalterados:"
+
+#: qt-shell/common/BatchSession.cpp:131
+msgid "No files changed"
+msgstr "Nenhum arquivo alterado"
+
+#: qt-shell/common/BatchSession.cpp:145
+msgid "Show in folder"
+msgstr "Mostrar na pasta"
+
+#: qt-shell/common/BatchSession.cpp:193
+#, c++-format
+msgid "{0} of {1} files could not be processed."
+msgstr "Não foi possível processar {0} de {1} arquivos."

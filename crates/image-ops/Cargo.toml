@@ -1,0 +1,20 @@
+[package]
+name = "kniff-image-ops"
+description = "Image operations of kniff-image: resize, compress, convert, rotate, strip metadata (facade over craft-image-codecs)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+kniff-core.workspace = true
+craft-image-codecs.workspace = true
+fast_image_resize.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

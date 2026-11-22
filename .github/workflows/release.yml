@@ -1,0 +1,54 @@
+# Builds one .deb and one .rpm per tool.
+#
+# Publishing is switched off until craft-libs has releases: the workflow only runs manually and
+# uploads the packages as build artifacts. To publish, add the tag trigger below and the
+# "publish" job (see kmark's release.yml for the GitHub Release step).
+#
+# on:
+#   push:
+#     tags: ["v*.*.*"]
+name: Packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deb:
+    name: .deb (Ubuntu 24.04)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake g++ ninja-build pkg-config dpkg-dev file qt6-base-dev libgl1-mesa-dev
+      - name: Build packages
+        run: ./scripts/build-packages.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-deb
+          path: dist/*.deb
+
+  rpm:
+    name: .rpm (Fedora)
+    runs-on: ubuntu-24.04
+    container:
+      image: fedora:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies and Rust
+        run: |
+          dnf install -y cmake gcc-c++ ninja-build rpm-build file git curl ca-certificates qt6-qtbase-devel
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Build packages
+        run: ./scripts/build-packages.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-rpm
+          path: dist/*.rpm

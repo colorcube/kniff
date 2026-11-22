@@ -1,0 +1,27 @@
+[package]
+name = "kniff-ffi"
+description = "C ABI between the Rust tools and the Qt6/KDE shells"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[lints.rust]
+unsafe_code = "allow"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unimplemented = "deny"
+todo = "deny"
+unreachable = "deny"
+
+[dependencies]
+kniff-core.workspace = true
+kniff-image-ops.workspace = true
+serde.workspace = true
+serde_json.workspace = true

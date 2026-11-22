@@ -1,0 +1,5 @@
+/target/
+/build*/
+/dist/
+# local override of the craft-libs git dependency (scripts/dev-patch.sh)
+/.cargo/config.toml

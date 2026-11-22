@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>de.colorcube.kniff.image</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>kniff – Image Tools</name>
+  <name xml:lang="de">kniff – Bildwerkzeuge</name>
+  <summary>Resize, compress and convert images from Dolphin's context menu</summary>
+  <summary xml:lang="de">Bilder im Dolphin-Kontextmenü verkleinern, komprimieren und konvertieren</summary>
+  <description>
+    <p>Adds submenus to Dolphin's context menu for images: resize, compress, convert to JPEG, PNG, WebP or AVIF,
+      rotate and remove metadata. All entries are presets you can change. Originals are never overwritten.</p>
+  </description>
+  <launchable type="desktop-id">de.colorcube.kniff.image.desktop</launchable>
+  <url type="homepage">https://github.com/colorcube/kniff</url>
+  <developer id="de.colorcube"><name>René Fritz</name></developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-11-22"/>
+  </releases>
+</component>

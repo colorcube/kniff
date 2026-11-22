@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Image Tools
+Name[de]=Bildwerkzeuge
+GenericName=Image presets
+GenericName[de]=Bild-Voreinstellungen
+Comment=Presets for resizing, compressing and converting images from Dolphin's context menu
+Comment[de]=Voreinstellungen zum Verkleinern, Komprimieren und Konvertieren von Bildern im Dolphin-Kontextmenü
+Exec=kniff-image %F
+Icon=de.colorcube.kniff.image
+Terminal=false
+NoDisplay=true
+Categories=Graphics;Qt;KDE;
+MimeType=image/jpeg;image/png;image/webp;image/avif;image/heif;image/heic;image/tiff;image/bmp;image/gif;
