@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "Konvertieren in …"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "Metadaten anzeigen"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "Datei"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "Name"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "Größe"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "Format"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "Abmessungen"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "Megapixel"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "Farbprofil"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "Kamera"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "Objektiv"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "Seriennummer"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "Software"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "Aufnahme"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "Aufnahmedatum"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "Belichtungszeit"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "Blende"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "Brennweite"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "35-mm-Äquivalent"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "Belichtungskorrektur"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "Blitz"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "ausgelöst"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "nicht ausgelöst"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "Ort"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "Koordinaten"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "Höhe"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "Ortsangabe"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "Beschreibung"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "Titel"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "Bildunterschrift"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "Schlüsselwörter"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "Bewertung"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "Rechte"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "Autor"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "Copyright"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "Nutzungsbedingungen"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "eingebettet"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "Diese Datei enthält keine Metadaten."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "Einstellungen …"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Bereits gut komprimiert – das Ergebnis wäre nicht kleiner"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "Schließen"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "Kopieren"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "Auf Karte anzeigen"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "Größe:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "Drehen:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "Datei"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "Kontextmenü:"
 msgid "Save"
 msgstr "Speichern"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -325,40 +485,44 @@ msgstr ""
 "Die Voreinstellungen konnten nicht gespeichert werden:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "{0} Dateien verarbeiten"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "Bilder skalieren, komprimieren, konvertieren und drehen, Metadaten entfernen."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "Die Voreinstellung mit dieser ID ausführen."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "Nach den Optionen dieses Untermenüs fragen, dann ausführen."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "Den Voreinstellungseditor bei diesem Untermenü öffnen."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "Die Metadaten der Bilder anzeigen."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "Zu verarbeitende Bilder."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "Keine Bilder ausgewählt."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "Die Voreinstellung „{0}“ existiert nicht mehr. Öffnen Sie die Einstellungen, um das Kontextmenü zu aktualisieren."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "Die Voreinstellung ist ungültig."

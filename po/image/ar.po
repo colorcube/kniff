@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "حوّل إلى…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "اعرض البيانات الوصفية"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "الملف"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "الاسم"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "الحجم"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "التنسيق"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "الأبعاد"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "ميغابكسل"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "ملف تعريف الألوان"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "الكاميرا"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "العدسة"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "الرقم التسلسلي"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "البرمجية"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "التصوير"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "تاريخ الالتقاط"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "زمن التعريض"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "فتحة العدسة"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "البعد البؤري"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "المكافئ في 35 مم"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "تعويض التعريض"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "الوميض"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "انطلق"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "لم ينطلق"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "الموقع"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "الإحداثيات"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "الارتفاع"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "المكان"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "الوصف"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "العنوان"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "التعليق"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "الكلمات المفتاحية"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "التقييم"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "الحقوق"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "المؤلف"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "حقوق النشر"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "شروط الاستخدام"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "مضمّن"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "لا يحتوي هذا الملف على بيانات وصفية."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "الإعدادات…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "مضغوطة جيدًا بالفعل — لن تكون النتيجة أصغر"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "أغلق"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "انسخ"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "اعرض على الخريطة"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "الحجم:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "التدوير:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "الملف"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "قائمة السياق:"
 msgid "Save"
 msgstr "احفظ"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "ألغِ"
 
@@ -325,40 +485,44 @@ msgstr ""
 "تعذّر حفظ الإعدادات المسبقة:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "عالج الملفات ({0})"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "غيّر حجم الصور واضغطها وحوّلها ودوّرها، وأزل البيانات الوصفية."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "شغّل الإعداد المسبق ذا هذا المعرّف."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "اسأل عن خيارات هذه القائمة الفرعية، ثم شغّل."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "افتح محرر الإعدادات المسبقة عند هذه القائمة الفرعية."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "اعرض البيانات الوصفية للصور."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "الصور المراد معالجتها."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "لم تُحدَّد أي صور."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "لم يعد الإعداد المسبق «{0}» موجودًا. افتح الإعدادات لتحديث قائمة السياق."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "الإعداد المسبق غير صالح."

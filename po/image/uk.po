@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "Перетворити у…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "Показати метадані"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "Файл"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "Назва"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "Розмір"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "Формат"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "Розміри"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "Мегапікселі"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "Профіль кольорів"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "Камера"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "Об'єктив"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "Серійний номер"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "Програма"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "Знімання"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "Дата знімання"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "Витримка"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "Діафрагма"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "Фокусна відстань"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "Еквівалент 35 мм"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "Компенсація експозиції"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "Спалах"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "спрацював"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "не спрацював"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "Розташування"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "Координати"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "Висота"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "Місце"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "Опис"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "Заголовок"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "Підпис"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "Ключові слова"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "Оцінка"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "Права"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "Автор"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "Авторські права"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "Умови використання"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "вбудовано"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "У цьому файлі немає метаданих."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "Параметри…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Вже добре стиснено — результат не буде меншим"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "Закрити"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "Копіювати"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "Показати на мапі"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "Розмір:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "Обертання:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "Файл"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "Контекстне меню:"
 msgid "Save"
 msgstr "Зберегти"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -325,40 +485,44 @@ msgstr ""
 "Не вдалося зберегти набори параметрів:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "Обробити файли: {0}"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "Зміна розмірів, стискання, перетворення й обертання зображень, вилучення метаданих."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "Виконати набір параметрів із цим ідентифікатором."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "Запитати параметри цього підменю, потім виконати."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "Відкрити редактор наборів параметрів на цьому підменю."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "Показати метадані зображень."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "Зображення для обробки."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "Не вибрано жодного зображення."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "Набору параметрів «{0}» більше не існує. Відкрийте параметри, щоб оновити контекстне меню."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "Набір параметрів є некоректним."

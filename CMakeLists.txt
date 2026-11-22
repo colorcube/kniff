@@ -89,6 +89,8 @@ if(KNIFF_BUILD_IMAGE)
         qt-shell/image/PresetForm.cpp
         qt-shell/image/SettingsDialog.h
         qt-shell/image/SettingsDialog.cpp
+        qt-shell/image/MetadataDialog.h
+        qt-shell/image/MetadataDialog.cpp
     )
     target_link_libraries(kniff-image PRIVATE kniff_qt_common)
     target_link_options(kniff-image PRIVATE $<$<CONFIG:Release>:-Wl,--gc-sections -s>)

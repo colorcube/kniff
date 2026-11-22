@@ -122,11 +122,175 @@ msgid "Convert to…"
 msgstr ""
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr ""
+
+#: kniff-image-cli
+msgid "File"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Name"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Size"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Format"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Software"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr ""
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr ""
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr ""
+
+#: kniff-image-cli
+msgid "fired"
+msgstr ""
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Location"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Place"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Description"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Title"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Author"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr ""
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr ""
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr ""
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr ""
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr ""
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
+msgstr ""
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr ""
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr ""
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
 msgstr ""
 
 #: qt-shell/image/PresetForm.cpp:40
@@ -183,10 +347,6 @@ msgstr ""
 
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
-msgstr ""
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
 msgstr ""
 
 #: qt-shell/image/PresetForm.cpp:101
@@ -281,7 +441,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr ""
 
@@ -309,40 +469,44 @@ msgid ""
 "{0}"
 msgstr ""
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr ""
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr ""
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr ""
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr ""
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr ""
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr ""
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr ""
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr ""
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr ""
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr ""

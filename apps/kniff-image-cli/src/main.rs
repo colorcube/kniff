@@ -17,7 +17,7 @@ use kniff_core::job::{Done, FileOutcome, Progress, run_batch};
 use kniff_core::output::OutputRule;
 use kniff_core::paths;
 use kniff_image_ops::{
-    ImageParams, ImagePresetFile, OutFormat, ResizeMode, TOOL, Transform, default_presets, msgids, process, service_menu,
+    ImageParams, ImagePresetFile, OutFormat, ResizeMode, TOOL, Transform, default_presets, image_info, msgids, process, service_menu,
 };
 
 #[derive(Parser)]
@@ -41,6 +41,14 @@ enum Cmd {
     Servicemenu {
         #[command(subcommand)]
         action: MenuAction,
+    },
+    /// Show the metadata of images (camera, date, location, …).
+    Info {
+        /// Print JSON instead of text.
+        #[arg(long)]
+        json: bool,
+        #[arg(required = true)]
+        files: Vec<PathBuf>,
     },
     /// Print all msgids of the Rust side, one per line (for the translation template).
     Msgids,
@@ -235,6 +243,27 @@ fn main() -> ExitCode {
                 MenuAction::Uninstall => {
                     service_menu(&load()?, "kniff-image").uninstall(&paths::user_servicemenu_dir()).map_err(|e| e.to_string())?
                 }
+            }
+            Ok(true)
+        })(),
+        Cmd::Info { json, files } => (|| {
+            let tr = Translator::from_env(TOOL);
+            for f in &files {
+                let info = image_info(f, &tr).map_err(|e| format!("{}: {e}", f.display()))?;
+                if json {
+                    println!("{}", serde_json::to_string_pretty(&info).map_err(|e| e.to_string())?);
+                    continue;
+                }
+                for sec in &info.sections {
+                    println!("{}", sec.title);
+                    for (k, v) in &sec.rows {
+                        println!("  {k:<24} {v}");
+                    }
+                }
+                if let Some(g) = &info.gps {
+                    println!("  https://www.openstreetmap.org/?mlat={0}&mlon={1}#map=15/{0}/{1}", g.latitude, g.longitude);
+                }
+                println!();
             }
             Ok(true)
         })(),

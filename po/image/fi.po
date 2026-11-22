@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "Muunna muotoon…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "Näytä metatiedot"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "Tiedosto"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "Nimi"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "Koko"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "Muoto"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "Mitat"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "Megapikselit"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "Väriprofiili"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "Kamera"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "Objektiivi"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "Sarjanumero"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "Ohjelmisto"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "Kuvausasetukset"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "Kuvausaika"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "Valotusaika"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "Aukko"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "Polttoväli"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "35 mm:n vastaavuus"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "Valotuksen korjaus"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "Salama"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "välähti"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "ei välähtänyt"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "Sijainti"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "Koordinaatit"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "Korkeus"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "Paikka"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "Kuvaus"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "Otsikko"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "Kuvateksti"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "Avainsanat"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "Arvio"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "Oikeudet"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "Tekijä"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "Tekijänoikeus"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "Käyttöehdot"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "upotettu"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "Tiedosto ei sisällä metatietoja."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "Asetukset…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Jo hyvin pakattu — tulos ei olisi pienempi"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "Sulje"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "Kopioi"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "Näytä kartalla"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "Koko:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "Kierrä:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "Tiedosto"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "Pikavalikko:"
 msgid "Save"
 msgstr "Tallenna"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "Peru"
 
@@ -325,40 +485,44 @@ msgstr ""
 "Esiasetuksia ei voitu tallentaa:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "Käsittele {0} tiedostoa"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "Muuta kuvien kokoa, pakkaa, muunna ja kierrä kuvia, poista metatiedot."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "Suorita esiasetus, jolla on tämä tunniste."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "Kysy tämän alivalikon valinnat ja suorita sitten."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "Avaa esiasetusmuokkain tämän alivalikon kohdalta."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "Näytä kuvien metatiedot."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "Käsiteltävät kuvat."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "Kuvia ei ole valittu."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "Esiasetusta ”{0}” ei enää ole. Päivitä pikavalikko avaamalla asetukset."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "Esiasetus on virheellinen."

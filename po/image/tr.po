@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "Şuna dönüştür…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "Üst veriyi göster"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "Dosya"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "Ad"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "Boyut"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "Biçim"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "Boyutlar"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "Megapiksel"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "Renk profili"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "Kamera"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "Mercek"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "Seri numarası"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "Yazılım"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "Çekim"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "Çekim tarihi"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "Pozlama süresi"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "Diyafram"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "Odak uzaklığı"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "35 mm eşdeğeri"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "Pozlama telafisi"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "Flaş"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "patladı"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "patlamadı"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "Konum"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "Koordinatlar"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "Rakım"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "Yer"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "Açıklama"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "Başlık"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "Altyazı"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "Anahtar sözcükler"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "Puan"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "Haklar"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "Yazar"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "Telif hakkı"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "Kullanım koşulları"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "gömülü"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "Bu dosya üst veri içermiyor."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "Ayarlar…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Zaten iyi sıkıştırılmış — sonuç daha küçük olmazdı"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "Kapat"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "Kopyala"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "Haritada göster"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "Boyut:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "Döndür:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "Dosya"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "Bağlam menüsü:"
 msgid "Save"
 msgstr "Kaydet"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "İptal"
 
@@ -325,40 +485,44 @@ msgstr ""
 "Ön ayarlar kaydedilemedi:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "{0} dosyayı işle"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "Görüntüleri yeniden boyutlandırın, sıkıştırın, dönüştürün ve döndürün, üst veriyi kaldırın."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "Bu kimliğe sahip ön ayarı çalıştır."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "Bu alt menünün seçeneklerini sor, ardından çalıştır."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "Ön ayar düzenleyicisini bu alt menüde aç."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "Görüntülerin üst verisini göster."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "İşlenecek görüntüler."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "Görüntü seçilmedi."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "“{0}” ön ayarı artık yok. Bağlam menüsünü güncellemek için ayarları açın."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "Ön ayar geçersiz."

@@ -758,6 +758,7 @@ name = "kniff-image-ops"
 version = "0.1.0"
 dependencies = [
  "craft-image-codecs",
+ "craft-metadata",
  "fast_image_resize",
  "kniff-core",
  "serde",

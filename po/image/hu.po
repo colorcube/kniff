@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "Konvertálás más formátumba…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "Metaadatok megjelenítése"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "Fájl"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "Név"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "Méret"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "Formátum"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "Méretek"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "Megapixel"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "Színprofil"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "Fényképezőgép"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "Objektív"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "Sorozatszám"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "Szoftver"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "Felvétel"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "Felvétel dátuma"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "Expozíciós idő"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "Rekesz"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "Fókusztávolság"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "35 mm-es egyenérték"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "Expozíciókorrekció"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "Vaku"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "villant"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "nem villant"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "Hely"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "Koordináták"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "Magasság"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "Helyszín"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "Leírás"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "Cím"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "Képaláírás"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "Kulcsszavak"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "Értékelés"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "Jogok"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "Szerző"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "Szerzői jog"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "Felhasználási feltételek"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "beágyazott"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "Ez a fájl nem tartalmaz metaadatokat."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "Beállítások…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Már jól tömörített — az eredmény nem lenne kisebb"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "Bezárás"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "Másolás"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "Megjelenítés térképen"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "Méret:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "Forgatás:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "Fájl"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "Helyi menü:"
 msgid "Save"
 msgstr "Mentés"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -325,40 +485,44 @@ msgstr ""
 "Az előbeállítások nem menthetők:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "{0} fájl feldolgozása"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "Képek átméretezése, tömörítése, konvertálása és forgatása, metaadatok eltávolítása."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "Az ezzel az azonosítóval rendelkező előbeállítás futtatása."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "Rákérdezés az almenü beállításaira, majd futtatás."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "Az előbeállítás-szerkesztő megnyitása ennél az almenünél."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "A képek metaadatainak megjelenítése."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "Feldolgozandó képek."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "Nincs kijelölt kép."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "A(z) „{0}” előbeállítás már nem létezik. Nyissa meg a beállításokat a helyi menü frissítéséhez."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "Az előbeállítás érvénytelen."

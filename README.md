@@ -7,7 +7,7 @@ Every tool is a separate package:
 
 | Package | What it does | Status |
 |---|---|---|
-| `kniff-image` | resize, compress, convert (JPEG, PNG, WebP, AVIF), rotate, remove metadata | first version |
+| `kniff-image` | resize, compress, convert (JPEG, PNG, WebP, AVIF), rotate, show and remove metadata | first version |
 | `kniff-pdf` | merge, split, compress (incl. scans), extract | planned |
 | `kniff-video` | compress for sharing (via ffmpeg) | planned |
 
@@ -32,6 +32,7 @@ kniff-image-cli presets
 kniff-image-cli run --preset resize-1280 *.jpg
 kniff-image-cli run --resize 1600 --quality 80 --strip --suffix _small *.jpg
 kniff-image-cli run --resize 1200x630! --format webp photo.png      # fill & crop
+kniff-image-cli info photo.jpg                                       # camera, date, location, …
 ```
 
 ## Building

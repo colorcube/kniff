@@ -4,6 +4,7 @@
 //   kniff-image --settings <group> …     preset editor, showing that submenu's presets
 //   kniff-image --preset <id> <files>    run a preset (service menu)
 //   kniff-image --custom <group> <files> ask for options, then run once
+//   kniff-image --show-metadata <files>  show camera, date, location, … (read-only)
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QDialog>
@@ -19,6 +20,7 @@
 
 #include "BatchSession.h"
 #include "Kniff.h"
+#include "MetadataDialog.h"
 #include "PresetForm.h"
 #include "SettingsDialog.h"
 
@@ -50,6 +52,18 @@ QString groupTitle(const QString &group)
         if (g.toObject().value(QStringLiteral("id")).toString() == group)
             return g.toObject().value(QStringLiteral("title")).toString();
     return T("Image tools");
+}
+
+// exec() a dialog. For docs and CI: KNIFF_SCREENSHOT=file.png saves the dialog and closes it.
+int execDialog(QDialog &dlg)
+{
+    const QString shot = qEnvironmentVariable("KNIFF_SCREENSHOT");
+    if (!shot.isEmpty())
+        QTimer::singleShot(500, &dlg, [&dlg, shot] {
+            dlg.grab().save(shot);
+            dlg.reject();
+        });
+    return dlg.exec();
 }
 
 // Dialog for a one-off run; returns an empty object if cancelled.
@@ -101,13 +115,24 @@ int main(int argc, char *argv[])
     const QCommandLineOption presetOpt(QStringLiteral("preset"), T("Run the preset with this id."), QStringLiteral("id"));
     const QCommandLineOption customOpt(QStringLiteral("custom"), T("Ask for the options of this submenu, then run."), QStringLiteral("group"));
     const QCommandLineOption settingsOpt(QStringLiteral("settings"), T("Open the preset editor at this submenu."), QStringLiteral("group"));
-    parser.addOptions({presetOpt, customOpt, settingsOpt});
+    const QCommandLineOption metadataOpt(QStringLiteral("show-metadata"), T("Show the metadata of the images."));
+    parser.addOptions({presetOpt, customOpt, settingsOpt, metadataOpt});
     parser.addPositionalArgument(QStringLiteral("files"), T("Images to process."), QStringLiteral("[files…]"));
     parser.process(app);
 
     QStringList files;
     for (const QString &f : parser.positionalArguments())
         files << QFileInfo(f).absoluteFilePath();
+
+    if (parser.isSet(metadataOpt)) {
+        if (files.isEmpty()) {
+            QMessageBox::information(nullptr, T("Image tools"), T("No images selected."));
+            return 1;
+        }
+        MetadataDialog dlg(files);
+        execDialog(dlg);
+        return 0;
+    }
 
     const bool runPreset = parser.isSet(presetOpt);
     const bool runCustom = parser.isSet(customOpt);
@@ -118,14 +143,7 @@ int main(int argc, char *argv[])
             return 1;
         }
         SettingsDialog dlg(parser.value(settingsOpt));
-        // For docs and CI: KNIFF_SCREENSHOT=file.png saves the dialog and closes it.
-        const QString shot = qEnvironmentVariable("KNIFF_SCREENSHOT");
-        if (!shot.isEmpty())
-            QTimer::singleShot(500, &dlg, [&dlg, shot] {
-                dlg.grab().save(shot);
-                dlg.reject();
-            });
-        dlg.exec();
+        execDialog(dlg);
         return 0;
     }
 

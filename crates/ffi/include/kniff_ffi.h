@@ -22,6 +22,8 @@ char *kniff_image_groups_json(void);
 int32_t kniff_image_save_presets_json(const char *json, char **error);
 int32_t kniff_image_reset_presets(char **error);
 void kniff_image_refresh_servicemenu(void);
+/* metadata of one image for display (JSON, see src/lib.rs) */
+char *kniff_image_metadata_json(const char *path);
 
 /* jobs: callbacks are invoked from worker threads */
 typedef struct KniffJob KniffJob;

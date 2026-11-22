@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "다른 형식으로 변환…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "메타데이터 보기"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "파일"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "이름"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "크기"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "형식"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "해상도"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "메가픽셀"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "색상 프로필"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "카메라"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "렌즈"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "일련 번호"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "소프트웨어"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "촬영"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "촬영 날짜"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "노출 시간"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "조리개"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "초점 거리"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "35 mm 환산"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "노출 보정"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "플래시"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "발광"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "발광 안 함"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "위치"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "좌표"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "고도"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "장소"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "설명"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "제목"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "캡션"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "키워드"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "등급"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "권리"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "작성자"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "저작권"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "이용 약관"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "포함됨"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "이 파일에는 메타데이터가 없습니다."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "설정…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "이미 잘 압축됨 — 결과가 더 작아지지 않음"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "닫기"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "복사"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "지도에 표시"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "크기:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "회전:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "파일"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "컨텍스트 메뉴:"
 msgid "Save"
 msgstr "저장"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "취소"
 
@@ -325,40 +485,44 @@ msgstr ""
 "프리셋을 저장할 수 없습니다:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "파일 {0}개 처리"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "이미지 크기 조정, 압축, 변환, 회전 및 메타데이터 삭제."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "이 ID를 가진 프리셋을 실행합니다."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "이 하위 메뉴의 옵션을 물어본 다음 실행합니다."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "이 하위 메뉴에서 프리셋 편집기를 엽니다."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "이미지의 메타데이터를 표시합니다."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "처리할 이미지."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "선택한 이미지가 없습니다."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "프리셋 “{0}”이(가) 더 이상 존재하지 않습니다. 설정을 열어 컨텍스트 메뉴를 업데이트하십시오."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "프리셋이 잘못되었습니다."

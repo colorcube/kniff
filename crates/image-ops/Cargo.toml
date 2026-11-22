@@ -12,6 +12,7 @@ workspace = true
 [dependencies]
 kniff-core.workspace = true
 craft-image-codecs.workspace = true
+craft-metadata.workspace = true
 fast_image_resize.workspace = true
 thiserror.workspace = true
 serde.workspace = true

@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "Převést do…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "Zobrazit metadata"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "Soubor"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "Název"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "Velikost"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "Formát"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "Rozměry"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "Megapixely"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "Barevný profil"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "Fotoaparát"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "Objektiv"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "Sériové číslo"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "Software"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "Snímání"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "Datum pořízení"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "Expoziční čas"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "Clona"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "Ohnisková vzdálenost"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "Ekvivalent 35 mm"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "Korekce expozice"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "Blesk"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "odpálen"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "neodpálen"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "Poloha"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "Souřadnice"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "Nadmořská výška"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "Místo"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "Popis"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "Titulek"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "Popisek"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "Klíčová slova"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "Hodnocení"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "Práva"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "Autor"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "Copyright"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "Podmínky použití"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "vložený"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "Tento soubor neobsahuje žádná metadata."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "Nastavení…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Již dobře komprimováno — výsledek by nebyl menší"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "Zavřít"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "Kopírovat"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "Zobrazit na mapě"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "Velikost:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "Otočit:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "Soubor"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "Kontextová nabídka:"
 msgid "Save"
 msgstr "Uložit"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -325,40 +485,44 @@ msgstr ""
 "Předvolby nelze uložit:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "Zpracovat soubory: {0}"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "Změna velikosti, komprese, převod a otáčení obrázků, odstranění metadat."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "Spustit předvolbu s tímto ID."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "Zeptat se na volby této podnabídky a poté spustit."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "Otevřít editor předvoleb u této podnabídky."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "Zobrazit metadata obrázků."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "Obrázky ke zpracování."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "Nejsou vybrány žádné obrázky."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "Předvolba „{0}“ již neexistuje. Otevřete nastavení a aktualizujte kontextovou nabídku."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "Předvolba je neplatná."

@@ -5,6 +5,7 @@
 //!
 //! This crate is the only place that talks to craft-image-codecs, so API changes there stay here.
 
+mod info;
 mod params;
 mod presets;
 mod resize;
@@ -18,6 +19,7 @@ use craft_image_codecs as codecs;
 use kniff_core::job::Done;
 use kniff_core::output::{OutputRule, target_path, write_atomic};
 
+pub use info::{Gps, ImageInfo, Section, image_info};
 pub use params::{ImageParams, OutFormat, ResizeMode, Transform};
 pub use presets::{APP_ICON, GROUPS, Group, MENU_TITLE, default_presets, mime_types, msgids, service_menu};
 

@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "Преобразовать в…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "Показать метаданные"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "Файл"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "Имя"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "Размер"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "Формат"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "Размеры"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "Мегапиксели"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "Цветовой профиль"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "Камера"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "Объектив"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "Серийный номер"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "Программа"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "Съёмка"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "Дата съёмки"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "Выдержка"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "Диафрагма"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "Фокусное расстояние"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "Эквивалент 35 мм"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "Экспокоррекция"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "Вспышка"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "сработала"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "не сработала"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "Местоположение"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "Координаты"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "Высота"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "Место"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "Описание"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "Заголовок"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "Подпись"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "Ключевые слова"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "Оценка"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "Права"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "Автор"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "Авторские права"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "Условия использования"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "встроен"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "Этот файл не содержит метаданных."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "Параметры…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Уже хорошо сжато — результат не будет меньше"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "Закрыть"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "Копировать"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "Показать на карте"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "Размер:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "Поворот:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "Файл"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "Контекстное меню:"
 msgid "Save"
 msgstr "Сохранить"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -325,40 +485,44 @@ msgstr ""
 "Не удалось сохранить предустановки:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "Обработать файлы: {0}"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "Изменение размера, сжатие, преобразование и поворот изображений, удаление метаданных."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "Выполнить предустановку с этим идентификатором."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "Запросить параметры этого подменю, затем выполнить."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "Открыть редактор предустановок на этом подменю."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "Показать метаданные изображений."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "Изображения для обработки."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "Изображения не выбраны."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "Предустановка «{0}» больше не существует. Откройте параметры, чтобы обновить контекстное меню."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "Недопустимая предустановка."

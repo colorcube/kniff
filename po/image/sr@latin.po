@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "Pretvori u…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "Prikaži metapodatke"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "Fajl"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "Ime"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "Veličina"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "Format"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "Dimenzije"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "Megapikseli"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "Profil boja"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "Fotoaparat"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "Objektiv"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "Serijski broj"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "Softver"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "Snimanje"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "Datum snimanja"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "Vreme ekspozicije"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "Otvor blende"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "Žižna daljina"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "Ekvivalent 35 mm"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "Kompenzacija ekspozicije"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "Blic"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "okinut"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "nije okinut"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "Lokacija"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "Koordinate"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "Nadmorska visina"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "Mesto"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "Opis"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "Naslov"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "Natpis"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "Ključne reči"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "Ocena"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "Prava"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "Autor"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "Autorska prava"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "Uslovi korišćenja"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "ugrađen"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "Ovaj fajl ne sadrži metapodatke."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "Podešavanja…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Već dobro komprimovano — rezultat ne bi bio manji"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "Zatvori"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "Kopiraj"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "Prikaži na mapi"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "Veličina:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "Rotacija:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "Fajl"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "Kontekstni meni:"
 msgid "Save"
 msgstr "Sačuvaj"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "Odustani"
 
@@ -325,40 +485,44 @@ msgstr ""
 "Nije moguće sačuvati pretpodešavanja:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "Obradi fajlove: {0}"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "Promena veličine, komprimovanje, pretvaranje i rotiranje slika, uklanjanje metapodataka."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "Izvrši pretpodešavanje sa ovim identifikatorom."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "Pitaj za opcije ovog podmenija, zatim izvrši."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "Otvori uređivač pretpodešavanja na ovom podmeniju."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "Prikaži metapodatke slika."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "Slike za obradu."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "Nema izabranih slika."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "Pretpodešavanje „{0}“ više ne postoji. Otvorite podešavanja da biste ažurirali kontekstni meni."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "Pretpodešavanje nije ispravno."

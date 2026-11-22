@@ -19,7 +19,7 @@ use kniff_core::i18n::Translator;
 use kniff_core::job::{BatchReport, Done, FileOutcome, Progress, run_batch};
 use kniff_core::paths;
 use kniff_core::preset::PresetFile;
-use kniff_image_ops::{GROUPS, ImagePreset, ImagePresetFile, TOOL, default_presets, process, service_menu};
+use kniff_image_ops::{GROUPS, ImagePreset, ImagePresetFile, TOOL, default_presets, image_info, process, service_menu};
 use serde_json::json;
 
 // ---------------------------------------------------------------------------------------------
@@ -162,6 +162,21 @@ pub extern "C" fn kniff_image_refresh_servicemenu() {
             let _ = menu.install(&dir);
         }
     });
+}
+
+/// Metadata of one image for display: `{"sections": [{"title", "rows": [[label, value]]}],
+/// "gps": {"latitude", "longitude"} | null, "has_metadata": bool}` or `{"error": "…"}`.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn kniff_image_metadata_json(path: *const c_char) -> *mut c_char {
+    let path = unsafe { cstr(path) };
+    guard(ptr::null_mut(), || {
+        let tr = Translator::from_env(TOOL);
+        let v = match image_info(std::path::Path::new(path), &tr) {
+            Ok(info) => serde_json::to_value(&info).unwrap_or_default(),
+            Err(e) => json!({"error": e.to_string()}),
+        };
+        owned(&v.to_string())
+    })
 }
 
 // ---------------------------------------------------------------------------------------------

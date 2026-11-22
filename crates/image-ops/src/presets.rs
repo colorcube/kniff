@@ -28,6 +28,8 @@ pub const GROUPS: &[Group] = &[
 
 /// Title of the single submenu (default layout).
 pub const MENU_TITLE: &str = "Image tools";
+/// Menu entry that opens the metadata viewer.
+pub const SHOW_METADATA: &str = "Show metadata";
 /// The tool's own icon.
 pub const APP_ICON: &str = "de.colorcube.kniff.image";
 
@@ -173,6 +175,18 @@ pub fn service_menu(presets: &ImagePresetFile, executable: &str) -> ServiceMenu 
                     args: vec!["--preset".into(), p.id.clone()],
                 })
                 .collect();
+            // Viewing needs no preset, so it is always there.
+            if g.id == "metadata" {
+                entries.insert(
+                    0,
+                    MenuEntry {
+                        id: "show-metadata".into(),
+                        label: Label::Msgid(SHOW_METADATA.into()),
+                        icon: Some("exifinfo".into()),
+                        args: vec!["--show-metadata".into()],
+                    },
+                );
+            }
             // A group the user emptied disappears completely, including its "custom" entry.
             if let Some((label, icon)) = g.custom.filter(|_| !entries.is_empty()) {
                 entries.push(MenuEntry {
@@ -215,6 +229,8 @@ pub fn msgids() -> Vec<String> {
     ids.extend(GROUPS.iter().map(|g| g.title.to_owned()));
     ids.extend(default_presets().presets.into_iter().map(|p| p.name));
     ids.extend(GROUPS.iter().filter_map(|g| g.custom).map(|(label, _)| label.to_owned()));
+    ids.push(SHOW_METADATA.into());
+    ids.extend(crate::info::MSGIDS.iter().map(|s| (*s).to_owned()));
     ids.push("Settings…".into());
     ids.push(crate::SKIPPED_NOT_SMALLER.into());
     ids

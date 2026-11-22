@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "转换为…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "显示元数据"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "文件"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "名称"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "大小"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "格式"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "尺寸"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "百万像素"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "颜色配置文件"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "相机"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "镜头"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "序列号"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "软件"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "拍摄"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "拍摄日期"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "曝光时间"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "光圈"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "焦距"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "35 mm 等效焦距"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "曝光补偿"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "闪光灯"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "已闪光"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "未闪光"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "位置"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "坐标"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "海拔"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "地点"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "描述"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "标题"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "说明文字"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "关键字"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "评分"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "版权信息"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "作者"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "版权"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "使用条款"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "已嵌入"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "此文件不包含元数据。"
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "设置…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "已充分压缩 — 结果不会更小"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "关闭"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "复制"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "在地图上显示"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "大小："
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "旋转："
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "文件"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "右键菜单："
 msgid "Save"
 msgstr "保存"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "取消"
 
@@ -325,40 +485,44 @@ msgstr ""
 "无法保存预设：\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "处理 {0} 个文件"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "调整图像大小、压缩、转换和旋转图像，移除元数据。"
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "运行具有此 ID 的预设。"
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "询问此子菜单的选项，然后运行。"
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "在此子菜单处打开预设编辑器。"
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "显示图像的元数据。"
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "要处理的图像。"
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "未选择图像。"
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "预设“{0}”已不存在。请打开设置以更新右键菜单。"
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "预设无效。"

@@ -21,6 +21,7 @@ kniff-image-ops = { path = "crates/image-ops" }
 # craft-libs: unreleased and changing daily, so it is pinned to a commit. For local development
 # against the checkout, see scripts/dev-patch.sh (writes a git-ignored .cargo/config.toml).
 craft-image-codecs = { git = "https://github.com/storytold/craft-libs", rev = "a49329e71e32ad93794ab595c41f33209a7d2220", features = ["avif", "heif", "threads"] }
+craft-metadata = { git = "https://github.com/storytold/craft-libs", rev = "a49329e71e32ad93794ab595c41f33209a7d2220" }
 
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }

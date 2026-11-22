@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "تبدیل به…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "نمایش فراداده"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "پرونده"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "نام"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "اندازه"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "قالب"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "ابعاد"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "مگاپیکسل"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "نمایه رنگ"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "دوربین"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "لنز"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "شماره سریال"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "نرم‌افزار"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "عکاسی"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "تاریخ عکاسی"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "زمان نوردهی"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "دریچه دیافراگم"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "فاصله کانونی"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "معادل 35 mm"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "جبران نوردهی"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "فلاش"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "زده شد"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "زده نشد"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "مکان"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "مختصات"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "ارتفاع"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "محل"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "توضیحات"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "عنوان"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "زیرنویس"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "کلیدواژه‌ها"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "امتیاز"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "حقوق"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "نویسنده"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "حق نشر"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "شرایط استفاده"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "جاسازی‌شده"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "این پرونده هیچ فراداده‌ای ندارد."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "تنظیمات…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "از قبل به‌خوبی فشرده شده — نتیجه کوچک‌تر نمی‌شود"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "بستن"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "رونوشت"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "نمایش روی نقشه"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "اندازه:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "چرخش:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "پرونده"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "منوی زمینه:"
 msgid "Save"
 msgstr "ذخیره"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "لغو"
 
@@ -325,40 +485,44 @@ msgstr ""
 "پیش‌تنظیم‌ها ذخیره نشدند:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "پردازش {0} پرونده"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "تغییر اندازه، فشرده‌سازی، تبدیل و چرخش تصاویر، حذف فراداده."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "اجرای پیش‌تنظیم با این شناسه."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "پرسیدن گزینه‌های این زیرمنو و سپس اجرا."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "باز کردن ویرایشگر پیش‌تنظیم در این زیرمنو."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "نمایش فراداده تصاویر."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "تصاویر برای پردازش."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "هیچ تصویری انتخاب نشده است."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "پیش‌تنظیم «{0}» دیگر وجود ندارد. برای به‌روزرسانی منوی زمینه، تنظیمات را باز کنید."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "پیش‌تنظیم نامعتبر است."

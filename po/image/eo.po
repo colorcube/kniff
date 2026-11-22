@@ -136,12 +136,176 @@ msgid "Convert to…"
 msgstr "Konverti al…"
 
 #: kniff-image-cli
+msgid "Show metadata"
+msgstr "Montri metadatenojn"
+
+#: kniff-image-cli
+msgid "File"
+msgstr "Dosiero"
+
+#: kniff-image-cli
+msgid "Name"
+msgstr "Nomo"
+
+#: kniff-image-cli
+msgid "Size"
+msgstr "Grandeco"
+
+#: kniff-image-cli
+msgid "Format"
+msgstr "Formato"
+
+#: kniff-image-cli
+msgid "Dimensions"
+msgstr "Dimensioj"
+
+#: kniff-image-cli
+msgid "Megapixels"
+msgstr "Megabilderoj"
+
+#: kniff-image-cli
+msgid "Colour profile"
+msgstr "Kolorprofilo"
+
+#: kniff-image-cli
+msgid "Camera"
+msgstr "Fotilo"
+
+#: kniff-image-cli
+msgid "Lens"
+msgstr "Objektivo"
+
+#: kniff-image-cli
+msgid "Serial number"
+msgstr "Seria numero"
+
+#: kniff-image-cli
+msgid "Software"
+msgstr "Programaro"
+
+#: kniff-image-cli
+msgid "Recording"
+msgstr "Fotado"
+
+#: kniff-image-cli
+msgid "Date taken"
+msgstr "Dato de fotado"
+
+#: kniff-image-cli
+msgid "Exposure time"
+msgstr "Eksponotempo"
+
+#: kniff-image-cli
+msgid "Aperture"
+msgstr "Aperturo"
+
+#: kniff-image-cli
+msgid "ISO"
+msgstr "ISO"
+
+#: kniff-image-cli
+msgid "Focal length"
+msgstr "Fokusa distanco"
+
+#: kniff-image-cli
+msgid "35 mm equivalent"
+msgstr "35-mm-ekvivalento"
+
+#: kniff-image-cli
+msgid "Exposure compensation"
+msgstr "Eksponokompenso"
+
+#: kniff-image-cli
+msgid "Flash"
+msgstr "Fulmo"
+
+#: kniff-image-cli
+msgid "fired"
+msgstr "ekfulmis"
+
+#: kniff-image-cli
+msgid "not fired"
+msgstr "ne ekfulmis"
+
+#: kniff-image-cli
+msgid "Location"
+msgstr "Loko"
+
+#: kniff-image-cli
+msgid "Coordinates"
+msgstr "Koordinatoj"
+
+#: kniff-image-cli
+msgid "Altitude"
+msgstr "Alteco"
+
+#: kniff-image-cli
+msgid "Place"
+msgstr "Loknomo"
+
+#: kniff-image-cli
+msgid "Description"
+msgstr "Priskribo"
+
+#: kniff-image-cli
+msgid "Title"
+msgstr "Titolo"
+
+#: kniff-image-cli
+msgid "Caption"
+msgstr "Subskribo"
+
+#: kniff-image-cli
+msgid "Keywords"
+msgstr "Ŝlosilvortoj"
+
+#: kniff-image-cli
+msgid "Rating"
+msgstr "Takso"
+
+#: kniff-image-cli
+msgid "Rights"
+msgstr "Rajtoj"
+
+#: kniff-image-cli
+msgid "Author"
+msgstr "Aŭtoro"
+
+#: kniff-image-cli
+msgid "Copyright"
+msgstr "Kopirajto"
+
+#: kniff-image-cli
+msgid "Usage terms"
+msgstr "Uzkondiĉoj"
+
+#: kniff-image-cli
+msgid "embedded"
+msgstr "enkorpigita"
+
+#: kniff-image-cli
+msgid "This file contains no metadata."
+msgstr "Ĉi tiu dosiero enhavas neniujn metadatenojn."
+
+#: kniff-image-cli
 msgid "Settings…"
 msgstr "Agordoj…"
 
 #: kniff-image-cli
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Jam bone kunpremita — la rezulto ne estus pli malgranda"
+
+#: qt-shell/image/MetadataDialog.cpp:44
+msgid "Close"
+msgstr "Fermi"
+
+#: qt-shell/image/MetadataDialog.cpp:45
+msgid "Copy"
+msgstr "Kopii"
+
+#: qt-shell/image/MetadataDialog.cpp:47
+msgid "Show on map"
+msgstr "Montri sur mapo"
 
 #: qt-shell/image/PresetForm.cpp:40
 msgid "Preset"
@@ -198,10 +362,6 @@ msgstr "Grandeco:"
 #: qt-shell/image/PresetForm.cpp:94
 msgid "Rotate:"
 msgstr "Rotacii:"
-
-#: qt-shell/image/PresetForm.cpp:98
-msgid "File"
-msgstr "Dosiero"
 
 #: qt-shell/image/PresetForm.cpp:101
 msgid "Keep format"
@@ -295,7 +455,7 @@ msgstr "Kunteksta menuo:"
 msgid "Save"
 msgstr "Konservi"
 
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:72
+#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
 msgid "Cancel"
 msgstr "Nuligi"
 
@@ -325,40 +485,44 @@ msgstr ""
 "La antaŭagordoj ne povis esti konservitaj:\n"
 "{0}"
 
-#: qt-shell/image/main.cpp:71
+#: qt-shell/image/main.cpp:85
 #, c++-format
 msgid "Process {0} files"
 msgstr "Trakti {0} dosierojn"
 
-#: qt-shell/image/main.cpp:98
+#: qt-shell/image/main.cpp:112
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "Ŝanĝi grandecon, kunpremi, konverti kaj rotacii bildojn, forigi metadatenojn."
 
-#: qt-shell/image/main.cpp:101
+#: qt-shell/image/main.cpp:115
 msgid "Run the preset with this id."
 msgstr "Ruli la antaŭagordon kun ĉi tiu identigilo."
 
-#: qt-shell/image/main.cpp:102
+#: qt-shell/image/main.cpp:116
 msgid "Ask for the options of this submenu, then run."
 msgstr "Demandi la opciojn de ĉi tiu submenuo, poste ruli."
 
-#: qt-shell/image/main.cpp:103
+#: qt-shell/image/main.cpp:117
 msgid "Open the preset editor at this submenu."
 msgstr "Malfermi la antaŭagordan redaktilon ĉe ĉi tiu submenuo."
 
-#: qt-shell/image/main.cpp:105
+#: qt-shell/image/main.cpp:118
+msgid "Show the metadata of the images."
+msgstr "Montri la metadatenojn de la bildoj."
+
+#: qt-shell/image/main.cpp:120
 msgid "Images to process."
 msgstr "Traktotaj bildoj."
 
-#: qt-shell/image/main.cpp:117
+#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
 msgid "No images selected."
 msgstr "Neniu bildo elektita."
 
-#: qt-shell/image/main.cpp:139
+#: qt-shell/image/main.cpp:157
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "La antaŭagordo “{0}” ne plu ekzistas. Malfermu la agordojn por ĝisdatigi la kuntekstan menuon."
 
-#: qt-shell/image/main.cpp:153
+#: qt-shell/image/main.cpp:171
 msgid "The preset is invalid."
 msgstr "La antaŭagordo ne validas."

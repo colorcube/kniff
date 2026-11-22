@@ -110,6 +110,7 @@ fn default_presets_roundtrip_toml_and_render_menu() {
     assert!(main.contains("Icon=transform-scale\nExec=kniff-image --preset resize-1280 %F"));
     assert!(main.contains("Exec=kniff-image --custom resize %F"));
     assert!(main.contains("Exec=kniff-image --settings %F"));
+    assert!(main.contains("Icon=exifinfo\nExec=kniff-image --show-metadata %F"));
     // Every action has an icon.
     assert_eq!(main.matches("[Desktop Action").count(), main.matches("\nIcon=").count() - 1);
 }
