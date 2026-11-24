@@ -1,0 +1,208 @@
+# tr translation of kniff (video).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 19:29+0100\n"
+"PO-Revision-Date: 2026-11-22 20:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: kniff-video-cli
+msgid "Video tools"
+msgstr "Video araçları"
+
+#: kniff-video-cli
+msgid "Compress video"
+msgstr "Videoyu sıkıştır"
+
+#: kniff-video-cli
+msgid "Convert video"
+msgstr "Videoyu dönüştür"
+
+#: kniff-video-cli
+msgid "Audio track"
+msgstr "Ses parçası"
+
+#: kniff-video-cli
+msgid "Compress for sharing (720p, small)"
+msgstr "Paylaşım için sıkıştır (720p, küçük)"
+
+#: kniff-video-cli
+msgid "Compress, good quality (1080p)"
+msgstr "Sıkıştır, iyi kalite (1080p)"
+
+#: kniff-video-cli
+msgid "Compress to 25 MB"
+msgstr "25 MB'a sıkıştır"
+
+#: kniff-video-cli
+msgid "Compress to 10 MB"
+msgstr "10 MB'a sıkıştır"
+
+#: kniff-video-cli
+msgid "Compress with H.265 (1080p, half the size)"
+msgstr "H.265 ile sıkıştır (1080p, yarı boyut)"
+
+#: kniff-video-cli
+msgid "Convert to MP4 (plays everywhere)"
+msgstr "MP4'e dönüştür (her yerde oynatılır)"
+
+#: kniff-video-cli
+msgid "Remove audio"
+msgstr "Sesi kaldır"
+
+#: kniff-video-cli
+msgid "Extract audio"
+msgstr "Sesi çıkar"
+
+#: kniff-video-cli
+msgid "Compress…"
+msgstr "Sıkıştır…"
+
+#: kniff-video-cli
+msgid "Settings…"
+msgstr "Ayarlar…"
+
+#: kniff-video-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Zaten iyi sıkıştırılmış — sonuç daha küçük olmazdı"
+
+#: kniff-video-cli
+msgid "Already smaller than the target size"
+msgstr "Zaten hedef boyuttan küçük"
+
+#: kniff-video-cli
+msgid "The video has no audio track."
+msgstr "Videoda ses parçası yok."
+
+#: kniff-video-cli
+msgid "The target size is too small for this video length."
+msgstr "Hedef boyut bu video uzunluğu için çok küçük."
+
+#: kniff-video-cli
+msgid "ffmpeg is not installed."
+msgstr "ffmpeg kurulu değil."
+
+#: kniff-video-cli
+msgid "This ffmpeg has no encoder for the chosen video format."
+msgstr "Bu ffmpeg seçilen video biçimi için kodlayıcı içermiyor."
+
+#: qt-shell/video/PresetForm.cpp:61
+msgid "Video"
+msgstr "Video"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a file size"
+msgstr "Bir dosya boyutuna sıkıştır"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a quality"
+msgstr "Bir kaliteye sıkıştır"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "High"
+msgstr "Yüksek"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Medium"
+msgstr "Orta"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Small file"
+msgstr "Küçük dosya"
+
+#: qt-shell/video/PresetForm.cpp:67
+msgid "Quality:"
+msgstr "Kalite:"
+
+#: qt-shell/video/PresetForm.cpp:72
+msgid "File size:"
+msgstr "Dosya boyutu:"
+
+#: qt-shell/video/PresetForm.cpp:74 qt-shell/video/PresetForm.cpp:79
+msgid "Unchanged"
+msgstr "Değiştirilmemiş"
+
+#: qt-shell/video/PresetForm.cpp:77
+msgid "Limit for the shorter side, also for portrait videos. Smaller videos are not enlarged."
+msgstr "Kısa kenar için sınır, dikey videolarda da geçerli. Daha küçük videolar büyütülmez."
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "AV1 (smallest, slow)"
+msgstr "AV1 (en küçük, yavaş)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.264 (plays everywhere)"
+msgstr "H.264 (her yerde oynatılır)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.265 (smaller, newer devices)"
+msgstr "H.265 (daha küçük, yeni aygıtlar)"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Fast"
+msgstr "Hızlı"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Normal"
+msgstr "Normal"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Slow (smaller file)"
+msgstr "Yavaş (daha küçük dosya)"
+
+#: qt-shell/video/PresetForm.cpp:86
+msgid "Task:"
+msgstr "Görev:"
+
+#: qt-shell/video/PresetForm.cpp:89
+msgid "Resolution:"
+msgstr "Çözünürlük:"
+
+#: qt-shell/video/PresetForm.cpp:90
+msgid "Frame rate:"
+msgstr "Kare hızı:"
+
+#: qt-shell/video/PresetForm.cpp:91
+msgid "Video format:"
+msgstr "Video biçimi:"
+
+#: qt-shell/video/PresetForm.cpp:92
+msgid "Speed:"
+msgstr "Hız:"
+
+#: qt-shell/video/PresetForm.cpp:95
+msgid "Audio"
+msgstr "Ses"
+
+#: qt-shell/video/PresetForm.cpp:101
+msgid "Audio quality:"
+msgstr "Ses kalitesi:"
+
+#: qt-shell/video/main.cpp:16
+msgid "Compress and convert videos, remove or extract audio."
+msgstr "Videoları sıkıştırın ve dönüştürün, sesi kaldırın veya çıkarın."
+
+#: qt-shell/video/main.cpp:17
+msgid "Videos to process."
+msgstr "İşlenecek videolar."
+
+#: qt-shell/video/main.cpp:18
+msgid "No videos selected."
+msgstr "Video seçilmedi."
+
+#: qt-shell/video/main.cpp:19
+msgid "One “Video tools” submenu"
+msgstr "Tek bir “Video araçları” alt menüsü"
+
+#: qt-shell/video/main.cpp:31
+msgid "ffmpeg is not installed. Please install the ffmpeg package."
+msgstr "ffmpeg kurulu değil. Lütfen ffmpeg paketini kurun."

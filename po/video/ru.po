@@ -1,0 +1,208 @@
+# ru translation of kniff (video).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 19:29+0100\n"
+"PO-Revision-Date: 2026-11-22 20:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: kniff-video-cli
+msgid "Video tools"
+msgstr "Инструменты для видео"
+
+#: kniff-video-cli
+msgid "Compress video"
+msgstr "Сжать видео"
+
+#: kniff-video-cli
+msgid "Convert video"
+msgstr "Преобразовать видео"
+
+#: kniff-video-cli
+msgid "Audio track"
+msgstr "Звуковая дорожка"
+
+#: kniff-video-cli
+msgid "Compress for sharing (720p, small)"
+msgstr "Сжать для отправки (720p, маленький)"
+
+#: kniff-video-cli
+msgid "Compress, good quality (1080p)"
+msgstr "Сжать, хорошее качество (1080p)"
+
+#: kniff-video-cli
+msgid "Compress to 25 MB"
+msgstr "Сжать до 25 MB"
+
+#: kniff-video-cli
+msgid "Compress to 10 MB"
+msgstr "Сжать до 10 MB"
+
+#: kniff-video-cli
+msgid "Compress with H.265 (1080p, half the size)"
+msgstr "Сжать в H.265 (1080p, вдвое меньше)"
+
+#: kniff-video-cli
+msgid "Convert to MP4 (plays everywhere)"
+msgstr "Преобразовать в MP4 (воспроизводится везде)"
+
+#: kniff-video-cli
+msgid "Remove audio"
+msgstr "Удалить звук"
+
+#: kniff-video-cli
+msgid "Extract audio"
+msgstr "Извлечь звук"
+
+#: kniff-video-cli
+msgid "Compress…"
+msgstr "Сжать…"
+
+#: kniff-video-cli
+msgid "Settings…"
+msgstr "Параметры…"
+
+#: kniff-video-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Уже хорошо сжато — результат не будет меньше"
+
+#: kniff-video-cli
+msgid "Already smaller than the target size"
+msgstr "Уже меньше целевого размера"
+
+#: kniff-video-cli
+msgid "The video has no audio track."
+msgstr "В видео нет звуковой дорожки."
+
+#: kniff-video-cli
+msgid "The target size is too small for this video length."
+msgstr "Целевой размер слишком мал для такой длительности видео."
+
+#: kniff-video-cli
+msgid "ffmpeg is not installed."
+msgstr "ffmpeg не установлен."
+
+#: kniff-video-cli
+msgid "This ffmpeg has no encoder for the chosen video format."
+msgstr "В этой сборке ffmpeg нет кодировщика для выбранного видеоформата."
+
+#: qt-shell/video/PresetForm.cpp:61
+msgid "Video"
+msgstr "Видео"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a file size"
+msgstr "Сжать до размера файла"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a quality"
+msgstr "Сжать до качества"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "High"
+msgstr "Высокое"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Medium"
+msgstr "Среднее"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Small file"
+msgstr "Маленький файл"
+
+#: qt-shell/video/PresetForm.cpp:67
+msgid "Quality:"
+msgstr "Качество:"
+
+#: qt-shell/video/PresetForm.cpp:72
+msgid "File size:"
+msgstr "Размер файла:"
+
+#: qt-shell/video/PresetForm.cpp:74 qt-shell/video/PresetForm.cpp:79
+msgid "Unchanged"
+msgstr "Без изменений"
+
+#: qt-shell/video/PresetForm.cpp:77
+msgid "Limit for the shorter side, also for portrait videos. Smaller videos are not enlarged."
+msgstr "Ограничение для короткой стороны, в том числе для вертикальных видео. Видео меньшего размера не увеличиваются."
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "AV1 (smallest, slow)"
+msgstr "AV1 (самый маленький, медленно)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.264 (plays everywhere)"
+msgstr "H.264 (воспроизводится везде)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.265 (smaller, newer devices)"
+msgstr "H.265 (меньше, новые устройства)"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Fast"
+msgstr "Быстро"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Normal"
+msgstr "Обычно"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Slow (smaller file)"
+msgstr "Медленно (файл меньше)"
+
+#: qt-shell/video/PresetForm.cpp:86
+msgid "Task:"
+msgstr "Задача:"
+
+#: qt-shell/video/PresetForm.cpp:89
+msgid "Resolution:"
+msgstr "Разрешение:"
+
+#: qt-shell/video/PresetForm.cpp:90
+msgid "Frame rate:"
+msgstr "Частота кадров:"
+
+#: qt-shell/video/PresetForm.cpp:91
+msgid "Video format:"
+msgstr "Формат видео:"
+
+#: qt-shell/video/PresetForm.cpp:92
+msgid "Speed:"
+msgstr "Скорость:"
+
+#: qt-shell/video/PresetForm.cpp:95
+msgid "Audio"
+msgstr "Звук"
+
+#: qt-shell/video/PresetForm.cpp:101
+msgid "Audio quality:"
+msgstr "Качество звука:"
+
+#: qt-shell/video/main.cpp:16
+msgid "Compress and convert videos, remove or extract audio."
+msgstr "Сжатие и преобразование видео, удаление или извлечение звука."
+
+#: qt-shell/video/main.cpp:17
+msgid "Videos to process."
+msgstr "Видео для обработки."
+
+#: qt-shell/video/main.cpp:18
+msgid "No videos selected."
+msgstr "Видео не выбраны."
+
+#: qt-shell/video/main.cpp:19
+msgid "One “Video tools” submenu"
+msgstr "Одно подменю «Инструменты для видео»"
+
+#: qt-shell/video/main.cpp:31
+msgid "ffmpeg is not installed. Please install the ffmpeg package."
+msgstr "ffmpeg не установлен. Установите пакет ffmpeg."

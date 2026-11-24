@@ -35,7 +35,7 @@ bool JobRunner::start(const QByteArray &presetJson, const QStringList &files)
         storage.push_back(f.toUtf8());
         ptrs.push_back(storage.back().constData());
     }
-    m_job = m_start(presetJson.constData(), ptrs.data(), ptrs.size(), &JobRunner::onProgress, &JobRunner::onFinished, this);
+    m_job = m_start(presetJson.constData(), ptrs.data(), ptrs.size(), &JobRunner::onProgress, &JobRunner::onFraction, &JobRunner::onFinished, this);
     return m_job != nullptr;
 }
 
@@ -55,6 +55,17 @@ void JobRunner::onProgress(void *ctx, size_t done, size_t total, int32_t status,
         self,
         [self, done, total, status, in, out, msg] {
             Q_EMIT self->fileDone(int(done), int(total), status, in, out, msg);
+        },
+        Qt::QueuedConnection);
+}
+
+void JobRunner::onFraction(void *ctx, double fraction)
+{
+    auto *self = static_cast<JobRunner *>(ctx);
+    QMetaObject::invokeMethod(
+        self,
+        [self, fraction] {
+            Q_EMIT self->fraction(fraction);
         },
         Qt::QueuedConnection);
 }

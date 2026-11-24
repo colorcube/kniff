@@ -41,11 +41,13 @@ BatchSession::BatchSession(JobRunner::StartFn start, const QString &title, const
     connect(m_showTimer, &QTimer::timeout, this, &BatchSession::showProgress);
     connect(m_runner, &JobRunner::fileDone, this, &BatchSession::onFileDone);
     connect(m_runner, &JobRunner::finished, this, &BatchSession::onFinished);
+    connect(m_runner, &JobRunner::fraction, this, &BatchSession::onFraction);
 }
 
 bool BatchSession::run(const QByteArray &presetJson, const QStringList &files)
 {
     m_total = int(files.size());
+    m_files = files;
     if (!m_runner->start(presetJson, files))
         return false;
     m_showTimer->start(kProgressDelayMs);
@@ -68,11 +70,11 @@ void BatchSession::showProgress()
     m_bar = new QProgressBar(dlg);
     m_bar->setRange(0, m_total);
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Cancel, dlg);
-    buttons->button(QDialogButtonBox::Cancel)->setText(T("Cancel"));
+    buttons->button(QDialogButtonBox::Cancel)->setText(TR("Cancel"));
     connect(buttons, &QDialogButtonBox::rejected, this, [this] {
         m_runner->cancel();
         if (m_label)
-            m_label->setText(T("Cancelling…"));
+            m_label->setText(TR("Cancelling…"));
     });
     lay->addWidget(m_label);
     lay->addWidget(m_bar);
@@ -81,10 +83,24 @@ void BatchSession::showProgress()
     dlg->show();
 }
 
+void BatchSession::onFraction(double overall)
+{
+    m_fine = true;
+    if (!m_dialog || !m_bar || !m_label)
+        return;
+    m_bar->setRange(0, 1000);
+    m_bar->setValue(int(overall * 1000.0));
+    const int index = std::min(int(overall * m_total), m_total - 1);
+    if (index >= 0 && index < m_files.size())
+        m_label->setText(trf("{0} of {1}: {2}", QString::number(index + 1), QString::number(m_total), QFileInfo(m_files.at(index)).fileName()));
+}
+
 void BatchSession::onFileDone(int done, int total, int status, const QString &input, const QString &, const QString &message)
 {
     if (status == KNIFF_SKIPPED)
         m_skipped << QStringLiteral("%1: %2").arg(QFileInfo(input).fileName(), message);
+    if (m_fine)
+        return;
     if (m_dialog && m_bar && m_label) {
         m_bar->setMaximum(total);
         m_bar->setValue(done);
@@ -128,7 +144,7 @@ void BatchSession::onFinished(const QJsonObject &summary)
     if (!m_skipped.isEmpty())
         body << trf("{0} files unchanged:", QString::number(m_skipped.size())) << m_skipped.mid(0, 5);
     if (ok == 0 && !m_skipped.isEmpty() && !cancelled)
-        head = T("No files changed");
+        head = TR("No files changed");
     notify(head, body.join(QLatin1Char('\n')), outputs);
 }
 
@@ -142,7 +158,7 @@ void BatchSession::notify(const QString &summary, const QString &body, const QSt
     m_outputs = outputs;
     QStringList actions;
     if (!outputs.isEmpty())
-        actions << QStringLiteral("default") << T("Show in folder");
+        actions << QStringLiteral("default") << TR("Show in folder");
     QVariantMap hints;
     hints.insert(QStringLiteral("desktop-entry"), m_desktopEntry);
 

@@ -5,9 +5,7 @@
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
-#include <QJsonArray>
 #include <QLabel>
-#include <QLineEdit>
 #include <QSpinBox>
 #include <QVBoxLayout>
 
@@ -27,53 +25,42 @@ int indexOf(const char *const (&values)[N], const QString &v)
             return int(i);
     return 0;
 }
+
+QStringList iconNames()
+{
+    return {QStringLiteral("transform-scale"),
+            QStringLiteral("zoom-out"),
+            QStringLiteral("document-send"),
+            QStringLiteral("view-preview"),
+            QStringLiteral("archive-insert"),
+            QStringLiteral("globe"),
+            QStringLiteral("image-jpeg"),
+            QStringLiteral("image-png"),
+            QStringLiteral("image-x-generic"),
+            QStringLiteral("object-rotate-right"),
+            QStringLiteral("object-rotate-left"),
+            QStringLiteral("transform-rotate"),
+            QStringLiteral("object-flip-horizontal"),
+            QStringLiteral("object-flip-vertical"),
+            QStringLiteral("rotation-allowed"),
+            QStringLiteral("edit-clear-all"),
+            QStringLiteral("exifinfo"),
+            QStringLiteral("mail-attachment"),
+            QStringLiteral("smartphone"),
+            QStringLiteral("camera-photo"),
+            QStringLiteral("photo"),
+            QStringLiteral("document-export")};
+}
 }
 
-PresetForm::PresetForm(Mode mode, const QJsonArray &groups, QWidget *parent)
-    : QWidget(parent)
-    , m_mode(mode)
+ImagePresetForm::ImagePresetForm(Mode mode, const QJsonArray &groups, QWidget *parent)
+    : PresetFormBase(mode, groups, iconNames(), parent)
 {
-    auto *root = new QVBoxLayout(this);
-    root->setContentsMargins(0, 0, 0, 0);
-
-    if (mode == Mode::Preset) {
-        m_general = new QGroupBox(T("Preset"), this);
-        auto *f = new QFormLayout(m_general);
-        m_name = new QLineEdit(m_general);
-        m_group = new QComboBox(m_general);
-        for (const auto &g : groups) {
-            const QJsonObject o = g.toObject();
-            m_group->addItem(QIcon::fromTheme(o.value(QStringLiteral("icon")).toString()), o.value(QStringLiteral("title")).toString(),
-                             o.value(QStringLiteral("id")).toString());
-        }
-        m_inMenu = new QCheckBox(T("Show in the context menu"), m_general);
-        // Icon: a few fitting theme icons, or any icon name typed in.
-        m_icon = new QComboBox(m_general);
-        m_icon->setEditable(true);
-        m_icon->setInsertPolicy(QComboBox::NoInsert);
-        for (const char *name : {"transform-scale", "zoom-out", "document-send", "view-preview", "archive-insert", "globe", "image-jpeg",
-                                 "image-png", "image-x-generic", "object-rotate-right", "object-rotate-left", "transform-rotate",
-                                 "object-flip-horizontal", "object-flip-vertical", "rotation-allowed", "edit-clear-all", "exifinfo",
-                                 "mail-attachment", "smartphone", "camera-photo", "photo", "document-export"}) {
-            const QString n = QString::fromLatin1(name);
-            m_icon->addItem(QIcon::fromTheme(n), n);
-        }
-        f->addRow(T("Name:"), m_name);
-        f->addRow(T("Icon:"), m_icon);
-        f->addRow(T("Group:"), m_group);
-        f->addRow(QString(), m_inMenu);
-        root->addWidget(m_general);
-        connect(m_name, &QLineEdit::textEdited, this, &PresetForm::emitChanged);
-        connect(m_group, &QComboBox::currentIndexChanged, this, &PresetForm::emitChanged);
-        connect(m_inMenu, &QCheckBox::toggled, this, &PresetForm::emitChanged);
-        connect(m_icon, &QComboBox::currentTextChanged, this, &PresetForm::emitChanged);
-    }
-
     // Image
-    auto *image = new QGroupBox(T("Image"), this);
+    auto *image = new QGroupBox(TR("Image"), this);
     auto *fi = new QFormLayout(image);
     m_resizeMode = new QComboBox(image);
-    m_resizeMode->addItems({T("Unchanged"), T("Longer side"), T("Percent"), T("Fit inside"), T("Fill and crop")});
+    m_resizeMode->addItems({TR("Unchanged"), TR("Longer side"), TR("Percent"), TR("Fit inside"), TR("Fill and crop")});
     m_size1 = new QSpinBox(image);
     m_size1->setRange(1, 50000);
     m_times = new QLabel(QStringLiteral("×"), image);
@@ -84,22 +71,22 @@ PresetForm::PresetForm(Mode mode, const QJsonArray &groups, QWidget *parent)
     sizeRow->addWidget(m_times);
     sizeRow->addWidget(m_size2);
     sizeRow->addStretch();
-    m_upscale = new QCheckBox(T("Enlarge smaller images"), image);
+    m_upscale = new QCheckBox(TR("Enlarge smaller images"), image);
     m_transform = new QComboBox(image);
-    m_transform->addItems({T("Unchanged"), T("Straighten using Exif orientation"), T("Rotate 90° clockwise"), T("Rotate 180°"),
-                           T("Rotate 90° counter-clockwise"), T("Mirror horizontally"), T("Mirror vertically")});
-    fi->addRow(T("Size:"), m_resizeMode);
+    m_transform->addItems({TR("Unchanged"), TR("Straighten using Exif orientation"), TR("Rotate 90° clockwise"), TR("Rotate 180°"),
+                           TR("Rotate 90° counter-clockwise"), TR("Mirror horizontally"), TR("Mirror vertically")});
+    fi->addRow(TR("Size:"), m_resizeMode);
     fi->addRow(QString(), sizeRow);
     fi->addRow(QString(), m_upscale);
-    fi->addRow(T("Rotate:"), m_transform);
-    root->addWidget(image);
+    fi->addRow(TR("Rotate:"), m_transform);
+    contentLayout()->addWidget(image);
 
     // File
-    auto *file = new QGroupBox(T("File"), this);
+    auto *file = new QGroupBox(TR("File"), this);
     auto *ff = new QFormLayout(file);
     m_format = new QComboBox(file);
-    m_format->addItems({T("Keep format"), QStringLiteral("JPEG"), QStringLiteral("PNG"), QStringLiteral("WebP"), QStringLiteral("AVIF")});
-    m_setQuality = new QCheckBox(T("Quality:"), file);
+    m_format->addItems({TR("Keep format"), QStringLiteral("JPEG"), QStringLiteral("PNG"), QStringLiteral("WebP"), QStringLiteral("AVIF")});
+    m_setQuality = new QCheckBox(TR("Quality:"), file);
     m_quality = new QSpinBox(file);
     m_quality->setRange(1, 100);
     m_quality->setValue(85);
@@ -107,56 +94,27 @@ PresetForm::PresetForm(Mode mode, const QJsonArray &groups, QWidget *parent)
     qRow->addWidget(m_setQuality);
     qRow->addWidget(m_quality);
     qRow->addStretch();
-    m_progressive = new QCheckBox(T("Progressive JPEG"), file);
-    m_strip = new QCheckBox(T("Remove metadata (Exif, GPS, XMP, comments)"), file);
-    m_keepIcc = new QCheckBox(T("Keep colour profile"), file);
-    ff->addRow(T("Format:"), m_format);
+    m_progressive = new QCheckBox(TR("Progressive JPEG"), file);
+    m_strip = new QCheckBox(TR("Remove metadata (Exif, GPS, XMP, comments)"), file);
+    m_keepIcc = new QCheckBox(TR("Keep colour profile"), file);
+    ff->addRow(TR("Format:"), m_format);
     ff->addRow(QString(), qRow);
     ff->addRow(QString(), m_progressive);
     ff->addRow(QString(), m_strip);
     ff->addRow(QString(), m_keepIcc);
-    root->addWidget(file);
-
-    // Output
-    auto *out = new QGroupBox(T("Save as"), this);
-    auto *fo = new QFormLayout(out);
-    m_suffix = new QLineEdit(out);
-    m_suffix->setPlaceholderText(QStringLiteral("_1280"));
-    m_subdir = new QLineEdit(out);
-    m_subdir->setPlaceholderText(T("(same folder)"));
-    m_overwrite = new QCheckBox(T("Overwrite existing files, including the original"), out);
-    fo->addRow(T("Name suffix:"), m_suffix);
-    fo->addRow(T("Subfolder:"), m_subdir);
-    fo->addRow(QString(), m_overwrite);
-    root->addWidget(out);
-    root->addStretch();
+    contentLayout()->addWidget(file);
 
     for (QComboBox *c : {m_resizeMode, m_transform, m_format})
-        connect(c, &QComboBox::currentIndexChanged, this, &PresetForm::emitChanged);
+        connect(c, &QComboBox::currentIndexChanged, this, &ImagePresetForm::emitChanged);
     for (QSpinBox *s : {m_size1, m_size2, m_quality})
-        connect(s, &QSpinBox::valueChanged, this, &PresetForm::emitChanged);
-    for (QCheckBox *c : {m_upscale, m_setQuality, m_progressive, m_strip, m_keepIcc, m_overwrite})
-        connect(c, &QCheckBox::toggled, this, &PresetForm::emitChanged);
-    for (QLineEdit *e : {m_suffix, m_subdir})
-        connect(e, &QLineEdit::textEdited, this, &PresetForm::emitChanged);
-    updateEnabled();
+        connect(s, &QSpinBox::valueChanged, this, &ImagePresetForm::emitChanged);
+    for (QCheckBox *c : {m_upscale, m_setQuality, m_progressive, m_strip, m_keepIcc})
+        connect(c, &QCheckBox::toggled, this, &ImagePresetForm::emitChanged);
+    finishLayout();
 }
 
-void PresetForm::setPreset(const QJsonObject &preset)
+void ImagePresetForm::loadParams(const QJsonObject &p)
 {
-    m_loading = true;
-    m_preset = preset;
-    const QJsonObject p = preset.value(QStringLiteral("params")).toObject();
-    const QJsonObject o = preset.value(QStringLiteral("output")).toObject();
-
-    if (m_general) {
-        const QString name = preset.value(QStringLiteral("name")).toString();
-        m_name->setText(preset.value(QStringLiteral("translate_name")).toBool() ? kniff::tr(name.toUtf8().constData()) : name);
-        m_group->setCurrentIndex(std::max(0, m_group->findData(preset.value(QStringLiteral("group")).toString())));
-        m_inMenu->setChecked(preset.value(QStringLiteral("in_menu")).toBool(true));
-        m_icon->setCurrentText(preset.value(QStringLiteral("icon")).toString());
-    }
-
     const QJsonObject r = p.value(QStringLiteral("resize")).toObject();
     const QString mode = r.value(QStringLiteral("mode")).toString();
     m_resizeMode->setCurrentIndex(indexOf(kResizeModes, mode));
@@ -181,36 +139,10 @@ void PresetForm::setPreset(const QJsonObject &preset)
     m_progressive->setChecked(p.value(QStringLiteral("progressive")).toBool());
     m_strip->setChecked(p.value(QStringLiteral("strip_metadata")).toBool());
     m_keepIcc->setChecked(p.value(QStringLiteral("keep_icc")).toBool(true));
-
-    m_suffix->setText(o.value(QStringLiteral("suffix")).toString());
-    m_subdir->setText(o.value(QStringLiteral("subdir")).toString());
-    m_overwrite->setChecked(o.value(QStringLiteral("overwrite")).toBool());
-    m_loading = false;
-    updateEnabled();
 }
 
-QJsonObject PresetForm::preset() const
+QJsonObject ImagePresetForm::storeParams(QJsonObject p) const
 {
-    QJsonObject preset = m_preset;
-    if (m_general) {
-        const QString original = preset.value(QStringLiteral("name")).toString();
-        const bool translated = preset.value(QStringLiteral("translate_name")).toBool();
-        const QString shown = translated ? kniff::tr(original.toUtf8().constData()) : original;
-        if (m_name->text() != shown) {
-            // The user renamed a built-in preset: from now on it is plain text.
-            preset.insert(QStringLiteral("name"), m_name->text());
-            preset.insert(QStringLiteral("translate_name"), false);
-        }
-        preset.insert(QStringLiteral("group"), m_group->currentData().toString());
-        preset.insert(QStringLiteral("in_menu"), m_inMenu->isChecked());
-        const QString icon = m_icon->currentText().trimmed();
-        if (icon.isEmpty())
-            preset.remove(QStringLiteral("icon"));
-        else
-            preset.insert(QStringLiteral("icon"), icon);
-    }
-
-    QJsonObject p = preset.value(QStringLiteral("params")).toObject();
     const int rm = m_resizeMode->currentIndex();
     if (rm == 0) {
         p.insert(QStringLiteral("resize"), QJsonValue::Null);
@@ -234,17 +166,10 @@ QJsonObject PresetForm::preset() const
     p.insert(QStringLiteral("progressive"), m_progressive->isChecked());
     p.insert(QStringLiteral("strip_metadata"), m_strip->isChecked());
     p.insert(QStringLiteral("keep_icc"), m_keepIcc->isChecked());
-    preset.insert(QStringLiteral("params"), p);
-
-    const QString subdir = m_subdir->text().trimmed();
-    preset.insert(QStringLiteral("output"),
-                  QJsonObject{{QStringLiteral("suffix"), m_suffix->text()},
-                              {QStringLiteral("subdir"), subdir.isEmpty() ? QJsonValue(QJsonValue::Null) : QJsonValue(subdir)},
-                              {QStringLiteral("overwrite"), m_overwrite->isChecked()}});
-    return preset;
+    return p;
 }
 
-void PresetForm::updateEnabled()
+void ImagePresetForm::updateEnabled()
 {
     const int rm = m_resizeMode->currentIndex();
     m_size1->setEnabled(rm != 0);
@@ -256,11 +181,4 @@ void PresetForm::updateEnabled()
     m_upscale->setEnabled(rm != 0);
     m_quality->setEnabled(m_setQuality->isChecked());
     m_keepIcc->setEnabled(m_strip->isChecked());
-}
-
-void PresetForm::emitChanged()
-{
-    updateEnabled();
-    if (!m_loading)
-        Q_EMIT changed();
 }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>de.colorcube.kniff.video</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>kniff – Video Tools</name>
+  <name xml:lang="de">kniff – Videowerkzeuge</name>
+  <summary>Compress and convert videos from Dolphin's context menu</summary>
+  <summary xml:lang="de">Videos im Dolphin-Kontextmenü komprimieren und konvertieren</summary>
+  <description>
+    <p>Adds a submenu to Dolphin's context menu for videos: compress for sharing (by quality or to a file size such as
+      25 MB), convert to MP4, remove or extract the audio track. All entries are presets you can change. Uses ffmpeg.
+      Originals are never overwritten.</p>
+  </description>
+  <launchable type="desktop-id">de.colorcube.kniff.video.desktop</launchable>
+  <url type="homepage">https://github.com/colorcube/kniff</url>
+  <developer id="de.colorcube"><name>René Fritz</name></developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-11-22"/>
+  </releases>
+</component>

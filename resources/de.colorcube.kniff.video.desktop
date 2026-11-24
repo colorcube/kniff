@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Video Tools
+Name[de]=Videowerkzeuge
+GenericName=Video presets
+GenericName[de]=Video-Voreinstellungen
+Comment=Presets for compressing and converting videos from Dolphin's context menu
+Comment[de]=Voreinstellungen zum Komprimieren und Konvertieren von Videos im Dolphin-Kontextmenü
+Exec=kniff-video %F
+Icon=de.colorcube.kniff.video
+Terminal=false
+NoDisplay=true
+Categories=AudioVideo;Video;Qt;KDE;
+MimeType=video/mp4;video/quicktime;video/x-matroska;video/webm;video/x-msvideo;video/mpeg;video/3gpp;

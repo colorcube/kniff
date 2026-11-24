@@ -54,5 +54,7 @@ QString formatBytes(qint64 bytes);
 
 } // namespace kniff
 
-// Marker for xgettext (scripts/update-pot.sh): T("…") is translated at runtime.
-#define T(msgid) kniff::tr(msgid)
+// Marker for xgettext (scripts/update-pot.sh): TR("…") is translated at runtime.
+#define TR(msgid) kniff::tr(msgid)
+// Marks a msgid for xgettext without translating it (translated later with kniff::tr).
+#define N_(msgid) msgid

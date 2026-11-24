@@ -1,0 +1,208 @@
+# ja translation of kniff (video).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 19:29+0100\n"
+"PO-Revision-Date: 2026-11-22 20:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: kniff-video-cli
+msgid "Video tools"
+msgstr "動画ツール"
+
+#: kniff-video-cli
+msgid "Compress video"
+msgstr "動画を圧縮"
+
+#: kniff-video-cli
+msgid "Convert video"
+msgstr "動画を変換"
+
+#: kniff-video-cli
+msgid "Audio track"
+msgstr "音声トラック"
+
+#: kniff-video-cli
+msgid "Compress for sharing (720p, small)"
+msgstr "共有用に圧縮 (720p、小)"
+
+#: kniff-video-cli
+msgid "Compress, good quality (1080p)"
+msgstr "高画質で圧縮 (1080p)"
+
+#: kniff-video-cli
+msgid "Compress to 25 MB"
+msgstr "25 MB に圧縮"
+
+#: kniff-video-cli
+msgid "Compress to 10 MB"
+msgstr "10 MB に圧縮"
+
+#: kniff-video-cli
+msgid "Compress with H.265 (1080p, half the size)"
+msgstr "H.265 で圧縮 (1080p、半分のサイズ)"
+
+#: kniff-video-cli
+msgid "Convert to MP4 (plays everywhere)"
+msgstr "MP4 に変換 (どこでも再生可能)"
+
+#: kniff-video-cli
+msgid "Remove audio"
+msgstr "音声を削除"
+
+#: kniff-video-cli
+msgid "Extract audio"
+msgstr "音声を抽出"
+
+#: kniff-video-cli
+msgid "Compress…"
+msgstr "圧縮…"
+
+#: kniff-video-cli
+msgid "Settings…"
+msgstr "設定…"
+
+#: kniff-video-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "すでに十分圧縮されています — 結果は小さくなりません"
+
+#: kniff-video-cli
+msgid "Already smaller than the target size"
+msgstr "すでに目標サイズより小さいです"
+
+#: kniff-video-cli
+msgid "The video has no audio track."
+msgstr "この動画には音声トラックがありません。"
+
+#: kniff-video-cli
+msgid "The target size is too small for this video length."
+msgstr "この動画の長さに対して目標サイズが小さすぎます。"
+
+#: kniff-video-cli
+msgid "ffmpeg is not installed."
+msgstr "ffmpeg がインストールされていません。"
+
+#: kniff-video-cli
+msgid "This ffmpeg has no encoder for the chosen video format."
+msgstr "この ffmpeg には選択した動画形式のエンコーダがありません。"
+
+#: qt-shell/video/PresetForm.cpp:61
+msgid "Video"
+msgstr "動画"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a file size"
+msgstr "ファイルサイズを指定して圧縮"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a quality"
+msgstr "画質を指定して圧縮"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "High"
+msgstr "高"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Medium"
+msgstr "中"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Small file"
+msgstr "小さいファイル"
+
+#: qt-shell/video/PresetForm.cpp:67
+msgid "Quality:"
+msgstr "品質:"
+
+#: qt-shell/video/PresetForm.cpp:72
+msgid "File size:"
+msgstr "ファイルサイズ:"
+
+#: qt-shell/video/PresetForm.cpp:74 qt-shell/video/PresetForm.cpp:79
+msgid "Unchanged"
+msgstr "変更しない"
+
+#: qt-shell/video/PresetForm.cpp:77
+msgid "Limit for the shorter side, also for portrait videos. Smaller videos are not enlarged."
+msgstr "短辺の上限 (縦向きの動画にも適用)。小さい動画は拡大されません。"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "AV1 (smallest, slow)"
+msgstr "AV1 (最小、低速)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.264 (plays everywhere)"
+msgstr "H.264 (どこでも再生可能)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.265 (smaller, newer devices)"
+msgstr "H.265 (小さい、新しいデバイス向け)"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Fast"
+msgstr "高速"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Normal"
+msgstr "標準"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Slow (smaller file)"
+msgstr "低速 (ファイルが小さい)"
+
+#: qt-shell/video/PresetForm.cpp:86
+msgid "Task:"
+msgstr "タスク:"
+
+#: qt-shell/video/PresetForm.cpp:89
+msgid "Resolution:"
+msgstr "解像度:"
+
+#: qt-shell/video/PresetForm.cpp:90
+msgid "Frame rate:"
+msgstr "フレームレート:"
+
+#: qt-shell/video/PresetForm.cpp:91
+msgid "Video format:"
+msgstr "動画形式:"
+
+#: qt-shell/video/PresetForm.cpp:92
+msgid "Speed:"
+msgstr "速度:"
+
+#: qt-shell/video/PresetForm.cpp:95
+msgid "Audio"
+msgstr "音声"
+
+#: qt-shell/video/PresetForm.cpp:101
+msgid "Audio quality:"
+msgstr "音声品質:"
+
+#: qt-shell/video/main.cpp:16
+msgid "Compress and convert videos, remove or extract audio."
+msgstr "動画を圧縮・変換し、音声を削除または抽出します。"
+
+#: qt-shell/video/main.cpp:17
+msgid "Videos to process."
+msgstr "処理する動画。"
+
+#: qt-shell/video/main.cpp:18
+msgid "No videos selected."
+msgstr "動画が選択されていません。"
+
+#: qt-shell/video/main.cpp:19
+msgid "One “Video tools” submenu"
+msgstr "単一の「動画ツール」サブメニュー"
+
+#: qt-shell/video/main.cpp:31
+msgid "ffmpeg is not installed. Please install the ffmpeg package."
+msgstr "ffmpeg がインストールされていません。ffmpeg パッケージをインストールしてください。"

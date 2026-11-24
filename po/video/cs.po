@@ -1,0 +1,208 @@
+# cs translation of kniff (video).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 19:29+0100\n"
+"PO-Revision-Date: 2026-11-22 20:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: kniff-video-cli
+msgid "Video tools"
+msgstr "Nástroje pro video"
+
+#: kniff-video-cli
+msgid "Compress video"
+msgstr "Komprimovat video"
+
+#: kniff-video-cli
+msgid "Convert video"
+msgstr "Převést video"
+
+#: kniff-video-cli
+msgid "Audio track"
+msgstr "Zvuková stopa"
+
+#: kniff-video-cli
+msgid "Compress for sharing (720p, small)"
+msgstr "Komprimovat pro sdílení (720p, malé)"
+
+#: kniff-video-cli
+msgid "Compress, good quality (1080p)"
+msgstr "Komprimovat, dobrá kvalita (1080p)"
+
+#: kniff-video-cli
+msgid "Compress to 25 MB"
+msgstr "Komprimovat na 25 MB"
+
+#: kniff-video-cli
+msgid "Compress to 10 MB"
+msgstr "Komprimovat na 10 MB"
+
+#: kniff-video-cli
+msgid "Compress with H.265 (1080p, half the size)"
+msgstr "Komprimovat pomocí H.265 (1080p, poloviční velikost)"
+
+#: kniff-video-cli
+msgid "Convert to MP4 (plays everywhere)"
+msgstr "Převést do MP4 (přehraje se všude)"
+
+#: kniff-video-cli
+msgid "Remove audio"
+msgstr "Odstranit zvuk"
+
+#: kniff-video-cli
+msgid "Extract audio"
+msgstr "Extrahovat zvuk"
+
+#: kniff-video-cli
+msgid "Compress…"
+msgstr "Komprimovat…"
+
+#: kniff-video-cli
+msgid "Settings…"
+msgstr "Nastavení…"
+
+#: kniff-video-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Již dobře komprimováno — výsledek by nebyl menší"
+
+#: kniff-video-cli
+msgid "Already smaller than the target size"
+msgstr "Již menší než cílová velikost"
+
+#: kniff-video-cli
+msgid "The video has no audio track."
+msgstr "Video nemá zvukovou stopu."
+
+#: kniff-video-cli
+msgid "The target size is too small for this video length."
+msgstr "Cílová velikost je pro délku tohoto videa příliš malá."
+
+#: kniff-video-cli
+msgid "ffmpeg is not installed."
+msgstr "ffmpeg není nainstalován."
+
+#: kniff-video-cli
+msgid "This ffmpeg has no encoder for the chosen video format."
+msgstr "Tento ffmpeg nemá kodér pro zvolený formát videa."
+
+#: qt-shell/video/PresetForm.cpp:61
+msgid "Video"
+msgstr "Video"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a file size"
+msgstr "Komprimovat na velikost souboru"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a quality"
+msgstr "Komprimovat na kvalitu"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "High"
+msgstr "Vysoká"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Medium"
+msgstr "Střední"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Small file"
+msgstr "Malý soubor"
+
+#: qt-shell/video/PresetForm.cpp:67
+msgid "Quality:"
+msgstr "Kvalita:"
+
+#: qt-shell/video/PresetForm.cpp:72
+msgid "File size:"
+msgstr "Velikost souboru:"
+
+#: qt-shell/video/PresetForm.cpp:74 qt-shell/video/PresetForm.cpp:79
+msgid "Unchanged"
+msgstr "Beze změny"
+
+#: qt-shell/video/PresetForm.cpp:77
+msgid "Limit for the shorter side, also for portrait videos. Smaller videos are not enlarged."
+msgstr "Omezení kratší strany, i pro videa na výšku. Menší videa se nezvětšují."
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "AV1 (smallest, slow)"
+msgstr "AV1 (nejmenší, pomalé)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.264 (plays everywhere)"
+msgstr "H.264 (přehraje se všude)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.265 (smaller, newer devices)"
+msgstr "H.265 (menší, novější zařízení)"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Fast"
+msgstr "Rychlá"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Normal"
+msgstr "Normální"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Slow (smaller file)"
+msgstr "Pomalá (menší soubor)"
+
+#: qt-shell/video/PresetForm.cpp:86
+msgid "Task:"
+msgstr "Úloha:"
+
+#: qt-shell/video/PresetForm.cpp:89
+msgid "Resolution:"
+msgstr "Rozlišení:"
+
+#: qt-shell/video/PresetForm.cpp:90
+msgid "Frame rate:"
+msgstr "Snímková frekvence:"
+
+#: qt-shell/video/PresetForm.cpp:91
+msgid "Video format:"
+msgstr "Formát videa:"
+
+#: qt-shell/video/PresetForm.cpp:92
+msgid "Speed:"
+msgstr "Rychlost:"
+
+#: qt-shell/video/PresetForm.cpp:95
+msgid "Audio"
+msgstr "Zvuk"
+
+#: qt-shell/video/PresetForm.cpp:101
+msgid "Audio quality:"
+msgstr "Kvalita zvuku:"
+
+#: qt-shell/video/main.cpp:16
+msgid "Compress and convert videos, remove or extract audio."
+msgstr "Komprese a převod videí, odstranění nebo extrakce zvuku."
+
+#: qt-shell/video/main.cpp:17
+msgid "Videos to process."
+msgstr "Videa ke zpracování."
+
+#: qt-shell/video/main.cpp:18
+msgid "No videos selected."
+msgstr "Nejsou vybrána žádná videa."
+
+#: qt-shell/video/main.cpp:19
+msgid "One “Video tools” submenu"
+msgstr "Jedna podnabídka „Nástroje pro video“"
+
+#: qt-shell/video/main.cpp:31
+msgid "ffmpeg is not installed. Please install the ffmpeg package."
+msgstr "ffmpeg není nainstalován. Nainstalujte prosím balíček ffmpeg."

@@ -1,0 +1,15 @@
+[package]
+name = "kniff-video-cli"
+description = "Headless command line for kniff-video (scripts, tests, CI)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+kniff-core.workspace = true
+kniff-video-ops.workspace = true
+clap.workspace = true

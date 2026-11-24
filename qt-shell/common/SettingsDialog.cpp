@@ -15,21 +15,23 @@
 #include <QVBoxLayout>
 
 #include "Kniff.h"
-#include "PresetForm.h"
+#include "PresetFormBase.h"
+#include "ToolApi.h"
 
-using kniff::trf;
+namespace kniff {
 
 namespace {
 constexpr int kIndexRole = Qt::UserRole + 1; // index into m_presets, -1 for group items
 constexpr int kGroupRole = Qt::UserRole + 2;
 }
 
-SettingsDialog::SettingsDialog(const QString &focusGroup, QWidget *parent)
+SettingsDialog::SettingsDialog(const ToolApi &api, const QString &focusGroup, QWidget *parent)
     : QDialog(parent)
-    , m_groups(kniff::takeJson(kniff_image_groups_json()).array())
+    , m_api(api)
+    , m_groups(takeJson(api.groupsJson()).array())
     , m_focusGroup(focusGroup)
 {
-    setWindowTitle(T("Image tools – Settings"));
+    setWindowTitle(trf("{0} – Settings", kniff::tr(api.title)));
     resize(900, 680);
 
     m_tree = new QTreeWidget(this);
@@ -37,16 +39,16 @@ SettingsDialog::SettingsDialog(const QString &focusGroup, QWidget *parent)
     m_tree->setRootIsDecorated(false);
     m_tree->setMinimumWidth(260);
 
-    m_add = new QPushButton(QIcon::fromTheme(QStringLiteral("list-add")), T("Add"), this);
-    m_remove = new QPushButton(QIcon::fromTheme(QStringLiteral("list-remove")), T("Remove"), this);
+    m_add = new QPushButton(QIcon::fromTheme(QStringLiteral("list-add")), TR("Add"), this);
+    m_remove = new QPushButton(QIcon::fromTheme(QStringLiteral("list-remove")), TR("Remove"), this);
     m_up = new QPushButton(QIcon::fromTheme(QStringLiteral("go-up")), QString(), this);
     m_down = new QPushButton(QIcon::fromTheme(QStringLiteral("go-down")), QString(), this);
     if (m_up->icon().isNull())
         m_up->setText(QStringLiteral("↑"));
     if (m_down->icon().isNull())
         m_down->setText(QStringLiteral("↓"));
-    m_up->setToolTip(T("Move up"));
-    m_down->setToolTip(T("Move down"));
+    m_up->setToolTip(TR("Move up"));
+    m_down->setToolTip(TR("Move down"));
     auto *listButtons = new QHBoxLayout;
     listButtons->addWidget(m_add);
     listButtons->addWidget(m_remove);
@@ -60,7 +62,7 @@ SettingsDialog::SettingsDialog(const QString &focusGroup, QWidget *parent)
     leftLay->addWidget(m_tree);
     leftLay->addLayout(listButtons);
 
-    m_form = new PresetForm(PresetForm::Mode::Preset, m_groups, this);
+    m_form = api.makeForm(PresetFormBase::Mode::Preset, m_groups, this);
     auto *scroll = new QScrollArea(this);
     scroll->setWidget(m_form);
     scroll->setWidgetResizable(true);
@@ -72,19 +74,19 @@ SettingsDialog::SettingsDialog(const QString &focusGroup, QWidget *parent)
     split->setStretchFactor(1, 1);
 
     m_layout = new QComboBox(this);
-    m_layout->addItem(T("One “Image tools” submenu"), QStringLiteral("single"));
-    m_layout->addItem(T("One submenu per task"), QStringLiteral("submenus"));
-    m_layout->addItem(T("All entries directly in the context menu"), QStringLiteral("flat"));
-    m_layout->setToolTip(T("Use the last option if the submenus do not appear (Plasma 6.7, KDE bug 524239)."));
-    m_topLevel = new QCheckBox(T("Show at the top level of the context menu (not under “Actions”)"), this);
+    m_layout->addItem(kniff::tr(api.singleMenu), QStringLiteral("single"));
+    m_layout->addItem(TR("One submenu per task"), QStringLiteral("submenus"));
+    m_layout->addItem(TR("All entries directly in the context menu"), QStringLiteral("flat"));
+    m_layout->setToolTip(TR("Use the last option if the submenus do not appear (Plasma 6.7, KDE bug 524239)."));
+    m_topLevel = new QCheckBox(TR("Show at the top level of the context menu (not under “Actions”)"), this);
     auto *menuForm = new QFormLayout;
-    menuForm->addRow(T("Context menu:"), m_layout);
+    menuForm->addRow(TR("Context menu:"), m_layout);
     menuForm->addRow(QString(), m_topLevel);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel | QDialogButtonBox::RestoreDefaults, this);
-    buttons->button(QDialogButtonBox::Save)->setText(T("Save"));
-    buttons->button(QDialogButtonBox::Cancel)->setText(T("Cancel"));
-    buttons->button(QDialogButtonBox::RestoreDefaults)->setText(T("Restore defaults"));
+    buttons->button(QDialogButtonBox::Save)->setText(TR("Save"));
+    buttons->button(QDialogButtonBox::Cancel)->setText(TR("Cancel"));
+    buttons->button(QDialogButtonBox::RestoreDefaults)->setText(TR("Restore defaults"));
 
     auto *root = new QVBoxLayout(this);
     root->addWidget(split, 1);
@@ -92,7 +94,7 @@ SettingsDialog::SettingsDialog(const QString &focusGroup, QWidget *parent)
     root->addWidget(buttons);
 
     connect(m_tree, &QTreeWidget::currentItemChanged, this, &SettingsDialog::onSelectionChanged);
-    connect(m_form, &PresetForm::changed, this, &SettingsDialog::onFormChanged);
+    connect(m_form, &PresetFormBase::changed, this, &SettingsDialog::onFormChanged);
     connect(m_add, &QPushButton::clicked, this, &SettingsDialog::addPreset);
     connect(m_remove, &QPushButton::clicked, this, &SettingsDialog::removePreset);
     connect(m_up, &QPushButton::clicked, this, [this] { movePreset(-1); });
@@ -103,7 +105,7 @@ SettingsDialog::SettingsDialog(const QString &focusGroup, QWidget *parent)
     connect(buttons, &QDialogButtonBox::rejected, this, &SettingsDialog::reject);
     connect(buttons->button(QDialogButtonBox::RestoreDefaults), &QPushButton::clicked, this, &SettingsDialog::restoreDefaults);
 
-    load(kniff::takeJson(kniff_image_presets_json()).object());
+    load(takeJson(api.presetsJson()).object());
 }
 
 void SettingsDialog::load(const QJsonObject &file)
@@ -219,13 +221,13 @@ QString SettingsDialog::uniqueId(const QString &base) const
 void SettingsDialog::addPreset()
 {
     const QTreeWidgetItem *it = m_tree->currentItem();
-    const QString group = it ? it->data(0, kGroupRole).toString() : QStringLiteral("resize");
+    const QString group = it ? it->data(0, kGroupRole).toString() : m_groups.at(0).toObject().value(QStringLiteral("id")).toString();
     const int idx = currentIndex();
     QJsonObject p = idx >= 0 ? m_presets.at(idx).toObject()
                              : QJsonObject{{QStringLiteral("params"), QJsonObject{}}, {QStringLiteral("output"), QJsonObject{}}};
     p.insert(QStringLiteral("id"), uniqueId(QStringLiteral("my-") + group));
     p.insert(QStringLiteral("group"), group);
-    p.insert(QStringLiteral("name"), idx >= 0 ? trf("Copy of {0}", displayName(p)) : T("New preset"));
+    p.insert(QStringLiteral("name"), idx >= 0 ? trf("Copy of {0}", displayName(p)) : TR("New preset"));
     p.insert(QStringLiteral("translate_name"), false);
     p.insert(QStringLiteral("in_menu"), true);
     m_presets.append(p);
@@ -264,14 +266,14 @@ void SettingsDialog::movePreset(int delta)
 
 void SettingsDialog::restoreDefaults()
 {
-    if (QMessageBox::question(this, windowTitle(), T("Replace all presets with the built-in defaults?")) != QMessageBox::Yes)
+    if (QMessageBox::question(this, windowTitle(), TR("Replace all presets with the built-in defaults?")) != QMessageBox::Yes)
         return;
     char *err = nullptr;
-    if (kniff_image_reset_presets(&err) != 0) {
-        QMessageBox::warning(this, windowTitle(), kniff::takeString(err));
+    if (m_api.resetPresets(&err) != 0) {
+        QMessageBox::warning(this, windowTitle(), takeString(err));
         return;
     }
-    load(kniff::takeJson(kniff_image_default_presets_json()).object());
+    load(takeJson(m_api.defaultPresetsJson()).object());
 }
 
 void SettingsDialog::accept()
@@ -281,9 +283,11 @@ void SettingsDialog::accept()
                      {QStringLiteral("top_level"), m_topLevel->isChecked()},
                      {QStringLiteral("presets"), m_presets}};
     char *err = nullptr;
-    if (kniff_image_save_presets_json(QJsonDocument(file).toJson(QJsonDocument::Compact).constData(), &err) != 0) {
-        QMessageBox::warning(this, windowTitle(), trf("The presets could not be saved:\n{0}", kniff::takeString(err)));
+    if (m_api.savePresetsJson(QJsonDocument(file).toJson(QJsonDocument::Compact).constData(), &err) != 0) {
+        QMessageBox::warning(this, windowTitle(), trf("The presets could not be saved:\n{0}", takeString(err)));
         return;
     }
     QDialog::accept();
 }
+
+} // namespace kniff

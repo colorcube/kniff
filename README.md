@@ -3,13 +3,15 @@
 Small tools for Dolphin's context menu (KDE Plasma 6). Instead of shell scripts that call ImageMagick
 and friends, every menu entry runs a small native program: a Rust core with a Qt6 shell.
 
+For all toolare installation packages provided (de, rpm). The goal ist that the installation ist as smooth as possible (where other service menus are often hard to install because of the dependencies). If an installation packe for your distro is missing feel free to file an issue.
+
 Every tool is a separate package:
 
 | Package | What it does | Status |
 |---|---|---|
 | `kniff-image` | resize, compress, convert (JPEG, PNG, WebP, AVIF), rotate, show and remove metadata | first version |
-| `kniff-pdf` | merge, split, compress (incl. scans), extract | planned |
-| `kniff-video` | compress for sharing (via ffmpeg) | planned |
+| `kniff-pdf` | merge, split, compress (incl. scans), extract | planned, waiting for pdfcraft |
+| `kniff-video` | compress (by quality or to a file size), convert to MP4, remove/extract audio — uses ffmpeg | first version |
 
 ## How it works
 
@@ -33,11 +35,17 @@ kniff-image-cli run --preset resize-1280 *.jpg
 kniff-image-cli run --resize 1600 --quality 80 --strip --suffix _small *.jpg
 kniff-image-cli run --resize 1200x630! --format webp photo.png      # fill & crop
 kniff-image-cli info photo.jpg                                       # camera, date, location, …
+kniff-video-cli run --preset share clip.mp4
+kniff-video-cli run --size 25 --max 720 clip.mov                     # aim for 25 MB
 ```
+
+kniff-video needs `ffmpeg`/`ffprobe`. It prefers libx264; with Fedora's `ffmpeg-free` it falls
+back to libopenh264 (bitrate-based). H.265 needs libx265, AV1 libsvtav1 or libaom.
 
 ## Building
 
-Requirements: Rust ≥ 1.95, CMake ≥ 3.22, Qt 6 (Core, Gui, Widgets, DBus), a C++20 compiler.
+Requirements: Rust ≥ 1.95, CMake ≥ 3.22, Qt 6 (Core, Gui, Widgets, DBus), a C++20 compiler; ffmpeg for
+kniff-video's tests and runtime.
 
 ```sh
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -47,7 +55,7 @@ scripts/install-local.sh          # into ~/.local (needs ~/.local/bin in PATH)
 scripts/build-packages.sh         # one .deb/.rpm per tool into dist/ (needs dpkg-deb / rpmbuild)
 ```
 
-Single tools: `-DKNIFF_BUILD_IMAGE=OFF` etc.
+Single tools: `-DKNIFF_BUILD_IMAGE=OFF`, `-DKNIFF_BUILD_VIDEO=OFF`.
 
 ### craft-libs
 
@@ -67,16 +75,19 @@ in `Cargo.toml`, run `cargo test --workspace`, commit.
 ```
 crates/core        presets (TOML), output naming, parallel jobs, i18n (.po), service menu generator
 crates/image-ops   image pipeline (the only crate that uses craft-libs)
-crates/ffi         C ABI for the Qt shells (JSON + callbacks)
+crates/video-ops   video pipeline (drives ffmpeg/ffprobe)
+crates/ffi-core    shared C ABI: strings, i18n, preset/menu plumbing, jobs
+crates/ffi-<tool>  one static library per tool (JSON + callbacks), linked into its Qt shell
 apps/*-cli         headless command line tools
-qt-shell/common    progress window, notifications, job runner (shared, linked statically)
-qt-shell/image     kniff-image: preset editor, "Custom…" dialog
+qt-shell/common    start-up, settings dialog, preset form base, progress, notifications (shared)
+qt-shell/<tool>    the tool's preset form and extras (image: metadata viewer)
 po/<domain>/       translations; scripts/update-pot.sh refreshes the templates
 ```
 
 ## Translations
 
-`po/common/*.po` holds strings shared by all tools, `po/image/*.po` holds kniff-image. The
+`po/common/*.po` holds strings shared by all tools, `po/image/*.po` and `po/video/*.po` the tools'
+own strings. The
 catalogs are compiled into the binaries and also used for the context menu entries
 (`Name[xx]=`). After changing strings run `scripts/update-pot.sh`.
 

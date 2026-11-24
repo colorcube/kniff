@@ -24,4 +24,17 @@ run --preset rotate-90 "$tmp/test.png"
 test -s "$tmp/test_rotated.png"
 "$BUILD_DIR"/cargo-target/release/kniff-image-cli servicemenu print --dir "$tmp/menus" >/dev/null
 grep -q "Exec=kniff-image --preset resize-1280 %F" "$tmp/menus/kniff-image.desktop"
+# kniff-video (needs ffmpeg)
+if [ -x "$BUILD_DIR/kniff-video" ] && command -v ffmpeg >/dev/null; then
+    ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc2=size=640x360:rate=30:duration=2 \
+        -f lavfi -i sine=duration=2 -c:v mpeg4 -c:a aac "$tmp/clip.mp4"
+    DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent QT_QPA_PLATFORM=offscreen timeout 120 \
+        "$BUILD_DIR/kniff-video" --preset share "$tmp/clip.mp4"
+    test -s "$tmp/clip_share.mp4"
+    DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent QT_QPA_PLATFORM=offscreen timeout 60 \
+        "$BUILD_DIR/kniff-video" --preset extract-audio "$tmp/clip.mp4"
+    test -s "$tmp/clip.m4a"
+    "$BUILD_DIR"/cargo-target/release/kniff-video-cli servicemenu print --dir "$tmp/vmenus" >/dev/null
+    grep -q "Exec=kniff-video --preset size-25 %F" "$tmp/vmenus/kniff-video.desktop"
+fi
 echo "smoke test passed"

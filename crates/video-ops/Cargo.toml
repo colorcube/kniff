@@ -1,0 +1,19 @@
+[package]
+name = "kniff-video-ops"
+description = "Video operations of kniff-video: compress, convert, remove or extract audio (drives the system ffmpeg)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+kniff-core.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

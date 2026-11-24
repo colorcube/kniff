@@ -1,0 +1,208 @@
+# sr translation of kniff (video).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 19:29+0100\n"
+"PO-Revision-Date: 2026-11-22 20:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: kniff-video-cli
+msgid "Video tools"
+msgstr "Алатке за видео"
+
+#: kniff-video-cli
+msgid "Compress video"
+msgstr "Компримуј видео"
+
+#: kniff-video-cli
+msgid "Convert video"
+msgstr "Претвори видео"
+
+#: kniff-video-cli
+msgid "Audio track"
+msgstr "Звучни запис"
+
+#: kniff-video-cli
+msgid "Compress for sharing (720p, small)"
+msgstr "Компримуј за дељење (720p, мало)"
+
+#: kniff-video-cli
+msgid "Compress, good quality (1080p)"
+msgstr "Компримуј, добар квалитет (1080p)"
+
+#: kniff-video-cli
+msgid "Compress to 25 MB"
+msgstr "Компримуј на 25 MB"
+
+#: kniff-video-cli
+msgid "Compress to 10 MB"
+msgstr "Компримуј на 10 MB"
+
+#: kniff-video-cli
+msgid "Compress with H.265 (1080p, half the size)"
+msgstr "Компримуј помоћу H.265 (1080p, упола мање)"
+
+#: kniff-video-cli
+msgid "Convert to MP4 (plays everywhere)"
+msgstr "Претвори у MP4 (репродукује се свуда)"
+
+#: kniff-video-cli
+msgid "Remove audio"
+msgstr "Уклони звук"
+
+#: kniff-video-cli
+msgid "Extract audio"
+msgstr "Извуци звук"
+
+#: kniff-video-cli
+msgid "Compress…"
+msgstr "Компримуј…"
+
+#: kniff-video-cli
+msgid "Settings…"
+msgstr "Подешавања…"
+
+#: kniff-video-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Већ добро компримовано — резултат не би био мањи"
+
+#: kniff-video-cli
+msgid "Already smaller than the target size"
+msgstr "Већ је мање од циљне величине"
+
+#: kniff-video-cli
+msgid "The video has no audio track."
+msgstr "Видео нема звучни запис."
+
+#: kniff-video-cli
+msgid "The target size is too small for this video length."
+msgstr "Циљна величина је премала за трајање овог видеа."
+
+#: kniff-video-cli
+msgid "ffmpeg is not installed."
+msgstr "ffmpeg није инсталиран."
+
+#: kniff-video-cli
+msgid "This ffmpeg has no encoder for the chosen video format."
+msgstr "Овај ffmpeg нема кодер за изабрани формат видеа."
+
+#: qt-shell/video/PresetForm.cpp:61
+msgid "Video"
+msgstr "Видео"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a file size"
+msgstr "Компримуј на величину фајла"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a quality"
+msgstr "Компримуј на квалитет"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "High"
+msgstr "Висок"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Medium"
+msgstr "Средњи"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Small file"
+msgstr "Мали фајл"
+
+#: qt-shell/video/PresetForm.cpp:67
+msgid "Quality:"
+msgstr "Квалитет:"
+
+#: qt-shell/video/PresetForm.cpp:72
+msgid "File size:"
+msgstr "Величина фајла:"
+
+#: qt-shell/video/PresetForm.cpp:74 qt-shell/video/PresetForm.cpp:79
+msgid "Unchanged"
+msgstr "Непромењено"
+
+#: qt-shell/video/PresetForm.cpp:77
+msgid "Limit for the shorter side, also for portrait videos. Smaller videos are not enlarged."
+msgstr "Ограничење за краћу страницу, и за усправне видео снимке. Мањи видео снимци се не увећавају."
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "AV1 (smallest, slow)"
+msgstr "AV1 (најмање, споро)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.264 (plays everywhere)"
+msgstr "H.264 (репродукује се свуда)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.265 (smaller, newer devices)"
+msgstr "H.265 (мање, новији уређаји)"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Fast"
+msgstr "Брзо"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Normal"
+msgstr "Нормално"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Slow (smaller file)"
+msgstr "Споро (мањи фајл)"
+
+#: qt-shell/video/PresetForm.cpp:86
+msgid "Task:"
+msgstr "Задатак:"
+
+#: qt-shell/video/PresetForm.cpp:89
+msgid "Resolution:"
+msgstr "Резолуција:"
+
+#: qt-shell/video/PresetForm.cpp:90
+msgid "Frame rate:"
+msgstr "Брзина кадрова:"
+
+#: qt-shell/video/PresetForm.cpp:91
+msgid "Video format:"
+msgstr "Формат видеа:"
+
+#: qt-shell/video/PresetForm.cpp:92
+msgid "Speed:"
+msgstr "Брзина:"
+
+#: qt-shell/video/PresetForm.cpp:95
+msgid "Audio"
+msgstr "Звук"
+
+#: qt-shell/video/PresetForm.cpp:101
+msgid "Audio quality:"
+msgstr "Квалитет звука:"
+
+#: qt-shell/video/main.cpp:16
+msgid "Compress and convert videos, remove or extract audio."
+msgstr "Компримовање и претварање видеа, уклањање или издвајање звука."
+
+#: qt-shell/video/main.cpp:17
+msgid "Videos to process."
+msgstr "Видео снимци за обраду."
+
+#: qt-shell/video/main.cpp:18
+msgid "No videos selected."
+msgstr "Нема изабраних видео снимака."
+
+#: qt-shell/video/main.cpp:19
+msgid "One “Video tools” submenu"
+msgstr "Један подмени „Алатке за видео“"
+
+#: qt-shell/video/main.cpp:31
+msgid "ffmpeg is not installed. Please install the ffmpeg package."
+msgstr "ffmpeg није инсталиран. Инсталирајте пакет ffmpeg."

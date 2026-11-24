@@ -1,6 +1,6 @@
 [package]
-name = "kniff-ffi"
-description = "C ABI between the Rust tools and the Qt6/KDE shells"
+name = "kniff-ffi-video"
+description = "C ABI of kniff-video (static library linked into the Qt shell)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -22,6 +22,6 @@ unreachable = "deny"
 
 [dependencies]
 kniff-core.workspace = true
-kniff-image-ops.workspace = true
-serde.workspace = true
+kniff-ffi-core.workspace = true
+kniff-video-ops.workspace = true
 serde_json.workspace = true

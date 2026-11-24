@@ -36,6 +36,7 @@ private Q_SLOTS:
 
 private:
     void onFileDone(int done, int total, int status, const QString &input, const QString &output, const QString &message);
+    void onFraction(double overall);
     void onFinished(const QJsonObject &summary);
     void showProgress();
     void notify(const QString &summary, const QString &body, const QStringList &outputs);
@@ -50,6 +51,9 @@ private:
     QProgressBar *m_bar = nullptr;
     QTimer *m_showTimer;
     int m_total = 0;
+    QStringList m_files;
+    // Sequential tools report progress within a file; the bar then shows 0..1000.
+    bool m_fine = false;
     QStringList m_skipped;
     uint m_notificationId = 0;
     QStringList m_outputs;

@@ -13,5 +13,5 @@ pub mod paths;
 pub mod preset;
 pub mod servicemenu;
 
-pub use job::{BatchReport, Done, FileOutcome, Progress, run_batch};
+pub use job::{BatchReport, Done, FileCtx, FileOutcome, Progress, run_batch, run_batch_sequential};
 pub use output::{OutputRule, target_path};

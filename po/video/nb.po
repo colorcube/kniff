@@ -1,0 +1,208 @@
+# nb translation of kniff (video).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 19:29+0100\n"
+"PO-Revision-Date: 2026-11-22 20:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: kniff-video-cli
+msgid "Video tools"
+msgstr "Videoverktøy"
+
+#: kniff-video-cli
+msgid "Compress video"
+msgstr "Komprimer video"
+
+#: kniff-video-cli
+msgid "Convert video"
+msgstr "Konverter video"
+
+#: kniff-video-cli
+msgid "Audio track"
+msgstr "Lydspor"
+
+#: kniff-video-cli
+msgid "Compress for sharing (720p, small)"
+msgstr "Komprimer for deling (720p, liten)"
+
+#: kniff-video-cli
+msgid "Compress, good quality (1080p)"
+msgstr "Komprimer, god kvalitet (1080p)"
+
+#: kniff-video-cli
+msgid "Compress to 25 MB"
+msgstr "Komprimer til 25 MB"
+
+#: kniff-video-cli
+msgid "Compress to 10 MB"
+msgstr "Komprimer til 10 MB"
+
+#: kniff-video-cli
+msgid "Compress with H.265 (1080p, half the size)"
+msgstr "Komprimer med H.265 (1080p, halv størrelse)"
+
+#: kniff-video-cli
+msgid "Convert to MP4 (plays everywhere)"
+msgstr "Konverter til MP4 (spilles av overalt)"
+
+#: kniff-video-cli
+msgid "Remove audio"
+msgstr "Fjern lyd"
+
+#: kniff-video-cli
+msgid "Extract audio"
+msgstr "Hent ut lyd"
+
+#: kniff-video-cli
+msgid "Compress…"
+msgstr "Komprimer…"
+
+#: kniff-video-cli
+msgid "Settings…"
+msgstr "Innstillinger…"
+
+#: kniff-video-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Allerede godt komprimert — resultatet ville ikke blitt mindre"
+
+#: kniff-video-cli
+msgid "Already smaller than the target size"
+msgstr "Allerede mindre enn målstørrelsen"
+
+#: kniff-video-cli
+msgid "The video has no audio track."
+msgstr "Videoen har ikke noe lydspor."
+
+#: kniff-video-cli
+msgid "The target size is too small for this video length."
+msgstr "Målstørrelsen er for liten for lengden på denne videoen."
+
+#: kniff-video-cli
+msgid "ffmpeg is not installed."
+msgstr "ffmpeg er ikke installert."
+
+#: kniff-video-cli
+msgid "This ffmpeg has no encoder for the chosen video format."
+msgstr "Denne ffmpeg har ingen koder for det valgte videoformatet."
+
+#: qt-shell/video/PresetForm.cpp:61
+msgid "Video"
+msgstr "Video"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a file size"
+msgstr "Komprimer til en filstørrelse"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a quality"
+msgstr "Komprimer til en kvalitet"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "High"
+msgstr "Høy"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Medium"
+msgstr "Middels"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Small file"
+msgstr "Liten fil"
+
+#: qt-shell/video/PresetForm.cpp:67
+msgid "Quality:"
+msgstr "Kvalitet:"
+
+#: qt-shell/video/PresetForm.cpp:72
+msgid "File size:"
+msgstr "Filstørrelse:"
+
+#: qt-shell/video/PresetForm.cpp:74 qt-shell/video/PresetForm.cpp:79
+msgid "Unchanged"
+msgstr "Uendret"
+
+#: qt-shell/video/PresetForm.cpp:77
+msgid "Limit for the shorter side, also for portrait videos. Smaller videos are not enlarged."
+msgstr "Grense for den korteste siden, også for stående videoer. Mindre videoer blir ikke forstørret."
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "AV1 (smallest, slow)"
+msgstr "AV1 (minst, treg)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.264 (plays everywhere)"
+msgstr "H.264 (spilles av overalt)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.265 (smaller, newer devices)"
+msgstr "H.265 (mindre, nyere enheter)"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Fast"
+msgstr "Rask"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Normal"
+msgstr "Normal"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Slow (smaller file)"
+msgstr "Treg (mindre fil)"
+
+#: qt-shell/video/PresetForm.cpp:86
+msgid "Task:"
+msgstr "Oppgave:"
+
+#: qt-shell/video/PresetForm.cpp:89
+msgid "Resolution:"
+msgstr "Oppløsning:"
+
+#: qt-shell/video/PresetForm.cpp:90
+msgid "Frame rate:"
+msgstr "Bildefrekvens:"
+
+#: qt-shell/video/PresetForm.cpp:91
+msgid "Video format:"
+msgstr "Videoformat:"
+
+#: qt-shell/video/PresetForm.cpp:92
+msgid "Speed:"
+msgstr "Hastighet:"
+
+#: qt-shell/video/PresetForm.cpp:95
+msgid "Audio"
+msgstr "Lyd"
+
+#: qt-shell/video/PresetForm.cpp:101
+msgid "Audio quality:"
+msgstr "Lydkvalitet:"
+
+#: qt-shell/video/main.cpp:16
+msgid "Compress and convert videos, remove or extract audio."
+msgstr "Komprimere og konvertere videoer, fjerne eller hente ut lyd."
+
+#: qt-shell/video/main.cpp:17
+msgid "Videos to process."
+msgstr "Videoer som skal behandles."
+
+#: qt-shell/video/main.cpp:18
+msgid "No videos selected."
+msgstr "Ingen videoer valgt."
+
+#: qt-shell/video/main.cpp:19
+msgid "One “Video tools” submenu"
+msgstr "Én undermeny «Videoverktøy»"
+
+#: qt-shell/video/main.cpp:31
+msgid "ffmpeg is not installed. Please install the ffmpeg package."
+msgstr "ffmpeg er ikke installert. Installer pakken ffmpeg."

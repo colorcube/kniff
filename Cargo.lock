@@ -734,12 +734,31 @@ dependencies = [
 ]
 
 [[package]]
-name = "kniff-ffi"
+name = "kniff-ffi-core"
 version = "0.1.0"
 dependencies = [
  "kniff-core",
- "kniff-image-ops",
  "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "kniff-ffi-image"
+version = "0.1.0"
+dependencies = [
+ "kniff-core",
+ "kniff-ffi-core",
+ "kniff-image-ops",
+ "serde_json",
+]
+
+[[package]]
+name = "kniff-ffi-video"
+version = "0.1.0"
+dependencies = [
+ "kniff-core",
+ "kniff-ffi-core",
+ "kniff-video-ops",
  "serde_json",
 ]
 
@@ -762,6 +781,26 @@ dependencies = [
  "fast_image_resize",
  "kniff-core",
  "serde",
+ "tempfile",
+ "thiserror",
+]
+
+[[package]]
+name = "kniff-video-cli"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "kniff-core",
+ "kniff-video-ops",
+]
+
+[[package]]
+name = "kniff-video-ops"
+version = "0.1.0"
+dependencies = [
+ "kniff-core",
+ "serde",
+ "serde_json",
  "tempfile",
  "thiserror",
 ]

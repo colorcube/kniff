@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kniff\n"
 "Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
-"POT-Creation-Date: 2026-11-22 11:23+0100\n"
+"POT-Creation-Date: 2026-11-22 19:29+0100\n"
 "PO-Revision-Date: 2026-11-22 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,58 +15,195 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: qt-shell/common/BatchSession.cpp:65
+#: qt-shell/common/BatchSession.cpp:67
 #, c++-format
 msgid "Processing {0} files…"
 msgstr "Обрада фајлова: {0}…"
 
-#: qt-shell/common/BatchSession.cpp:71
+#: qt-shell/common/BatchSession.cpp:73 qt-shell/common/SettingsDialog.cpp:88
+#: qt-shell/common/ToolMain.cpp:73
 msgid "Cancel"
 msgstr "Одустани"
 
-#: qt-shell/common/BatchSession.cpp:75
+#: qt-shell/common/BatchSession.cpp:77
 msgid "Cancelling…"
 msgstr "Отказивање…"
 
-#: qt-shell/common/BatchSession.cpp:91
+#: qt-shell/common/BatchSession.cpp:95 qt-shell/common/BatchSession.cpp:107
 #, c++-format
 msgid "{0} of {1}: {2}"
 msgstr "{0} од {1}: {2}"
 
-#: qt-shell/common/BatchSession.cpp:119
+#: qt-shell/common/BatchSession.cpp:135
 #, c++-format
 msgid "Cancelled after {0} files"
 msgstr "Отказано након обраде фајлова: {0}"
 
-#: qt-shell/common/BatchSession.cpp:121
+#: qt-shell/common/BatchSession.cpp:137
 #, c++-format
 msgid "Saved {0}"
 msgstr "Сачувано: {0}"
 
-#: qt-shell/common/BatchSession.cpp:123
+#: qt-shell/common/BatchSession.cpp:139
 #, c++-format
 msgid "{0} files saved"
 msgstr "Сачувано фајлова: {0}"
 
-#: qt-shell/common/BatchSession.cpp:127
+#: qt-shell/common/BatchSession.cpp:143
 #, c++-format
 msgid "{0} → {1}"
 msgstr "{0} → {1}"
 
-#: qt-shell/common/BatchSession.cpp:129
+#: qt-shell/common/BatchSession.cpp:145
 #, c++-format
 msgid "{0} files unchanged:"
 msgstr "Непромењени фајлови ({0}):"
 
-#: qt-shell/common/BatchSession.cpp:131
+#: qt-shell/common/BatchSession.cpp:147
 msgid "No files changed"
 msgstr "Ниједан фајл није промењен"
 
-#: qt-shell/common/BatchSession.cpp:145
+#: qt-shell/common/BatchSession.cpp:161
 msgid "Show in folder"
 msgstr "Прикажи у фасцикли"
 
-#: qt-shell/common/BatchSession.cpp:193
+#: qt-shell/common/BatchSession.cpp:209
 #, c++-format
 msgid "{0} of {1} files could not be processed."
 msgstr "Није могуће обрадити {0} од {1} фајлова."
+
+#: qt-shell/common/PresetFormBase.cpp:22
+msgid "Preset"
+msgstr "Претподешавање"
+
+#: qt-shell/common/PresetFormBase.cpp:37
+msgid "Show in the context menu"
+msgstr "Прикажи у контекстном менију"
+
+#: qt-shell/common/PresetFormBase.cpp:38
+msgid "Name:"
+msgstr "Име:"
+
+#: qt-shell/common/PresetFormBase.cpp:39
+msgid "Icon:"
+msgstr "Иконица:"
+
+#: qt-shell/common/PresetFormBase.cpp:40
+msgid "Group:"
+msgstr "Група:"
+
+#: qt-shell/common/PresetFormBase.cpp:56
+msgid "Save as"
+msgstr "Сачувај као"
+
+#: qt-shell/common/PresetFormBase.cpp:61
+msgid "(same folder)"
+msgstr "(иста фасцикла)"
+
+#: qt-shell/common/PresetFormBase.cpp:62
+msgid "Overwrite existing files, including the original"
+msgstr "Пребриши постојеће фајлове, укључујући оригинал"
+
+#: qt-shell/common/PresetFormBase.cpp:63
+msgid "Name suffix:"
+msgstr "Суфикс имена:"
+
+#: qt-shell/common/PresetFormBase.cpp:64
+msgid "Subfolder:"
+msgstr "Потфасцикла:"
+
+#: qt-shell/common/SettingsDialog.cpp:34
+#, c++-format
+msgid "{0} – Settings"
+msgstr "{0} – Подешавања"
+
+#: qt-shell/common/SettingsDialog.cpp:42
+msgid "Add"
+msgstr "Додај"
+
+#: qt-shell/common/SettingsDialog.cpp:43
+msgid "Remove"
+msgstr "Уклони"
+
+#: qt-shell/common/SettingsDialog.cpp:50
+msgid "Move up"
+msgstr "Помери нагоре"
+
+#: qt-shell/common/SettingsDialog.cpp:51
+msgid "Move down"
+msgstr "Помери надоле"
+
+#: qt-shell/common/SettingsDialog.cpp:78
+msgid "One submenu per task"
+msgstr "Један подмени по задатку"
+
+#: qt-shell/common/SettingsDialog.cpp:79
+msgid "All entries directly in the context menu"
+msgstr "Све ставке директно у контекстном менију"
+
+#: qt-shell/common/SettingsDialog.cpp:80
+msgid "Use the last option if the submenus do not appear (Plasma 6.7, KDE bug 524239)."
+msgstr "Користите последњу опцију ако се подменији не појављују (Plasma 6.7, KDE грешка 524239)."
+
+#: qt-shell/common/SettingsDialog.cpp:81
+msgid "Show at the top level of the context menu (not under “Actions”)"
+msgstr "Прикажи на највишем нивоу контекстног менија (не под „Радње“)"
+
+#: qt-shell/common/SettingsDialog.cpp:83
+msgid "Context menu:"
+msgstr "Контекстни мени:"
+
+#: qt-shell/common/SettingsDialog.cpp:87
+msgid "Save"
+msgstr "Сачувај"
+
+#: qt-shell/common/SettingsDialog.cpp:89
+msgid "Restore defaults"
+msgstr "Врати подразумевано"
+
+#: qt-shell/common/SettingsDialog.cpp:230
+#, c++-format
+msgid "Copy of {0}"
+msgstr "Копија од {0}"
+
+#: qt-shell/common/SettingsDialog.cpp:230
+msgid "New preset"
+msgstr "Ново претподешавање"
+
+#: qt-shell/common/SettingsDialog.cpp:269
+msgid "Replace all presets with the built-in defaults?"
+msgstr "Заменити сва претподешавања уграђеним подразумеваним?"
+
+#: qt-shell/common/SettingsDialog.cpp:287
+#, c++-format
+msgid ""
+"The presets could not be saved:\n"
+"{0}"
+msgstr ""
+"Није могуће сачувати претподешавања:\n"
+"{0}"
+
+#: qt-shell/common/ToolMain.cpp:71
+msgid "Start"
+msgstr "Покрени"
+
+#: qt-shell/common/ToolMain.cpp:115
+msgid "Run the preset with this id."
+msgstr "Изврши претподешавање са овим идентификатором."
+
+#: qt-shell/common/ToolMain.cpp:116
+msgid "Ask for the options of this submenu, then run."
+msgstr "Питај за опције овог подменија, затим изврши."
+
+#: qt-shell/common/ToolMain.cpp:117
+msgid "Open the preset editor."
+msgstr "Отвори уређивач претподешавања."
+
+#: qt-shell/common/ToolMain.cpp:174
+#, c++-format
+msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
+msgstr "Претподешавање „{0}“ више не постоји. Отворите подешавања да бисте ажурирали контекстни мени."
+
+#: qt-shell/common/ToolMain.cpp:188
+msgid "The preset is invalid."
+msgstr "Претподешавање није исправно."

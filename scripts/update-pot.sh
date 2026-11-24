@@ -3,6 +3,7 @@
 #
 #   po/common/kniff-common.pot   strings of qt-shell/common (shared by all tools)
 #   po/image/kniff-image.pot     strings of kniff-image (Rust presets/menus + qt-shell/image)
+#   po/video/kniff-video.pot     strings of kniff-video (Rust presets/menus + qt-shell/video)
 #
 # Usage: scripts/update-pot.sh      (needs gettext: xgettext, msgmerge, msgcat)
 set -euo pipefail
@@ -13,7 +14,7 @@ trap 'rm -rf "$tmp"' EXIT
 
 xgettext_qt() { # out, files...
     local out=$1; shift
-    xgettext --from-code=UTF-8 --language=C++ --keyword=T --keyword=trf --keyword=tr \
+    xgettext --from-code=UTF-8 --language=C++ --keyword=TR --keyword=N_ --keyword=trf --keyword=tr \
         --no-wrap --sort-by-file --package-name=kniff --msgid-bugs-address=https://github.com/colorcube/kniff/issues \
         -o "$out" "$@"
 }
@@ -35,7 +36,15 @@ update_domain() { # domain, pot
     cp "$pot" "po/$domain/kniff-$domain.pot"
     for po in po/"$domain"/*.po; do
         [ -e "$po" ] || continue
-        msgmerge --quiet --update --backup=none --no-wrap "$po" "$pot"
+        # Reuse translations from the other catalogs (strings that moved between domains).
+        local lang compendia=()
+        lang=$(basename "$po" .po)
+        for other in po/*/"$lang".po; do
+            [ "$other" != "$po" ] && compendia+=(--compendium "$other")
+        done
+        msgmerge --quiet --update --backup=none --no-wrap "${compendia[@]}" "$po" "$pot"
+        # Strings that moved to another domain are not kept as obsolete "#~" entries.
+        msgattrib --no-obsolete --no-wrap -o "$po" "$po"
     done
     echo "po/$domain/kniff-$domain.pot: $(grep -c '^msgid "[^"]' "$pot") strings"
 }
@@ -44,8 +53,18 @@ update_domain() { # domain, pot
 xgettext_qt "$tmp/common.pot" qt-shell/common/*.cpp qt-shell/common/*.h
 update_domain common "$tmp/common.pot"
 
-# image
-xgettext_qt "$tmp/image-qt.pot" qt-shell/image/*.cpp
-rust_msgids_pot kniff-image-cli "$tmp/image-rs.pot"
-msgcat --use-first --no-wrap -o "$tmp/image.pot" "$tmp/image-rs.pot" "$tmp/image-qt.pot"
-update_domain image "$tmp/image.pot"
+# tools: Rust msgids (presets, menus, messages) + the tool's Qt code
+for tool in image video; do
+    xgettext_qt "$tmp/$tool-qt.pot" qt-shell/"$tool"/*.cpp
+    rust_msgids_pot "kniff-$tool-cli" "$tmp/$tool-rs.pot"
+    msgcat --use-first --no-wrap -o "$tmp/$tool.pot" "$tmp/$tool-rs.pot" "$tmp/$tool-qt.pot"
+    # Strings that are already in "common" need no second translation per tool:
+    # shared = tool ∩ common, then tool − shared (shared ⊂ tool, so --unique leaves the rest).
+    msgcomm --more-than=1 --no-wrap -o "$tmp/$tool-shared.pot" "$tmp/$tool.pot" po/common/kniff-common.pot
+    if [ -s "$tmp/$tool-shared.pot" ]; then
+        msgcomm --unique --no-wrap -o "$tmp/$tool-only.pot" "$tmp/$tool.pot" "$tmp/$tool-shared.pot"
+    else
+        cp "$tmp/$tool.pot" "$tmp/$tool-only.pot"
+    fi
+    update_domain "$tool" "$tmp/$tool-only.pot"
+done

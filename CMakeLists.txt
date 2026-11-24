@@ -10,6 +10,7 @@ include(GNUInstallDirs)
 
 # Every tool is built and packaged on its own (kniff-image, kniff-pdf, ...).
 option(KNIFF_BUILD_IMAGE "Build kniff-image" ON)
+option(KNIFF_BUILD_VIDEO "Build kniff-video" ON)
 option(KNIFF_CARGO_OFFLINE "Pass --offline to Cargo (sandboxed builds)" OFF)
 
 find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets DBus)
@@ -31,7 +32,6 @@ endif()
 
 set(KNIFF_CARGO_TARGET_DIR "${CMAKE_BINARY_DIR}/cargo-target")
 set(KNIFF_RUST_OUT "${KNIFF_CARGO_TARGET_DIR}/${CARGO_TARGET_SUBDIR}")
-set(KNIFF_FFI_LIB "${KNIFF_RUST_OUT}/libkniff_ffi.a")
 
 file(GLOB_RECURSE KNIFF_RUST_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/Cargo.toml"
@@ -43,11 +43,15 @@ file(GLOB_RECURSE KNIFF_RUST_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/po/*.po"
 )
 
-set(CARGO_PKGS -p kniff-ffi)
-set(CARGO_OUTPUTS "${KNIFF_FFI_LIB}")
+set(CARGO_PKGS "")
+set(CARGO_OUTPUTS "")
 if(KNIFF_BUILD_IMAGE)
-    list(APPEND CARGO_PKGS -p kniff-image-cli)
-    list(APPEND CARGO_OUTPUTS "${KNIFF_RUST_OUT}/kniff-image-cli")
+    list(APPEND CARGO_PKGS -p kniff-ffi-image -p kniff-image-cli)
+    list(APPEND CARGO_OUTPUTS "${KNIFF_RUST_OUT}/libkniff_ffi_image.a" "${KNIFF_RUST_OUT}/kniff-image-cli")
+endif()
+if(KNIFF_BUILD_VIDEO)
+    list(APPEND CARGO_PKGS -p kniff-ffi-video -p kniff-video-cli)
+    list(APPEND CARGO_OUTPUTS "${KNIFF_RUST_OUT}/libkniff_ffi_video.a" "${KNIFF_RUST_OUT}/kniff-video-cli")
 endif()
 
 add_custom_command(
@@ -64,19 +68,25 @@ add_custom_target(kniff_rust ALL DEPENDS ${CARGO_OUTPUTS})
 # Shared Qt code, linked statically into every tool (no runtime -common package)
 add_library(kniff_qt_common STATIC
     qt-shell/common/Kniff.h
+    qt-shell/common/ToolApi.h
+    qt-shell/common/ToolMain.cpp
     qt-shell/common/JobRunner.h
     qt-shell/common/JobRunner.cpp
     qt-shell/common/BatchSession.h
     qt-shell/common/BatchSession.cpp
+    qt-shell/common/PresetFormBase.h
+    qt-shell/common/PresetFormBase.cpp
+    qt-shell/common/SettingsDialog.h
+    qt-shell/common/SettingsDialog.cpp
 )
 add_dependencies(kniff_qt_common kniff_rust)
 target_include_directories(kniff_qt_common PUBLIC
-    "${CMAKE_CURRENT_SOURCE_DIR}/crates/ffi/include"
+    "${CMAKE_CURRENT_SOURCE_DIR}/crates/ffi-core/include"
     "${CMAKE_CURRENT_SOURCE_DIR}/qt-shell/common"
 )
 target_compile_options(kniff_qt_common PUBLIC -Wall -Wextra -Wpedantic)
 target_compile_definitions(kniff_qt_common PUBLIC KNIFF_VERSION="${PROJECT_VERSION}" QT_NO_KEYWORDS)
-target_link_libraries(kniff_qt_common PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::DBus "${KNIFF_FFI_LIB}" dl pthread m)
+target_link_libraries(kniff_qt_common PUBLIC Qt6::Core Qt6::Gui Qt6::Widgets Qt6::DBus)
 
 set(KNIFF_SERVICEMENU_DIR "${CMAKE_INSTALL_DATADIR}/kio/servicemenus")
 
@@ -87,12 +97,11 @@ if(KNIFF_BUILD_IMAGE)
         qt-shell/image/main.cpp
         qt-shell/image/PresetForm.h
         qt-shell/image/PresetForm.cpp
-        qt-shell/image/SettingsDialog.h
-        qt-shell/image/SettingsDialog.cpp
         qt-shell/image/MetadataDialog.h
         qt-shell/image/MetadataDialog.cpp
     )
-    target_link_libraries(kniff-image PRIVATE kniff_qt_common)
+    target_include_directories(kniff-image PRIVATE qt-shell/image)
+    target_link_libraries(kniff-image PRIVATE kniff_qt_common "${KNIFF_RUST_OUT}/libkniff_ffi_image.a" dl pthread m)
     target_link_options(kniff-image PRIVATE $<$<CONFIG:Release>:-Wl,--gc-sections -s>)
 
     # The packaged service menu is generated from the built-in presets by the same code the
@@ -116,6 +125,39 @@ if(KNIFF_BUILD_IMAGE)
     install(FILES resources/de.colorcube.kniff.image.desktop DESTINATION "${CMAKE_INSTALL_DATADIR}/applications" COMPONENT image)
     install(FILES resources/icons/de.colorcube.kniff.image.svg DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps" COMPONENT image)
     install(FILES packaging/de.colorcube.kniff.image.metainfo.xml DESTINATION "${CMAKE_INSTALL_DATADIR}/metainfo" COMPONENT image)
+endif()
+
+# ---------------------------------------------------------------------------------------------
+# kniff-video
+if(KNIFF_BUILD_VIDEO)
+    add_executable(kniff-video
+        qt-shell/video/main.cpp
+        qt-shell/video/PresetForm.h
+        qt-shell/video/PresetForm.cpp
+    )
+    target_include_directories(kniff-video PRIVATE qt-shell/video)
+    target_link_libraries(kniff-video PRIVATE kniff_qt_common "${KNIFF_RUST_OUT}/libkniff_ffi_video.a" dl pthread m)
+    target_link_options(kniff-video PRIVATE $<$<CONFIG:Release>:-Wl,--gc-sections -s>)
+
+    set(VIDEO_MENU_DIR "${CMAKE_BINARY_DIR}/servicemenus/video")
+    add_custom_command(
+        OUTPUT "${VIDEO_MENU_DIR}/.stamp"
+        COMMAND "${CMAKE_COMMAND}" -E rm -rf "${VIDEO_MENU_DIR}"
+        COMMAND "${KNIFF_RUST_OUT}/kniff-video-cli" servicemenu print --dir "${VIDEO_MENU_DIR}" --exec kniff-video
+        COMMAND "${CMAKE_COMMAND}" -E touch "${VIDEO_MENU_DIR}/.stamp"
+        DEPENDS "${KNIFF_RUST_OUT}/kniff-video-cli"
+        COMMENT "Generating kniff-video service menu…"
+    )
+    add_custom_target(kniff_video_servicemenu ALL DEPENDS "${VIDEO_MENU_DIR}/.stamp")
+
+    install(TARGETS kniff-video RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT video)
+    install(PROGRAMS "${KNIFF_RUST_OUT}/kniff-video-cli" DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT video)
+    install(DIRECTORY "${VIDEO_MENU_DIR}/" DESTINATION "${KNIFF_SERVICEMENU_DIR}" COMPONENT video
+            FILE_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+            FILES_MATCHING PATTERN "*.desktop")
+    install(FILES resources/de.colorcube.kniff.video.desktop DESTINATION "${CMAKE_INSTALL_DATADIR}/applications" COMPONENT video)
+    install(FILES resources/icons/de.colorcube.kniff.video.svg DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps" COMPONENT video)
+    install(FILES packaging/de.colorcube.kniff.video.metainfo.xml DESTINATION "${CMAKE_INSTALL_DATADIR}/metainfo" COMPONENT video)
 endif()
 
 # ---------------------------------------------------------------------------------------------
@@ -154,6 +196,20 @@ if(KNIFF_BUILD_IMAGE)
     set(CPACK_RPM_IMAGE_PACKAGE_NAME "kniff-image")
     set(CPACK_RPM_IMAGE_PACKAGE_SUMMARY "Image tools for Dolphin's context menu")
     set(CPACK_RPM_IMAGE_PACKAGE_GROUP "Applications/Multimedia")
+endif()
+
+if(KNIFF_BUILD_VIDEO)
+    set(CPACK_COMPONENT_VIDEO_DISPLAY_NAME "kniff-video")
+    set(CPACK_COMPONENT_VIDEO_DESCRIPTION
+        "Video tools for Dolphin's context menu\n Compress videos for sharing (by quality or to a file size), convert to MP4,\n remove or extract the audio track, with presets you can edit. Uses ffmpeg.")
+    set(CPACK_DEBIAN_VIDEO_PACKAGE_NAME "kniff-video")
+    set(CPACK_DEBIAN_VIDEO_PACKAGE_SECTION "video")
+    set(CPACK_DEBIAN_VIDEO_PACKAGE_DEPENDS "ffmpeg")
+    set(CPACK_RPM_VIDEO_PACKAGE_NAME "kniff-video")
+    set(CPACK_RPM_VIDEO_PACKAGE_SUMMARY "Video tools for Dolphin's context menu")
+    set(CPACK_RPM_VIDEO_PACKAGE_GROUP "Applications/Multimedia")
+    # Fedora: ffmpeg (RPM Fusion) or ffmpeg-free both provide the binaries.
+    set(CPACK_RPM_VIDEO_PACKAGE_REQUIRES "/usr/bin/ffmpeg, /usr/bin/ffprobe")
 endif()
 
 include(CPack)

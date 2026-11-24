@@ -21,7 +21,7 @@ MetadataDialog::MetadataDialog(const QStringList &files, QWidget *parent)
     : QDialog(parent)
     , m_files(files)
 {
-    setWindowTitle(T("Show metadata"));
+    setWindowTitle(TR("Show metadata"));
     resize(files.size() > 1 ? 820 : 560, 560);
 
     m_tree = new QTreeWidget(this);
@@ -41,10 +41,10 @@ MetadataDialog::MetadataDialog(const QStringList &files, QWidget *parent)
     rightLay->addWidget(m_note);
 
     auto *buttons = new QDialogButtonBox(QDialogButtonBox::Close, this);
-    buttons->button(QDialogButtonBox::Close)->setText(T("Close"));
-    auto *copy = buttons->addButton(T("Copy"), QDialogButtonBox::ActionRole);
+    buttons->button(QDialogButtonBox::Close)->setText(TR("Close"));
+    auto *copy = buttons->addButton(TR("Copy"), QDialogButtonBox::ActionRole);
     copy->setIcon(QIcon::fromTheme(QStringLiteral("edit-copy")));
-    m_map = buttons->addButton(T("Show on map"), QDialogButtonBox::ActionRole);
+    m_map = buttons->addButton(TR("Show on map"), QDialogButtonBox::ActionRole);
     m_map->setIcon(QIcon::fromTheme(QStringLiteral("globe")));
     connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
     connect(copy, &QPushButton::clicked, this, &MetadataDialog::copyToClipboard);
@@ -96,7 +96,7 @@ void MetadataDialog::showFile(int index)
     if (!error.isEmpty())
         m_note->setText(error);
     else if (!m_current.value(QStringLiteral("has_metadata")).toBool())
-        m_note->setText(T("This file contains no metadata."));
+        m_note->setText(TR("This file contains no metadata."));
     else
         m_note->clear();
     m_note->setVisible(!m_note->text().isEmpty());

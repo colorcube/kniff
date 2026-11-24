@@ -1,0 +1,208 @@
+# ko translation of kniff (video).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 19:29+0100\n"
+"PO-Revision-Date: 2026-11-22 20:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: kniff-video-cli
+msgid "Video tools"
+msgstr "동영상 도구"
+
+#: kniff-video-cli
+msgid "Compress video"
+msgstr "동영상 압축"
+
+#: kniff-video-cli
+msgid "Convert video"
+msgstr "동영상 변환"
+
+#: kniff-video-cli
+msgid "Audio track"
+msgstr "오디오 트랙"
+
+#: kniff-video-cli
+msgid "Compress for sharing (720p, small)"
+msgstr "공유용으로 압축 (720p, 작게)"
+
+#: kniff-video-cli
+msgid "Compress, good quality (1080p)"
+msgstr "좋은 품질로 압축 (1080p)"
+
+#: kniff-video-cli
+msgid "Compress to 25 MB"
+msgstr "25 MB로 압축"
+
+#: kniff-video-cli
+msgid "Compress to 10 MB"
+msgstr "10 MB로 압축"
+
+#: kniff-video-cli
+msgid "Compress with H.265 (1080p, half the size)"
+msgstr "H.265로 압축 (1080p, 절반 크기)"
+
+#: kniff-video-cli
+msgid "Convert to MP4 (plays everywhere)"
+msgstr "MP4로 변환 (어디서나 재생)"
+
+#: kniff-video-cli
+msgid "Remove audio"
+msgstr "오디오 삭제"
+
+#: kniff-video-cli
+msgid "Extract audio"
+msgstr "오디오 추출"
+
+#: kniff-video-cli
+msgid "Compress…"
+msgstr "압축…"
+
+#: kniff-video-cli
+msgid "Settings…"
+msgstr "설정…"
+
+#: kniff-video-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "이미 잘 압축됨 — 결과가 더 작아지지 않음"
+
+#: kniff-video-cli
+msgid "Already smaller than the target size"
+msgstr "이미 목표 크기보다 작음"
+
+#: kniff-video-cli
+msgid "The video has no audio track."
+msgstr "동영상에 오디오 트랙이 없습니다."
+
+#: kniff-video-cli
+msgid "The target size is too small for this video length."
+msgstr "이 동영상 길이에 비해 목표 크기가 너무 작습니다."
+
+#: kniff-video-cli
+msgid "ffmpeg is not installed."
+msgstr "ffmpeg가 설치되어 있지 않습니다."
+
+#: kniff-video-cli
+msgid "This ffmpeg has no encoder for the chosen video format."
+msgstr "이 ffmpeg에는 선택한 동영상 형식의 인코더가 없습니다."
+
+#: qt-shell/video/PresetForm.cpp:61
+msgid "Video"
+msgstr "동영상"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a file size"
+msgstr "파일 크기에 맞춰 압축"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a quality"
+msgstr "품질에 맞춰 압축"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "High"
+msgstr "높음"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Medium"
+msgstr "중간"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Small file"
+msgstr "작은 파일"
+
+#: qt-shell/video/PresetForm.cpp:67
+msgid "Quality:"
+msgstr "품질:"
+
+#: qt-shell/video/PresetForm.cpp:72
+msgid "File size:"
+msgstr "파일 크기:"
+
+#: qt-shell/video/PresetForm.cpp:74 qt-shell/video/PresetForm.cpp:79
+msgid "Unchanged"
+msgstr "변경 안 함"
+
+#: qt-shell/video/PresetForm.cpp:77
+msgid "Limit for the shorter side, also for portrait videos. Smaller videos are not enlarged."
+msgstr "짧은 쪽의 한도이며 세로 동영상에도 적용됩니다. 더 작은 동영상은 확대하지 않습니다."
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "AV1 (smallest, slow)"
+msgstr "AV1 (가장 작음, 느림)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.264 (plays everywhere)"
+msgstr "H.264 (어디서나 재생)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.265 (smaller, newer devices)"
+msgstr "H.265 (더 작음, 최신 장치)"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Fast"
+msgstr "빠름"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Normal"
+msgstr "보통"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Slow (smaller file)"
+msgstr "느림 (더 작은 파일)"
+
+#: qt-shell/video/PresetForm.cpp:86
+msgid "Task:"
+msgstr "작업:"
+
+#: qt-shell/video/PresetForm.cpp:89
+msgid "Resolution:"
+msgstr "해상도:"
+
+#: qt-shell/video/PresetForm.cpp:90
+msgid "Frame rate:"
+msgstr "프레임 속도:"
+
+#: qt-shell/video/PresetForm.cpp:91
+msgid "Video format:"
+msgstr "동영상 형식:"
+
+#: qt-shell/video/PresetForm.cpp:92
+msgid "Speed:"
+msgstr "속도:"
+
+#: qt-shell/video/PresetForm.cpp:95
+msgid "Audio"
+msgstr "오디오"
+
+#: qt-shell/video/PresetForm.cpp:101
+msgid "Audio quality:"
+msgstr "오디오 품질:"
+
+#: qt-shell/video/main.cpp:16
+msgid "Compress and convert videos, remove or extract audio."
+msgstr "동영상을 압축 및 변환하고 오디오를 삭제하거나 추출합니다."
+
+#: qt-shell/video/main.cpp:17
+msgid "Videos to process."
+msgstr "처리할 동영상."
+
+#: qt-shell/video/main.cpp:18
+msgid "No videos selected."
+msgstr "선택한 동영상이 없습니다."
+
+#: qt-shell/video/main.cpp:19
+msgid "One “Video tools” submenu"
+msgstr "“동영상 도구” 하위 메뉴 하나"
+
+#: qt-shell/video/main.cpp:31
+msgid "ffmpeg is not installed. Please install the ffmpeg package."
+msgstr "ffmpeg가 설치되어 있지 않습니다. ffmpeg 패키지를 설치하십시오."

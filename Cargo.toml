@@ -3,8 +3,12 @@ resolver = "3"
 members = [
     "crates/core",
     "crates/image-ops",
-    "crates/ffi",
+    "crates/video-ops",
+    "crates/ffi-core",
+    "crates/ffi-image",
+    "crates/ffi-video",
     "apps/kniff-image-cli",
+    "apps/kniff-video-cli",
 ]
 
 [workspace.package]
@@ -17,6 +21,8 @@ repository = "https://github.com/colorcube/kniff"
 [workspace.dependencies]
 kniff-core = { path = "crates/core" }
 kniff-image-ops = { path = "crates/image-ops" }
+kniff-video-ops = { path = "crates/video-ops" }
+kniff-ffi-core = { path = "crates/ffi-core" }
 
 # craft-libs: unreleased and changing daily, so it is pinned to a commit. For local development
 # against the checkout, see scripts/dev-patch.sh (writes a git-ignored .cargo/config.toml).

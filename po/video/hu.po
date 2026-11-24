@@ -1,0 +1,208 @@
+# hu translation of kniff (video).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 19:29+0100\n"
+"PO-Revision-Date: 2026-11-22 20:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: kniff-video-cli
+msgid "Video tools"
+msgstr "Videoeszközök"
+
+#: kniff-video-cli
+msgid "Compress video"
+msgstr "Videó tömörítése"
+
+#: kniff-video-cli
+msgid "Convert video"
+msgstr "Videó konvertálása"
+
+#: kniff-video-cli
+msgid "Audio track"
+msgstr "Hangsáv"
+
+#: kniff-video-cli
+msgid "Compress for sharing (720p, small)"
+msgstr "Tömörítés megosztáshoz (720p, kicsi)"
+
+#: kniff-video-cli
+msgid "Compress, good quality (1080p)"
+msgstr "Tömörítés, jó minőség (1080p)"
+
+#: kniff-video-cli
+msgid "Compress to 25 MB"
+msgstr "Tömörítés 25 MB-ra"
+
+#: kniff-video-cli
+msgid "Compress to 10 MB"
+msgstr "Tömörítés 10 MB-ra"
+
+#: kniff-video-cli
+msgid "Compress with H.265 (1080p, half the size)"
+msgstr "Tömörítés H.265-tel (1080p, fele méret)"
+
+#: kniff-video-cli
+msgid "Convert to MP4 (plays everywhere)"
+msgstr "Konvertálás MP4-be (mindenhol lejátszható)"
+
+#: kniff-video-cli
+msgid "Remove audio"
+msgstr "Hang eltávolítása"
+
+#: kniff-video-cli
+msgid "Extract audio"
+msgstr "Hang kinyerése"
+
+#: kniff-video-cli
+msgid "Compress…"
+msgstr "Tömörítés…"
+
+#: kniff-video-cli
+msgid "Settings…"
+msgstr "Beállítások…"
+
+#: kniff-video-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Már jól tömörített — az eredmény nem lenne kisebb"
+
+#: kniff-video-cli
+msgid "Already smaller than the target size"
+msgstr "Már kisebb a célméretnél"
+
+#: kniff-video-cli
+msgid "The video has no audio track."
+msgstr "A videónak nincs hangsávja."
+
+#: kniff-video-cli
+msgid "The target size is too small for this video length."
+msgstr "A célméret túl kicsi ehhez a videóhosszhoz."
+
+#: kniff-video-cli
+msgid "ffmpeg is not installed."
+msgstr "Az ffmpeg nincs telepítve."
+
+#: kniff-video-cli
+msgid "This ffmpeg has no encoder for the chosen video format."
+msgstr "Ez az ffmpeg nem tartalmaz kódolót a választott videoformátumhoz."
+
+#: qt-shell/video/PresetForm.cpp:61
+msgid "Video"
+msgstr "Videó"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a file size"
+msgstr "Tömörítés fájlméretre"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a quality"
+msgstr "Tömörítés minőségre"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "High"
+msgstr "Magas"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Medium"
+msgstr "Közepes"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Small file"
+msgstr "Kis fájl"
+
+#: qt-shell/video/PresetForm.cpp:67
+msgid "Quality:"
+msgstr "Minőség:"
+
+#: qt-shell/video/PresetForm.cpp:72
+msgid "File size:"
+msgstr "Fájlméret:"
+
+#: qt-shell/video/PresetForm.cpp:74 qt-shell/video/PresetForm.cpp:79
+msgid "Unchanged"
+msgstr "Változatlan"
+
+#: qt-shell/video/PresetForm.cpp:77
+msgid "Limit for the shorter side, also for portrait videos. Smaller videos are not enlarged."
+msgstr "A rövidebb oldal korlátja, álló videóknál is. A kisebb videók nem lesznek nagyítva."
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "AV1 (smallest, slow)"
+msgstr "AV1 (legkisebb, lassú)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.264 (plays everywhere)"
+msgstr "H.264 (mindenhol lejátszható)"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.265 (smaller, newer devices)"
+msgstr "H.265 (kisebb, újabb eszközök)"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Fast"
+msgstr "Gyors"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Normal"
+msgstr "Normál"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Slow (smaller file)"
+msgstr "Lassú (kisebb fájl)"
+
+#: qt-shell/video/PresetForm.cpp:86
+msgid "Task:"
+msgstr "Feladat:"
+
+#: qt-shell/video/PresetForm.cpp:89
+msgid "Resolution:"
+msgstr "Felbontás:"
+
+#: qt-shell/video/PresetForm.cpp:90
+msgid "Frame rate:"
+msgstr "Képkockasebesség:"
+
+#: qt-shell/video/PresetForm.cpp:91
+msgid "Video format:"
+msgstr "Videoformátum:"
+
+#: qt-shell/video/PresetForm.cpp:92
+msgid "Speed:"
+msgstr "Sebesség:"
+
+#: qt-shell/video/PresetForm.cpp:95
+msgid "Audio"
+msgstr "Hang"
+
+#: qt-shell/video/PresetForm.cpp:101
+msgid "Audio quality:"
+msgstr "Hangminőség:"
+
+#: qt-shell/video/main.cpp:16
+msgid "Compress and convert videos, remove or extract audio."
+msgstr "Videók tömörítése és konvertálása, hang eltávolítása vagy kinyerése."
+
+#: qt-shell/video/main.cpp:17
+msgid "Videos to process."
+msgstr "Feldolgozandó videók."
+
+#: qt-shell/video/main.cpp:18
+msgid "No videos selected."
+msgstr "Nincs kijelölt videó."
+
+#: qt-shell/video/main.cpp:19
+msgid "One “Video tools” submenu"
+msgstr "Egyetlen „Videoeszközök” almenü"
+
+#: qt-shell/video/main.cpp:31
+msgid "ffmpeg is not installed. Please install the ffmpeg package."
+msgstr "Az ffmpeg nincs telepítve. Telepítse az ffmpeg csomagot."

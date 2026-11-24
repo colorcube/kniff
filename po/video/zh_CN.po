@@ -1,0 +1,208 @@
+# zh_CN translation of kniff (video).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-22 19:29+0100\n"
+"PO-Revision-Date: 2026-11-22 20:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: kniff-video-cli
+msgid "Video tools"
+msgstr "视频工具"
+
+#: kniff-video-cli
+msgid "Compress video"
+msgstr "压缩视频"
+
+#: kniff-video-cli
+msgid "Convert video"
+msgstr "转换视频"
+
+#: kniff-video-cli
+msgid "Audio track"
+msgstr "音轨"
+
+#: kniff-video-cli
+msgid "Compress for sharing (720p, small)"
+msgstr "压缩以便分享（720p，小）"
+
+#: kniff-video-cli
+msgid "Compress, good quality (1080p)"
+msgstr "压缩，良好画质（1080p）"
+
+#: kniff-video-cli
+msgid "Compress to 25 MB"
+msgstr "压缩到 25 MB"
+
+#: kniff-video-cli
+msgid "Compress to 10 MB"
+msgstr "压缩到 10 MB"
+
+#: kniff-video-cli
+msgid "Compress with H.265 (1080p, half the size)"
+msgstr "使用 H.265 压缩（1080p，体积减半）"
+
+#: kniff-video-cli
+msgid "Convert to MP4 (plays everywhere)"
+msgstr "转换为 MP4（随处可播放）"
+
+#: kniff-video-cli
+msgid "Remove audio"
+msgstr "移除音频"
+
+#: kniff-video-cli
+msgid "Extract audio"
+msgstr "提取音频"
+
+#: kniff-video-cli
+msgid "Compress…"
+msgstr "压缩…"
+
+#: kniff-video-cli
+msgid "Settings…"
+msgstr "设置…"
+
+#: kniff-video-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "已充分压缩 — 结果不会更小"
+
+#: kniff-video-cli
+msgid "Already smaller than the target size"
+msgstr "已小于目标大小"
+
+#: kniff-video-cli
+msgid "The video has no audio track."
+msgstr "该视频没有音轨。"
+
+#: kniff-video-cli
+msgid "The target size is too small for this video length."
+msgstr "对于此视频时长，目标大小过小。"
+
+#: kniff-video-cli
+msgid "ffmpeg is not installed."
+msgstr "未安装 ffmpeg。"
+
+#: kniff-video-cli
+msgid "This ffmpeg has no encoder for the chosen video format."
+msgstr "此 ffmpeg 没有所选视频格式的编码器。"
+
+#: qt-shell/video/PresetForm.cpp:61
+msgid "Video"
+msgstr "视频"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a file size"
+msgstr "压缩到指定文件大小"
+
+#: qt-shell/video/PresetForm.cpp:64
+msgid "Compress to a quality"
+msgstr "压缩到指定质量"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "High"
+msgstr "高"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Medium"
+msgstr "中"
+
+#: qt-shell/video/PresetForm.cpp:66
+msgid "Small file"
+msgstr "小文件"
+
+#: qt-shell/video/PresetForm.cpp:67
+msgid "Quality:"
+msgstr "质量："
+
+#: qt-shell/video/PresetForm.cpp:72
+msgid "File size:"
+msgstr "文件大小："
+
+#: qt-shell/video/PresetForm.cpp:74 qt-shell/video/PresetForm.cpp:79
+msgid "Unchanged"
+msgstr "不变"
+
+#: qt-shell/video/PresetForm.cpp:77
+msgid "Limit for the shorter side, also for portrait videos. Smaller videos are not enlarged."
+msgstr "较短边的上限，竖屏视频同样适用。较小的视频不会被放大。"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "AV1 (smallest, slow)"
+msgstr "AV1（最小，慢）"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.264 (plays everywhere)"
+msgstr "H.264（随处可播放）"
+
+#: qt-shell/video/PresetForm.cpp:83
+msgid "H.265 (smaller, newer devices)"
+msgstr "H.265（更小，较新的设备）"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Fast"
+msgstr "快"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Normal"
+msgstr "正常"
+
+#: qt-shell/video/PresetForm.cpp:85
+msgid "Slow (smaller file)"
+msgstr "慢（文件更小）"
+
+#: qt-shell/video/PresetForm.cpp:86
+msgid "Task:"
+msgstr "任务："
+
+#: qt-shell/video/PresetForm.cpp:89
+msgid "Resolution:"
+msgstr "分辨率："
+
+#: qt-shell/video/PresetForm.cpp:90
+msgid "Frame rate:"
+msgstr "帧率："
+
+#: qt-shell/video/PresetForm.cpp:91
+msgid "Video format:"
+msgstr "视频格式："
+
+#: qt-shell/video/PresetForm.cpp:92
+msgid "Speed:"
+msgstr "速度："
+
+#: qt-shell/video/PresetForm.cpp:95
+msgid "Audio"
+msgstr "音频"
+
+#: qt-shell/video/PresetForm.cpp:101
+msgid "Audio quality:"
+msgstr "音频质量："
+
+#: qt-shell/video/main.cpp:16
+msgid "Compress and convert videos, remove or extract audio."
+msgstr "压缩和转换视频，移除或提取音频。"
+
+#: qt-shell/video/main.cpp:17
+msgid "Videos to process."
+msgstr "要处理的视频。"
+
+#: qt-shell/video/main.cpp:18
+msgid "No videos selected."
+msgstr "未选择视频。"
+
+#: qt-shell/video/main.cpp:19
+msgid "One “Video tools” submenu"
+msgstr "单个“视频工具”子菜单"
+
+#: qt-shell/video/main.cpp:31
+msgid "ffmpeg is not installed. Please install the ffmpeg package."
+msgstr "未安装 ffmpeg。请安装 ffmpeg 软件包。"

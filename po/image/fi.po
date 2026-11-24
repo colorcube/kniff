@@ -307,222 +307,82 @@ msgstr "Kopioi"
 msgid "Show on map"
 msgstr "Näytä kartalla"
 
-#: qt-shell/image/PresetForm.cpp:40
-msgid "Preset"
-msgstr "Esiasetus"
-
-#: qt-shell/image/PresetForm.cpp:49
-msgid "Show in the context menu"
-msgstr "Näytä pikavalikossa"
-
-#: qt-shell/image/PresetForm.cpp:61
-msgid "Name:"
-msgstr "Nimi:"
-
-#: qt-shell/image/PresetForm.cpp:62
-msgid "Icon:"
-msgstr "Kuvake:"
-
-#: qt-shell/image/PresetForm.cpp:63
-msgid "Group:"
-msgstr "Ryhmä:"
-
-#: qt-shell/image/PresetForm.cpp:73
+#: qt-shell/image/PresetForm.cpp:60
 msgid "Image"
 msgstr "Kuva"
 
-#: qt-shell/image/PresetForm.cpp:76
+#: qt-shell/image/PresetForm.cpp:63
 msgid "Fill and crop"
 msgstr "Täytä ja rajaa"
 
-#: qt-shell/image/PresetForm.cpp:76
+#: qt-shell/image/PresetForm.cpp:63
 msgid "Fit inside"
 msgstr "Sovita sisään"
 
-#: qt-shell/image/PresetForm.cpp:76
+#: qt-shell/image/PresetForm.cpp:63
 msgid "Longer side"
 msgstr "Pidempi sivu"
 
-#: qt-shell/image/PresetForm.cpp:76
+#: qt-shell/image/PresetForm.cpp:63
 msgid "Percent"
 msgstr "Prosentti"
 
-#: qt-shell/image/PresetForm.cpp:76 qt-shell/image/PresetForm.cpp:89
+#: qt-shell/image/PresetForm.cpp:63 qt-shell/image/PresetForm.cpp:76
 msgid "Unchanged"
 msgstr "Ennallaan"
 
-#: qt-shell/image/PresetForm.cpp:87
+#: qt-shell/image/PresetForm.cpp:74
 msgid "Enlarge smaller images"
 msgstr "Suurenna pienempiä kuvia"
 
-#: qt-shell/image/PresetForm.cpp:91
+#: qt-shell/image/PresetForm.cpp:78
 msgid "Size:"
 msgstr "Koko:"
 
-#: qt-shell/image/PresetForm.cpp:94
+#: qt-shell/image/PresetForm.cpp:81
 msgid "Rotate:"
 msgstr "Kierrä:"
 
-#: qt-shell/image/PresetForm.cpp:101
+#: qt-shell/image/PresetForm.cpp:88
 msgid "Keep format"
 msgstr "Säilytä muoto"
 
-#: qt-shell/image/PresetForm.cpp:102
+#: qt-shell/image/PresetForm.cpp:89
 msgid "Quality:"
 msgstr "Laatu:"
 
-#: qt-shell/image/PresetForm.cpp:110
+#: qt-shell/image/PresetForm.cpp:97
 msgid "Progressive JPEG"
 msgstr "Progressiivinen JPEG"
 
-#: qt-shell/image/PresetForm.cpp:111
+#: qt-shell/image/PresetForm.cpp:98
 msgid "Remove metadata (Exif, GPS, XMP, comments)"
 msgstr "Poista metatiedot (Exif, GPS, XMP, kommentit)"
 
-#: qt-shell/image/PresetForm.cpp:112
+#: qt-shell/image/PresetForm.cpp:99
 msgid "Keep colour profile"
 msgstr "Säilytä väriprofiili"
 
-#: qt-shell/image/PresetForm.cpp:113
+#: qt-shell/image/PresetForm.cpp:100
 msgid "Format:"
 msgstr "Muoto:"
 
-#: qt-shell/image/PresetForm.cpp:121
-msgid "Save as"
-msgstr "Tallennus"
-
-#: qt-shell/image/PresetForm.cpp:126
-msgid "(same folder)"
-msgstr "(sama kansio)"
-
-#: qt-shell/image/PresetForm.cpp:127
-msgid "Overwrite existing files, including the original"
-msgstr "Korvaa olemassa olevat tiedostot, myös alkuperäinen"
-
-#: qt-shell/image/PresetForm.cpp:128
-msgid "Name suffix:"
-msgstr "Nimen jälkiliite:"
-
-#: qt-shell/image/PresetForm.cpp:129
-msgid "Subfolder:"
-msgstr "Alikansio:"
-
-#: qt-shell/image/SettingsDialog.cpp:32
-msgid "Image tools – Settings"
-msgstr "Kuvatyökalut – Asetukset"
-
-#: qt-shell/image/SettingsDialog.cpp:40
-msgid "Add"
-msgstr "Lisää"
-
-#: qt-shell/image/SettingsDialog.cpp:41
-msgid "Remove"
-msgstr "Poista"
-
-#: qt-shell/image/SettingsDialog.cpp:48
-msgid "Move up"
-msgstr "Siirrä ylös"
-
-#: qt-shell/image/SettingsDialog.cpp:49
-msgid "Move down"
-msgstr "Siirrä alas"
-
-#: qt-shell/image/SettingsDialog.cpp:75
-msgid "One “Image tools” submenu"
-msgstr "Yksi ”Kuvatyökalut”-alivalikko"
-
-#: qt-shell/image/SettingsDialog.cpp:76
-msgid "One submenu per task"
-msgstr "Yksi alivalikko tehtävää kohden"
-
-#: qt-shell/image/SettingsDialog.cpp:77
-msgid "All entries directly in the context menu"
-msgstr "Kaikki kohteet suoraan pikavalikossa"
-
-#: qt-shell/image/SettingsDialog.cpp:78
-msgid "Use the last option if the submenus do not appear (Plasma 6.7, KDE bug 524239)."
-msgstr "Käytä viimeistä vaihtoehtoa, jos alivalikot eivät näy (Plasma 6.7, KDE-vika 524239)."
-
-#: qt-shell/image/SettingsDialog.cpp:79
-msgid "Show at the top level of the context menu (not under “Actions”)"
-msgstr "Näytä pikavalikon ylimmällä tasolla (ei ”Toiminnot”-kohdan alla)"
-
-#: qt-shell/image/SettingsDialog.cpp:81
-msgid "Context menu:"
-msgstr "Pikavalikko:"
-
-#: qt-shell/image/SettingsDialog.cpp:85
-msgid "Save"
-msgstr "Tallenna"
-
-#: qt-shell/image/SettingsDialog.cpp:86 qt-shell/image/main.cpp:86
-msgid "Cancel"
-msgstr "Peru"
-
-#: qt-shell/image/SettingsDialog.cpp:87
-msgid "Restore defaults"
-msgstr "Palauta oletukset"
-
-#: qt-shell/image/SettingsDialog.cpp:228
-#, c++-format
-msgid "Copy of {0}"
-msgstr "Kopio: {0}"
-
-#: qt-shell/image/SettingsDialog.cpp:228
-msgid "New preset"
-msgstr "Uusi esiasetus"
-
-#: qt-shell/image/SettingsDialog.cpp:267
-msgid "Replace all presets with the built-in defaults?"
-msgstr "Korvataanko kaikki esiasetukset sisäänrakennetuilla oletuksilla?"
-
-#: qt-shell/image/SettingsDialog.cpp:285
-#, c++-format
-msgid ""
-"The presets could not be saved:\n"
-"{0}"
-msgstr ""
-"Esiasetuksia ei voitu tallentaa:\n"
-"{0}"
-
-#: qt-shell/image/main.cpp:85
-#, c++-format
-msgid "Process {0} files"
-msgstr "Käsittele {0} tiedostoa"
-
-#: qt-shell/image/main.cpp:112
+#: qt-shell/image/main.cpp:17
 msgid "Resize, compress, convert and rotate images, remove metadata."
 msgstr "Muuta kuvien kokoa, pakkaa, muunna ja kierrä kuvia, poista metatiedot."
 
-#: qt-shell/image/main.cpp:115
-msgid "Run the preset with this id."
-msgstr "Suorita esiasetus, jolla on tämä tunniste."
-
-#: qt-shell/image/main.cpp:116
-msgid "Ask for the options of this submenu, then run."
-msgstr "Kysy tämän alivalikon valinnat ja suorita sitten."
-
-#: qt-shell/image/main.cpp:117
-msgid "Open the preset editor at this submenu."
-msgstr "Avaa esiasetusmuokkain tämän alivalikon kohdalta."
-
-#: qt-shell/image/main.cpp:118
-msgid "Show the metadata of the images."
-msgstr "Näytä kuvien metatiedot."
-
-#: qt-shell/image/main.cpp:120
+#: qt-shell/image/main.cpp:18
 msgid "Images to process."
 msgstr "Käsiteltävät kuvat."
 
-#: qt-shell/image/main.cpp:129 qt-shell/image/main.cpp:142
+#: qt-shell/image/main.cpp:19
 msgid "No images selected."
 msgstr "Kuvia ei ole valittu."
 
-#: qt-shell/image/main.cpp:157
-#, c++-format
-msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
-msgstr "Esiasetusta ”{0}” ei enää ole. Päivitä pikavalikko avaamalla asetukset."
+#: qt-shell/image/main.cpp:20
+msgid "One “Image tools” submenu"
+msgstr "Yksi ”Kuvatyökalut”-alivalikko"
 
-#: qt-shell/image/main.cpp:171
-msgid "The preset is invalid."
-msgstr "Esiasetus on virheellinen."
+#: qt-shell/image/main.cpp:31
+msgid "Show the metadata of the images."
+msgstr "Näytä kuvien metatiedot."

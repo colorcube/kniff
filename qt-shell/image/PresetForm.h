@@ -1,54 +1,30 @@
-// Edits one image preset (JSON object as serialised by kniff-image-ops).
+// Image-specific part of the preset editor (size, rotation, format, quality, metadata).
 #pragma once
 
-#include <QJsonArray>
-#include <QJsonObject>
-#include <QWidget>
+#include "PresetFormBase.h"
 
 class QCheckBox;
 class QComboBox;
-class QGroupBox;
 class QLabel;
-class QLineEdit;
 class QSpinBox;
 
-class PresetForm : public QWidget
+class ImagePresetForm : public kniff::PresetFormBase
 {
     Q_OBJECT
 public:
-    enum class Mode {
-        Preset, // full editor (settings dialog)
-        Custom, // one-off run: no name/group/menu fields
-    };
+    ImagePresetForm(Mode mode, const QJsonArray &groups, QWidget *parent = nullptr);
 
-    explicit PresetForm(Mode mode, const QJsonArray &groups, QWidget *parent = nullptr);
-
-    void setPreset(const QJsonObject &preset);
-    QJsonObject preset() const;
-
-Q_SIGNALS:
-    void changed();
+protected:
+    void loadParams(const QJsonObject &params) override;
+    QJsonObject storeParams(QJsonObject params) const override;
+    void updateEnabled() override;
 
 private:
-    void updateEnabled();
-    void emitChanged();
-
-    Mode m_mode;
-    QJsonObject m_preset;
-    bool m_loading = false;
-
-    QGroupBox *m_general = nullptr;
-    QLineEdit *m_name = nullptr;
-    QComboBox *m_group = nullptr;
-    QCheckBox *m_inMenu = nullptr;
-    QComboBox *m_icon = nullptr;
-
     QComboBox *m_resizeMode;
     QSpinBox *m_size1;
     QLabel *m_times;
     QSpinBox *m_size2;
     QCheckBox *m_upscale;
-
     QComboBox *m_transform;
     QComboBox *m_format;
     QCheckBox *m_setQuality;
@@ -56,8 +32,4 @@ private:
     QCheckBox *m_progressive;
     QCheckBox *m_strip;
     QCheckBox *m_keepIcc;
-
-    QLineEdit *m_suffix;
-    QLineEdit *m_subdir;
-    QCheckBox *m_overwrite;
 };
