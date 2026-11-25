@@ -25,6 +25,7 @@ fn written(r: Result<Done, ImageError>) -> PathBuf {
     match r.unwrap() {
         Done::Written(p) => p,
         Done::Skipped(s) => panic!("skipped: {s}"),
+        Done::WrittenMany(v) => v[0].clone(),
     }
 }
 

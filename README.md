@@ -10,7 +10,7 @@ Every tool is a separate package:
 | Package | What it does | Status |
 |---|---|---|
 | `kniff-image` | resize, compress, convert (JPEG, PNG, WebP, AVIF), rotate, show and remove metadata | first version |
-| `kniff-pdf` | merge, split, compress (incl. scans), extract | planned, waiting for pdfcraft |
+| `kniff-pdf` | merge (sorted or in your order), split, extract and rotate pages, compress (incl. scans to a few colours), export pages/images/text | first version |
 | `kniff-video` | compress (by quality or to a file size), convert to MP4, remove/extract audio — uses ffmpeg | first version |
 
 ## How it works
@@ -35,6 +35,9 @@ kniff-image-cli run --preset resize-1280 *.jpg
 kniff-image-cli run --resize 1600 --quality 80 --strip --suffix _small *.jpg
 kniff-image-cli run --resize 1200x630! --format webp photo.png      # fill & crop
 kniff-image-cli info photo.jpg                                       # camera, date, location, …
+kniff-pdf-cli run --preset scan-bw scan.pdf                          # scans → black and white, 300 dpi
+kniff-pdf-cli merge --keep-order c.pdf a.pdf b.pdf
+kniff-pdf-cli run --pages "1-3, last" report.pdf
 kniff-video-cli run --preset share clip.mp4
 kniff-video-cli run --size 25 --max 720 clip.mov                     # aim for 25 MB
 ```
@@ -55,11 +58,15 @@ scripts/install-local.sh          # into ~/.local (needs ~/.local/bin in PATH)
 scripts/build-packages.sh         # one .deb/.rpm per tool into dist/ (needs dpkg-deb / rpmbuild)
 ```
 
-Single tools: `-DKNIFF_BUILD_IMAGE=OFF`, `-DKNIFF_BUILD_VIDEO=OFF`.
+Single tools: `-DKNIFF_BUILD_IMAGE=OFF`, `-DKNIFF_BUILD_VIDEO=OFF`, `-DKNIFF_BUILD_PDF=OFF`.
 
-### craft-libs
+### craft-libs and pdfcraft
 
-Image decoding and encoding use [craft-libs](https://github.com/storytold/craft-libs). It has no
+Image decoding and encoding use [craft-libs](https://github.com/storytold/craft-libs), PDF work uses
+the crates of [pdfcraft](https://github.com/storytold/pdfcraft) (pinned to a `main` commit that uses
+the same craft-libs rev as kniff, so each craft crate exists once). pdfcraft patches a few
+crates.io crates (hayro, lopdf, vello); patches only apply in the root workspace, so kniff's
+`Cargo.toml` repeats them under `[patch.crates-io]`. Keep them in step when moving the pin. It has no
 releases yet, so `Cargo.toml` pins a commit (`rev = …`). To develop against a local checkout:
 
 ```sh
@@ -76,17 +83,18 @@ in `Cargo.toml`, run `cargo test --workspace`, commit.
 crates/core        presets (TOML), output naming, parallel jobs, i18n (.po), service menu generator
 crates/image-ops   image pipeline (the only crate that uses craft-libs)
 crates/video-ops   video pipeline (drives ffmpeg/ffprobe)
+crates/pdf-ops     PDF operations (facade over pdfcraft) + scan compression to indexed colours
 crates/ffi-core    shared C ABI: strings, i18n, preset/menu plumbing, jobs
 crates/ffi-<tool>  one static library per tool (JSON + callbacks), linked into its Qt shell
 apps/*-cli         headless command line tools
 qt-shell/common    start-up, settings dialog, preset form base, progress, notifications (shared)
-qt-shell/<tool>    the tool's preset form and extras (image: metadata viewer)
+qt-shell/<tool>    the tool's preset form and extras (image: metadata viewer, pdf: merge order dialog)
 po/<domain>/       translations; scripts/update-pot.sh refreshes the templates
 ```
 
 ## Translations
 
-`po/common/*.po` holds strings shared by all tools, `po/image/*.po` and `po/video/*.po` the tools'
+`po/common/*.po` holds strings shared by all tools, `po/image`, `po/video` and `po/pdf` the tools'
 own strings. The
 catalogs are compiled into the binaries and also used for the context menu entries
 (`Name[xx]=`). After changing strings run `scripts/update-pot.sh`.

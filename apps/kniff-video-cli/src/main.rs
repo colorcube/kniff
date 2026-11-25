@@ -126,6 +126,7 @@ impl Progress for Printer {
         eprint!("\r\x1b[K");
         match &o.result {
             Ok(Done::Written(p)) => println!("[{done}/{total}] {} → {}", o.input.display(), p.display()),
+            Ok(Done::WrittenMany(v)) => println!("[{done}/{total}] {} → {} files", o.input.display(), v.len()),
             Ok(Done::Skipped(why)) => println!("[{done}/{total}] {}: {}", o.input.display(), tr.tr(why)),
             Err(e) => eprintln!("[{done}/{total}] {}: {}", o.input.display(), tr.tr(e)),
         }

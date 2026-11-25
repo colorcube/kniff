@@ -37,4 +37,33 @@ if [ -x "$BUILD_DIR/kniff-video" ] && command -v ffmpeg >/dev/null; then
     "$BUILD_DIR"/cargo-target/release/kniff-video-cli servicemenu print --dir "$tmp/vmenus" >/dev/null
     grep -q "Exec=kniff-video --preset size-25 %F" "$tmp/vmenus/kniff-video.desktop"
 fi
+# kniff-pdf
+if [ -x "$BUILD_DIR/kniff-pdf" ]; then
+    # Minimal 2-page PDF with text (built by hand, offsets computed).
+    python3 - "$tmp/doc.pdf" <<'PY'
+import sys
+objs = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>"]
+font = b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
+for n, text in ((3, b"Hello kniff"), (5, b"Second page")):
+    content = b"BT /F1 24 Tf 72 720 Td (" + text + b") Tj ET"
+    objs.append(b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 7 0 R >> >> /Contents %d 0 R >>" % (n + 1))
+    objs.append(b"<< /Length %d >>\nstream\n" % len(content) + content + b"\nendstream")
+objs.append(font)
+out, offsets = bytearray(b"%PDF-1.4\n"), []
+for i, o in enumerate(objs, 1):
+    offsets.append(len(out))
+    out += b"%d 0 obj\n" % i + o + b"\nendobj\n"
+xref = len(out)
+out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1) + b"".join(b"%010d 00000 n \n" % o for o in offsets)
+out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, xref)
+open(sys.argv[1], "wb").write(out)
+PY
+    runp() { DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent QT_QPA_PLATFORM=offscreen timeout 120 "$BUILD_DIR/kniff-pdf" "$@"; }
+    runp --preset split "$tmp/doc.pdf"
+    test -s "$tmp/doc_page-01.pdf" && test -s "$tmp/doc_page-02.pdf"
+    runp --preset extract-text "$tmp/doc.pdf"
+    grep -q "Hello kniff" "$tmp/doc.txt"
+    runp --preset merge "$tmp/doc_page-02.pdf" "$tmp/doc_page-01.pdf"
+    test -s "$tmp/doc_page-01_merged.pdf"
+fi
 echo "smoke test passed"

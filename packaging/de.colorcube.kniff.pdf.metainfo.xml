@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>de.colorcube.kniff.pdf</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>kniff – PDF Tools</name>
+  <name xml:lang="de">kniff – PDF-Werkzeuge</name>
+  <summary>Merge, split and compress PDF files from Dolphin's context menu</summary>
+  <summary xml:lang="de">PDF-Dateien im Dolphin-Kontextmenü zusammenfügen, teilen und komprimieren</summary>
+  <description>
+    <p>Adds a submenu to Dolphin's context menu for PDF files: merge (sorted by name or in your order), split into
+      pages, extract and rotate pages, compress (including scans reduced to a few colours), and export pages as
+      images, embedded pictures or text. All entries are presets you can change. Originals are never overwritten.</p>
+  </description>
+  <launchable type="desktop-id">de.colorcube.kniff.pdf.desktop</launchable>
+  <url type="homepage">https://github.com/colorcube/kniff</url>
+  <developer id="de.colorcube"><name>René Fritz</name></developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-11-22"/>
+  </releases>
+</component>

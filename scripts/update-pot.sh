@@ -4,6 +4,7 @@
 #   po/common/kniff-common.pot   strings of qt-shell/common (shared by all tools)
 #   po/image/kniff-image.pot     strings of kniff-image (Rust presets/menus + qt-shell/image)
 #   po/video/kniff-video.pot     strings of kniff-video (Rust presets/menus + qt-shell/video)
+#   po/pdf/kniff-pdf.pot         strings of kniff-pdf (Rust presets/menus + qt-shell/pdf)
 #
 # Usage: scripts/update-pot.sh      (needs gettext: xgettext, msgmerge, msgcat)
 set -euo pipefail
@@ -16,7 +17,7 @@ xgettext_qt() { # out, files...
     local out=$1; shift
     xgettext --from-code=UTF-8 --language=C++ --keyword=TR --keyword=N_ --keyword=trf --keyword=tr \
         --no-wrap --sort-by-file --package-name=kniff --msgid-bugs-address=https://github.com/colorcube/kniff/issues \
-        -o "$out" "$@"
+        -o "$out" "$@" 2> >(grep -v '^vc-mtime:' >&2)
 }
 
 rust_msgids_pot() { # cli package, out
@@ -54,7 +55,7 @@ xgettext_qt "$tmp/common.pot" qt-shell/common/*.cpp qt-shell/common/*.h
 update_domain common "$tmp/common.pot"
 
 # tools: Rust msgids (presets, menus, messages) + the tool's Qt code
-for tool in image video; do
+for tool in image video pdf; do
     xgettext_qt "$tmp/$tool-qt.pot" qt-shell/"$tool"/*.cpp
     rust_msgids_pot "kniff-$tool-cli" "$tmp/$tool-rs.pot"
     msgcat --use-first --no-wrap -o "$tmp/$tool.pot" "$tmp/$tool-rs.pot" "$tmp/$tool-qt.pot"

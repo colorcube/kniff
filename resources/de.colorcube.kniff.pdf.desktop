@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=PDF Tools
+Name[de]=PDF-Werkzeuge
+GenericName=PDF presets
+GenericName[de]=PDF-Voreinstellungen
+Comment=Presets for merging, splitting and compressing PDF files from Dolphin's context menu
+Comment[de]=Voreinstellungen zum Zusammenfügen, Teilen und Komprimieren von PDF-Dateien im Dolphin-Kontextmenü
+Exec=kniff-pdf %F
+Icon=de.colorcube.kniff.pdf
+Terminal=false
+NoDisplay=true
+Categories=Office;Qt;KDE;
+MimeType=application/pdf;

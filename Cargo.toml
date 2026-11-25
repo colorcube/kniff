@@ -4,11 +4,14 @@ members = [
     "crates/core",
     "crates/image-ops",
     "crates/video-ops",
+    "crates/pdf-ops",
     "crates/ffi-core",
     "crates/ffi-image",
     "crates/ffi-video",
+    "crates/ffi-pdf",
     "apps/kniff-image-cli",
     "apps/kniff-video-cli",
+    "apps/kniff-pdf-cli",
 ]
 
 [workspace.package]
@@ -22,12 +25,21 @@ repository = "https://github.com/colorcube/kniff"
 kniff-core = { path = "crates/core" }
 kniff-image-ops = { path = "crates/image-ops" }
 kniff-video-ops = { path = "crates/video-ops" }
+kniff-pdf-ops = { path = "crates/pdf-ops" }
 kniff-ffi-core = { path = "crates/ffi-core" }
 
 # craft-libs: unreleased and changing daily, so it is pinned to a commit. For local development
 # against the checkout, see scripts/dev-patch.sh (writes a git-ignored .cargo/config.toml).
 craft-image-codecs = { git = "https://github.com/storytold/craft-libs", rev = "0a6e42b80bfd586aee6ee1144aa98cf1ea37a844", features = ["avif", "heif", "threads"] }
 craft-metadata = { git = "https://github.com/storytold/craft-libs", rev = "0a6e42b80bfd586aee6ee1144aa98cf1ea37a844" }
+
+# pdfcraft: unreleased as well; main pins craft-libs at the same rev as above (one copy of each
+# craft crate). Its release tags still mix several craft revs, so a main commit is pinned.
+pdfcraft-cos = { git = "https://github.com/storytold/pdfcraft", rev = "6e910675c68dd5092e889065cfe8d0274c1b2742" }
+pdfcraft-organize = { git = "https://github.com/storytold/pdfcraft", rev = "6e910675c68dd5092e889065cfe8d0274c1b2742" }
+pdfcraft-optimize = { git = "https://github.com/storytold/pdfcraft", rev = "6e910675c68dd5092e889065cfe8d0274c1b2742" }
+pdfcraft-create = { git = "https://github.com/storytold/pdfcraft", rev = "6e910675c68dd5092e889065cfe8d0274c1b2742" }
+pdfcraft-render = { git = "https://github.com/storytold/pdfcraft", rev = "6e910675c68dd5092e889065cfe8d0274c1b2742" }
 
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
@@ -62,3 +74,17 @@ opt-level = 3
 lto = "thin"
 codegen-units = 1
 strip = true
+
+# pdfcraft replaces these crates.io crates with its own fixes ([patch.crates-io] in its
+# Cargo.toml). Patches only apply in the root workspace, so kniff repeats them; keep them in
+# step with the pinned pdfcraft rev.
+[patch.crates-io]
+hayro = { git = "https://github.com/storytold/craft-libs", rev = "0a6e42b80bfd586aee6ee1144aa98cf1ea37a844" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "0a6e42b80bfd586aee6ee1144aa98cf1ea37a844" }
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "0a6e42b80bfd586aee6ee1144aa98cf1ea37a844" }
+hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "0a6e42b80bfd586aee6ee1144aa98cf1ea37a844" }
+hayro-cmap = { git = "https://github.com/storytold/craft-libs", rev = "0a6e42b80bfd586aee6ee1144aa98cf1ea37a844" }
+hayro-postscript = { git = "https://github.com/storytold/craft-libs", rev = "0a6e42b80bfd586aee6ee1144aa98cf1ea37a844" }
+lopdf = { git = "https://github.com/storytold/pdfcraft", rev = "6e910675c68dd5092e889065cfe8d0274c1b2742" }
+vello_common = { git = "https://github.com/storytold/pdfcraft", rev = "6e910675c68dd5092e889065cfe8d0274c1b2742" }
+vello_cpu = { git = "https://github.com/storytold/pdfcraft", rev = "6e910675c68dd5092e889065cfe8d0274c1b2742" }

@@ -31,16 +31,28 @@ impl Progress for Silent {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Done {
     Written(PathBuf),
+    /// Several files from one input (split, page images, extracted images).
+    WrittenMany(Vec<PathBuf>),
     /// Nothing written on purpose (e.g. the result would be larger than the original).
     Skipped(String),
 }
 
 impl Done {
+    /// The first written file.
     pub fn written(&self) -> Option<&Path> {
+        self.paths().first().map(PathBuf::as_path)
+    }
+    /// All written files.
+    pub fn paths(&self) -> &[PathBuf] {
         match self {
-            Done::Written(p) => Some(p),
-            Done::Skipped(_) => None,
+            Done::Written(p) => std::slice::from_ref(p),
+            Done::WrittenMany(v) => v,
+            Done::Skipped(_) => &[],
         }
+    }
+    /// Total size of the written files.
+    pub fn bytes(&self) -> u64 {
+        self.paths().iter().filter_map(|p| std::fs::metadata(p).ok()).map(|m| m.len()).sum()
     }
 }
 
@@ -62,7 +74,7 @@ pub struct BatchReport {
 
 impl BatchReport {
     pub fn succeeded(&self) -> usize {
-        self.outcomes.iter().filter(|o| matches!(o.result, Ok(Done::Written(_)))).count()
+        self.outcomes.iter().filter(|o| matches!(o.result, Ok(Done::Written(_) | Done::WrittenMany(_)))).count()
     }
     pub fn skipped(&self) -> usize {
         self.outcomes.iter().filter(|o| matches!(o.result, Ok(Done::Skipped(_)))).count()
@@ -72,10 +84,10 @@ impl BatchReport {
     }
     /// Size of the inputs that produced a file.
     pub fn bytes_before(&self) -> u64 {
-        self.outcomes.iter().filter(|o| matches!(o.result, Ok(Done::Written(_)))).map(|o| o.bytes_before).sum()
+        self.outcomes.iter().filter(|o| matches!(o.result, Ok(Done::Written(_) | Done::WrittenMany(_)))).map(|o| o.bytes_before).sum()
     }
     pub fn bytes_after(&self) -> u64 {
-        self.outcomes.iter().filter(|o| matches!(o.result, Ok(Done::Written(_)))).map(|o| o.bytes_after).sum()
+        self.outcomes.iter().filter(|o| matches!(o.result, Ok(Done::Written(_) | Done::WrittenMany(_)))).map(|o| o.bytes_after).sum()
     }
 }
 
@@ -95,8 +107,7 @@ where
             let bytes_before = std::fs::metadata(input).map(|m| m.len()).unwrap_or(0);
             let result =
                 std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| work(input))).unwrap_or_else(|_| Err("internal error".to_owned()));
-            let bytes_after =
-                result.as_ref().ok().and_then(Done::written).and_then(|p| std::fs::metadata(p).ok()).map(|m| m.len()).unwrap_or(0);
+            let bytes_after = result.as_ref().map_or(0, Done::bytes);
             let outcome = FileOutcome { input: input.clone(), result, bytes_before, bytes_after };
             let n = done.fetch_add(1, Ordering::SeqCst) + 1;
             progress.file_done(n, total, &outcome);
@@ -148,8 +159,7 @@ where
             report.cancelled = true;
             break;
         }
-        let bytes_after =
-            result.as_ref().ok().and_then(Done::written).and_then(|p| std::fs::metadata(p).ok()).map(|m| m.len()).unwrap_or(0);
+        let bytes_after = result.as_ref().map_or(0, Done::bytes);
         let outcome = FileOutcome { input: input.clone(), result, bytes_before, bytes_after };
         progress.file_done(index + 1, total, &outcome);
         report.outcomes.push(outcome);

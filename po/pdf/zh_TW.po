@@ -1,0 +1,264 @@
+# zh_TW translation of kniff (pdf).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-25 00:00+0100\n"
+"PO-Revision-Date: 2026-11-25 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: kniff-pdf-cli
+msgid "PDF tools"
+msgstr "PDF 工具"
+
+#: kniff-pdf-cli
+msgid "Merge and split"
+msgstr "合併與分割"
+
+#: kniff-pdf-cli
+msgid "Rotate pages"
+msgstr "旋轉頁面"
+
+#: kniff-pdf-cli
+msgid "Compress PDF"
+msgstr "壓縮 PDF"
+
+#: kniff-pdf-cli
+msgid "Export from PDF"
+msgstr "從 PDF 匯出"
+
+#: kniff-pdf-cli
+msgid "Merge into one PDF"
+msgstr "合併為一個 PDF"
+
+#: kniff-pdf-cli
+msgid "Split into single pages"
+msgstr "分割為單頁"
+
+#: kniff-pdf-cli
+msgid "Extract pages"
+msgstr "擷取頁面"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° clockwise"
+msgstr "順時針旋轉 90°"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° counter-clockwise"
+msgstr "逆時針旋轉 90°"
+
+#: kniff-pdf-cli
+msgid "Rotate 180°"
+msgstr "旋轉 180°"
+
+#: kniff-pdf-cli
+msgid "Compress (images 150 dpi)"
+msgstr "壓縮（影像 150 dpi）"
+
+#: kniff-pdf-cli
+msgid "Compress for screen (images 96 dpi)"
+msgstr "為螢幕壓縮（影像 96 dpi）"
+
+#: kniff-pdf-cli
+msgid "Compress scans: black and white (300 dpi)"
+msgstr "壓縮掃描檔：黑白（300 dpi）"
+
+#: kniff-pdf-cli
+msgid "Compress scans: 8 colours (200 dpi)"
+msgstr "壓縮掃描檔：8 色（200 dpi）"
+
+#: kniff-pdf-cli
+msgid "Compress scans: JPEG (150 dpi)"
+msgstr "壓縮掃描檔：JPEG（150 dpi）"
+
+#: kniff-pdf-cli
+msgid "Pages as PNG images (150 dpi)"
+msgstr "頁面轉為 PNG 影像（150 dpi）"
+
+#: kniff-pdf-cli
+msgid "Pages as JPEG images (150 dpi)"
+msgstr "頁面轉為 JPEG 影像（150 dpi）"
+
+#: kniff-pdf-cli
+msgid "Extract images"
+msgstr "擷取影像"
+
+#: kniff-pdf-cli
+msgid "Extract text"
+msgstr "擷取文字"
+
+#: kniff-pdf-cli
+msgid "Merge…"
+msgstr "合併…"
+
+#: kniff-pdf-cli
+msgid "Extract pages…"
+msgstr "擷取頁面…"
+
+#: kniff-pdf-cli
+msgid "Compress…"
+msgstr "壓縮…"
+
+#: kniff-pdf-cli
+msgid "Settings…"
+msgstr "設定…"
+
+#: kniff-pdf-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "已充分壓縮 — 結果不會更小"
+
+#: kniff-pdf-cli
+msgid "No scanned pages found — pages with text are left as they are"
+msgstr "找不到掃描頁面 — 含文字的頁面保持不變"
+
+#: kniff-pdf-cli
+msgid "The document contains no images"
+msgstr "文件不含影像"
+
+#: kniff-pdf-cli
+msgid "The document contains no text (scanned pages need OCR first)"
+msgstr "文件不含文字（掃描頁面需先進行 OCR）"
+
+#: kniff-pdf-cli
+msgid "The document is password-protected."
+msgstr "文件受密碼保護。"
+
+#: kniff-pdf-cli
+msgid "Select at least two PDF files to merge."
+msgstr "請至少選取兩個 PDF 檔案進行合併。"
+
+#: qt-shell/pdf/MergeDialog.cpp:19 qt-shell/pdf/main.cpp:39
+msgid "Merge PDFs"
+msgstr "合併 PDF"
+
+#: qt-shell/pdf/MergeDialog.cpp:31
+msgid "Drag the files into the order of the merged PDF."
+msgstr "拖曳檔案以排列合併後 PDF 的順序。"
+
+#: qt-shell/pdf/MergeDialog.cpp:56
+msgid "Merge"
+msgstr "合併"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress"
+msgstr "壓縮"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress scans"
+msgstr "壓縮掃描檔"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Split"
+msgstr "分割"
+
+#: qt-shell/pdf/PresetForm.cpp:57
+msgid "Pages as images"
+msgstr "頁面轉為影像"
+
+#: qt-shell/pdf/PresetForm.cpp:59
+msgid "Pages per file:"
+msgstr "每個檔案的頁數："
+
+#: qt-shell/pdf/PresetForm.cpp:62
+msgid "Pages:"
+msgstr "頁面："
+
+#: qt-shell/pdf/PresetForm.cpp:64
+msgid "e.g. 1-3, 5, 8-  or  odd, even, last"
+msgstr "例如 1-3, 5, 8-  或  odd, even, last"
+
+#: qt-shell/pdf/PresetForm.cpp:65
+msgid "Rotate:"
+msgstr "旋轉："
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° clockwise"
+msgstr "順時針 90°"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° counter-clockwise"
+msgstr "逆時針 90°"
+
+#: qt-shell/pdf/PresetForm.cpp:68
+msgid "Images:"
+msgstr "影像："
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "150 dpi, for printing at home"
+msgstr "150 dpi，適合在家列印"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "96 dpi, for reading on screen"
+msgstr "96 dpi，適合在螢幕上閱讀"
+
+#: qt-shell/pdf/PresetForm.cpp:71
+msgid "Colours:"
+msgstr "色彩："
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "16 colours"
+msgstr "16 色"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "4 colours"
+msgstr "4 色"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "8 colours"
+msgstr "8 色"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "Black and white"
+msgstr "黑白"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "JPEG (photos)"
+msgstr "JPEG（相片）"
+
+#: qt-shell/pdf/PresetForm.cpp:74
+msgid "Only pages without text (scans) are changed. Few colours suit printed text, JPEG suits photos."
+msgstr "只會變更沒有文字的頁面（掃描檔）。少量色彩適合印刷文字，JPEG 適合相片。"
+
+#: qt-shell/pdf/PresetForm.cpp:75
+msgid "JPEG quality:"
+msgstr "JPEG 品質："
+
+#: qt-shell/pdf/PresetForm.cpp:78
+msgid "Format:"
+msgstr "格式："
+
+#: qt-shell/pdf/PresetForm.cpp:81
+msgid "Resolution:"
+msgstr "解析度："
+
+#: qt-shell/pdf/PresetForm.cpp:86
+msgid "Task:"
+msgstr "工作："
+
+#: qt-shell/pdf/main.cpp:56
+msgid "Merge, split, rotate, compress and export PDF files."
+msgstr "合併、分割、旋轉、壓縮與匯出 PDF 檔案。"
+
+#: qt-shell/pdf/main.cpp:57
+msgid "PDF files to process."
+msgstr "要處理的 PDF 檔案。"
+
+#: qt-shell/pdf/main.cpp:58
+msgid "No PDF files selected."
+msgstr "未選取 PDF 檔案。"
+
+#: qt-shell/pdf/main.cpp:59
+msgid "One “PDF tools” submenu"
+msgstr "單一「PDF 工具」子選單"
+
+#: qt-shell/pdf/main.cpp:70
+msgid "Put the PDF files in order, then merge them."
+msgstr "先排列 PDF 檔案的順序，然後合併。"

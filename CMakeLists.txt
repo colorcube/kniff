@@ -11,6 +11,7 @@ include(GNUInstallDirs)
 # Every tool is built and packaged on its own (kniff-image, kniff-pdf, ...).
 option(KNIFF_BUILD_IMAGE "Build kniff-image" ON)
 option(KNIFF_BUILD_VIDEO "Build kniff-video" ON)
+option(KNIFF_BUILD_PDF "Build kniff-pdf" ON)
 option(KNIFF_CARGO_OFFLINE "Pass --offline to Cargo (sandboxed builds)" OFF)
 
 find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets DBus)
@@ -48,6 +49,10 @@ set(CARGO_OUTPUTS "")
 if(KNIFF_BUILD_IMAGE)
     list(APPEND CARGO_PKGS -p kniff-ffi-image -p kniff-image-cli)
     list(APPEND CARGO_OUTPUTS "${KNIFF_RUST_OUT}/libkniff_ffi_image.a" "${KNIFF_RUST_OUT}/kniff-image-cli")
+endif()
+if(KNIFF_BUILD_PDF)
+    list(APPEND CARGO_PKGS -p kniff-ffi-pdf -p kniff-pdf-cli)
+    list(APPEND CARGO_OUTPUTS "${KNIFF_RUST_OUT}/libkniff_ffi_pdf.a" "${KNIFF_RUST_OUT}/kniff-pdf-cli")
 endif()
 if(KNIFF_BUILD_VIDEO)
     list(APPEND CARGO_PKGS -p kniff-ffi-video -p kniff-video-cli)
@@ -161,6 +166,41 @@ if(KNIFF_BUILD_VIDEO)
 endif()
 
 # ---------------------------------------------------------------------------------------------
+# kniff-pdf
+if(KNIFF_BUILD_PDF)
+    add_executable(kniff-pdf
+        qt-shell/pdf/main.cpp
+        qt-shell/pdf/PresetForm.h
+        qt-shell/pdf/PresetForm.cpp
+        qt-shell/pdf/MergeDialog.h
+        qt-shell/pdf/MergeDialog.cpp
+    )
+    target_include_directories(kniff-pdf PRIVATE qt-shell/pdf)
+    target_link_libraries(kniff-pdf PRIVATE kniff_qt_common "${KNIFF_RUST_OUT}/libkniff_ffi_pdf.a" dl pthread m)
+    target_link_options(kniff-pdf PRIVATE $<$<CONFIG:Release>:-Wl,--gc-sections -s>)
+
+    set(PDF_MENU_DIR "${CMAKE_BINARY_DIR}/servicemenus/pdf")
+    add_custom_command(
+        OUTPUT "${PDF_MENU_DIR}/.stamp"
+        COMMAND "${CMAKE_COMMAND}" -E rm -rf "${PDF_MENU_DIR}"
+        COMMAND "${KNIFF_RUST_OUT}/kniff-pdf-cli" servicemenu print --dir "${PDF_MENU_DIR}" --exec kniff-pdf
+        COMMAND "${CMAKE_COMMAND}" -E touch "${PDF_MENU_DIR}/.stamp"
+        DEPENDS "${KNIFF_RUST_OUT}/kniff-pdf-cli"
+        COMMENT "Generating kniff-pdf service menu…"
+    )
+    add_custom_target(kniff_pdf_servicemenu ALL DEPENDS "${PDF_MENU_DIR}/.stamp")
+
+    install(TARGETS kniff-pdf RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT pdf)
+    install(PROGRAMS "${KNIFF_RUST_OUT}/kniff-pdf-cli" DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT pdf)
+    install(DIRECTORY "${PDF_MENU_DIR}/" DESTINATION "${KNIFF_SERVICEMENU_DIR}" COMPONENT pdf
+            FILE_PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE
+            FILES_MATCHING PATTERN "*.desktop")
+    install(FILES resources/de.colorcube.kniff.pdf.desktop DESTINATION "${CMAKE_INSTALL_DATADIR}/applications" COMPONENT pdf)
+    install(FILES resources/icons/de.colorcube.kniff.pdf.svg DESTINATION "${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps" COMPONENT pdf)
+    install(FILES packaging/de.colorcube.kniff.pdf.metainfo.xml DESTINATION "${CMAKE_INSTALL_DATADIR}/metainfo" COMPONENT pdf)
+endif()
+
+# ---------------------------------------------------------------------------------------------
 # Packaging: one .deb/.rpm per tool (CPack components)
 set(CPACK_PACKAGE_NAME "kniff")
 set(CPACK_PACKAGE_VENDOR "colorcube")
@@ -210,6 +250,17 @@ if(KNIFF_BUILD_VIDEO)
     set(CPACK_RPM_VIDEO_PACKAGE_GROUP "Applications/Multimedia")
     # Fedora: ffmpeg (RPM Fusion) or ffmpeg-free both provide the binaries.
     set(CPACK_RPM_VIDEO_PACKAGE_REQUIRES "/usr/bin/ffmpeg, /usr/bin/ffprobe")
+endif()
+
+if(KNIFF_BUILD_PDF)
+    set(CPACK_COMPONENT_PDF_DISPLAY_NAME "kniff-pdf")
+    set(CPACK_COMPONENT_PDF_DESCRIPTION
+        "PDF tools for Dolphin's context menu\n Merge (sorted or in your order), split, extract and rotate pages, compress\n (including scans reduced to a few colours), export pages, images and text.")
+    set(CPACK_DEBIAN_PDF_PACKAGE_NAME "kniff-pdf")
+    set(CPACK_DEBIAN_PDF_PACKAGE_SECTION "text")
+    set(CPACK_RPM_PDF_PACKAGE_NAME "kniff-pdf")
+    set(CPACK_RPM_PDF_PACKAGE_SUMMARY "PDF tools for Dolphin's context menu")
+    set(CPACK_RPM_PDF_PACKAGE_GROUP "Applications/Publishing")
 endif()
 
 include(CPack)

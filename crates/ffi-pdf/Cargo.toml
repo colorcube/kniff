@@ -1,0 +1,27 @@
+[package]
+name = "kniff-ffi-pdf"
+description = "C ABI of kniff-pdf (static library linked into the Qt shell)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[lints.rust]
+unsafe_code = "allow"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unimplemented = "deny"
+todo = "deny"
+unreachable = "deny"
+
+[dependencies]
+kniff-core.workspace = true
+kniff-ffi-core.workspace = true
+kniff-pdf-ops.workspace = true
+serde_json.workspace = true

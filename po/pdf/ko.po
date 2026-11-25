@@ -1,0 +1,264 @@
+# ko translation of kniff (pdf).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-25 00:00+0100\n"
+"PO-Revision-Date: 2026-11-25 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: kniff-pdf-cli
+msgid "PDF tools"
+msgstr "PDF 도구"
+
+#: kniff-pdf-cli
+msgid "Merge and split"
+msgstr "병합 및 분할"
+
+#: kniff-pdf-cli
+msgid "Rotate pages"
+msgstr "페이지 회전"
+
+#: kniff-pdf-cli
+msgid "Compress PDF"
+msgstr "PDF 압축"
+
+#: kniff-pdf-cli
+msgid "Export from PDF"
+msgstr "PDF에서 내보내기"
+
+#: kniff-pdf-cli
+msgid "Merge into one PDF"
+msgstr "하나의 PDF로 병합"
+
+#: kniff-pdf-cli
+msgid "Split into single pages"
+msgstr "개별 페이지로 분할"
+
+#: kniff-pdf-cli
+msgid "Extract pages"
+msgstr "페이지 추출"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° clockwise"
+msgstr "시계 방향으로 90° 회전"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° counter-clockwise"
+msgstr "시계 반대 방향으로 90° 회전"
+
+#: kniff-pdf-cli
+msgid "Rotate 180°"
+msgstr "180° 회전"
+
+#: kniff-pdf-cli
+msgid "Compress (images 150 dpi)"
+msgstr "압축 (이미지 150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress for screen (images 96 dpi)"
+msgstr "화면용으로 압축 (이미지 96 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: black and white (300 dpi)"
+msgstr "스캔 압축: 흑백 (300 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: 8 colours (200 dpi)"
+msgstr "스캔 압축: 8색 (200 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: JPEG (150 dpi)"
+msgstr "스캔 압축: JPEG (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as PNG images (150 dpi)"
+msgstr "페이지를 PNG 이미지로 (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as JPEG images (150 dpi)"
+msgstr "페이지를 JPEG 이미지로 (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Extract images"
+msgstr "이미지 추출"
+
+#: kniff-pdf-cli
+msgid "Extract text"
+msgstr "텍스트 추출"
+
+#: kniff-pdf-cli
+msgid "Merge…"
+msgstr "병합…"
+
+#: kniff-pdf-cli
+msgid "Extract pages…"
+msgstr "페이지 추출…"
+
+#: kniff-pdf-cli
+msgid "Compress…"
+msgstr "압축…"
+
+#: kniff-pdf-cli
+msgid "Settings…"
+msgstr "설정…"
+
+#: kniff-pdf-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "이미 잘 압축됨 — 결과가 더 작아지지 않음"
+
+#: kniff-pdf-cli
+msgid "No scanned pages found — pages with text are left as they are"
+msgstr "스캔한 페이지를 찾을 수 없음 — 텍스트가 있는 페이지는 그대로 유지됨"
+
+#: kniff-pdf-cli
+msgid "The document contains no images"
+msgstr "문서에 이미지가 없음"
+
+#: kniff-pdf-cli
+msgid "The document contains no text (scanned pages need OCR first)"
+msgstr "문서에 텍스트가 없음 (스캔한 페이지는 먼저 OCR이 필요함)"
+
+#: kniff-pdf-cli
+msgid "The document is password-protected."
+msgstr "문서가 암호로 보호되어 있습니다."
+
+#: kniff-pdf-cli
+msgid "Select at least two PDF files to merge."
+msgstr "병합할 PDF 파일을 두 개 이상 선택하십시오."
+
+#: qt-shell/pdf/MergeDialog.cpp:19 qt-shell/pdf/main.cpp:39
+msgid "Merge PDFs"
+msgstr "PDF 병합"
+
+#: qt-shell/pdf/MergeDialog.cpp:31
+msgid "Drag the files into the order of the merged PDF."
+msgstr "파일을 끌어서 병합된 PDF의 순서대로 배치하십시오."
+
+#: qt-shell/pdf/MergeDialog.cpp:56
+msgid "Merge"
+msgstr "병합"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress"
+msgstr "압축"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress scans"
+msgstr "스캔 압축"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Split"
+msgstr "분할"
+
+#: qt-shell/pdf/PresetForm.cpp:57
+msgid "Pages as images"
+msgstr "페이지를 이미지로"
+
+#: qt-shell/pdf/PresetForm.cpp:59
+msgid "Pages per file:"
+msgstr "파일당 페이지 수:"
+
+#: qt-shell/pdf/PresetForm.cpp:62
+msgid "Pages:"
+msgstr "페이지:"
+
+#: qt-shell/pdf/PresetForm.cpp:64
+msgid "e.g. 1-3, 5, 8-  or  odd, even, last"
+msgstr "예: 1-3, 5, 8-  또는  odd, even, last"
+
+#: qt-shell/pdf/PresetForm.cpp:65
+msgid "Rotate:"
+msgstr "회전:"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° clockwise"
+msgstr "시계 방향으로 90°"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° counter-clockwise"
+msgstr "시계 반대 방향으로 90°"
+
+#: qt-shell/pdf/PresetForm.cpp:68
+msgid "Images:"
+msgstr "이미지:"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "150 dpi, for printing at home"
+msgstr "150 dpi, 가정에서 인쇄용"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "96 dpi, for reading on screen"
+msgstr "96 dpi, 화면에서 읽기용"
+
+#: qt-shell/pdf/PresetForm.cpp:71
+msgid "Colours:"
+msgstr "색상:"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "16 colours"
+msgstr "16색"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "4 colours"
+msgstr "4색"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "8 colours"
+msgstr "8색"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "Black and white"
+msgstr "흑백"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "JPEG (photos)"
+msgstr "JPEG (사진)"
+
+#: qt-shell/pdf/PresetForm.cpp:74
+msgid "Only pages without text (scans) are changed. Few colours suit printed text, JPEG suits photos."
+msgstr "텍스트가 없는 페이지(스캔)만 변경됩니다. 인쇄된 텍스트에는 적은 색상이, 사진에는 JPEG가 적합합니다."
+
+#: qt-shell/pdf/PresetForm.cpp:75
+msgid "JPEG quality:"
+msgstr "JPEG 품질:"
+
+#: qt-shell/pdf/PresetForm.cpp:78
+msgid "Format:"
+msgstr "형식:"
+
+#: qt-shell/pdf/PresetForm.cpp:81
+msgid "Resolution:"
+msgstr "해상도:"
+
+#: qt-shell/pdf/PresetForm.cpp:86
+msgid "Task:"
+msgstr "작업:"
+
+#: qt-shell/pdf/main.cpp:56
+msgid "Merge, split, rotate, compress and export PDF files."
+msgstr "PDF 파일을 병합, 분할, 회전, 압축 및 내보냅니다."
+
+#: qt-shell/pdf/main.cpp:57
+msgid "PDF files to process."
+msgstr "처리할 PDF 파일."
+
+#: qt-shell/pdf/main.cpp:58
+msgid "No PDF files selected."
+msgstr "선택한 PDF 파일이 없습니다."
+
+#: qt-shell/pdf/main.cpp:59
+msgid "One “PDF tools” submenu"
+msgstr "“PDF 도구” 하위 메뉴 하나"
+
+#: qt-shell/pdf/main.cpp:70
+msgid "Put the PDF files in order, then merge them."
+msgstr "PDF 파일을 순서대로 정렬한 다음 병합합니다."

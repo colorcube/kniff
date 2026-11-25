@@ -1,0 +1,264 @@
+# nb translation of kniff (pdf).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-25 00:00+0100\n"
+"PO-Revision-Date: 2026-11-25 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: kniff-pdf-cli
+msgid "PDF tools"
+msgstr "PDF-verktøy"
+
+#: kniff-pdf-cli
+msgid "Merge and split"
+msgstr "Slå sammen og del opp"
+
+#: kniff-pdf-cli
+msgid "Rotate pages"
+msgstr "Roter sider"
+
+#: kniff-pdf-cli
+msgid "Compress PDF"
+msgstr "Komprimer PDF"
+
+#: kniff-pdf-cli
+msgid "Export from PDF"
+msgstr "Eksporter fra PDF"
+
+#: kniff-pdf-cli
+msgid "Merge into one PDF"
+msgstr "Slå sammen til én PDF"
+
+#: kniff-pdf-cli
+msgid "Split into single pages"
+msgstr "Del opp i enkeltsider"
+
+#: kniff-pdf-cli
+msgid "Extract pages"
+msgstr "Hent ut sider"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° clockwise"
+msgstr "Roter 90° med klokka"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° counter-clockwise"
+msgstr "Roter 90° mot klokka"
+
+#: kniff-pdf-cli
+msgid "Rotate 180°"
+msgstr "Roter 180°"
+
+#: kniff-pdf-cli
+msgid "Compress (images 150 dpi)"
+msgstr "Komprimer (bilder 150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress for screen (images 96 dpi)"
+msgstr "Komprimer for skjerm (bilder 96 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: black and white (300 dpi)"
+msgstr "Komprimer skanninger: svart-hvitt (300 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: 8 colours (200 dpi)"
+msgstr "Komprimer skanninger: 8 farger (200 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: JPEG (150 dpi)"
+msgstr "Komprimer skanninger: JPEG (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as PNG images (150 dpi)"
+msgstr "Sider som PNG-bilder (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as JPEG images (150 dpi)"
+msgstr "Sider som JPEG-bilder (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Extract images"
+msgstr "Hent ut bilder"
+
+#: kniff-pdf-cli
+msgid "Extract text"
+msgstr "Hent ut tekst"
+
+#: kniff-pdf-cli
+msgid "Merge…"
+msgstr "Slå sammen…"
+
+#: kniff-pdf-cli
+msgid "Extract pages…"
+msgstr "Hent ut sider…"
+
+#: kniff-pdf-cli
+msgid "Compress…"
+msgstr "Komprimer…"
+
+#: kniff-pdf-cli
+msgid "Settings…"
+msgstr "Innstillinger…"
+
+#: kniff-pdf-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Allerede godt komprimert — resultatet ville ikke blitt mindre"
+
+#: kniff-pdf-cli
+msgid "No scanned pages found — pages with text are left as they are"
+msgstr "Fant ingen skannede sider — sider med tekst blir stående som de er"
+
+#: kniff-pdf-cli
+msgid "The document contains no images"
+msgstr "Dokumentet inneholder ingen bilder"
+
+#: kniff-pdf-cli
+msgid "The document contains no text (scanned pages need OCR first)"
+msgstr "Dokumentet inneholder ingen tekst (skannede sider trenger OCR først)"
+
+#: kniff-pdf-cli
+msgid "The document is password-protected."
+msgstr "Dokumentet er passordbeskyttet."
+
+#: kniff-pdf-cli
+msgid "Select at least two PDF files to merge."
+msgstr "Velg minst to PDF-filer som skal slås sammen."
+
+#: qt-shell/pdf/MergeDialog.cpp:19 qt-shell/pdf/main.cpp:39
+msgid "Merge PDFs"
+msgstr "Slå sammen PDF-filer"
+
+#: qt-shell/pdf/MergeDialog.cpp:31
+msgid "Drag the files into the order of the merged PDF."
+msgstr "Dra filene i rekkefølgen de skal ha i den sammenslåtte PDF-en."
+
+#: qt-shell/pdf/MergeDialog.cpp:56
+msgid "Merge"
+msgstr "Slå sammen"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress"
+msgstr "Komprimer"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress scans"
+msgstr "Komprimer skanninger"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Split"
+msgstr "Del opp"
+
+#: qt-shell/pdf/PresetForm.cpp:57
+msgid "Pages as images"
+msgstr "Sider som bilder"
+
+#: qt-shell/pdf/PresetForm.cpp:59
+msgid "Pages per file:"
+msgstr "Sider per fil:"
+
+#: qt-shell/pdf/PresetForm.cpp:62
+msgid "Pages:"
+msgstr "Sider:"
+
+#: qt-shell/pdf/PresetForm.cpp:64
+msgid "e.g. 1-3, 5, 8-  or  odd, even, last"
+msgstr "f.eks. 1-3, 5, 8-  eller  odd, even, last"
+
+#: qt-shell/pdf/PresetForm.cpp:65
+msgid "Rotate:"
+msgstr "Roter:"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° clockwise"
+msgstr "90° med klokka"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° counter-clockwise"
+msgstr "90° mot klokka"
+
+#: qt-shell/pdf/PresetForm.cpp:68
+msgid "Images:"
+msgstr "Bilder:"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "150 dpi, for printing at home"
+msgstr "150 dpi, for utskrift hjemme"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "96 dpi, for reading on screen"
+msgstr "96 dpi, for lesing på skjerm"
+
+#: qt-shell/pdf/PresetForm.cpp:71
+msgid "Colours:"
+msgstr "Farger:"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "16 colours"
+msgstr "16 farger"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "4 colours"
+msgstr "4 farger"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "8 colours"
+msgstr "8 farger"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "Black and white"
+msgstr "Svart-hvitt"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "JPEG (photos)"
+msgstr "JPEG (fotografier)"
+
+#: qt-shell/pdf/PresetForm.cpp:74
+msgid "Only pages without text (scans) are changed. Few colours suit printed text, JPEG suits photos."
+msgstr "Bare sider uten tekst (skanninger) blir endret. Få farger passer for trykt tekst, JPEG for fotografier."
+
+#: qt-shell/pdf/PresetForm.cpp:75
+msgid "JPEG quality:"
+msgstr "JPEG-kvalitet:"
+
+#: qt-shell/pdf/PresetForm.cpp:78
+msgid "Format:"
+msgstr "Format:"
+
+#: qt-shell/pdf/PresetForm.cpp:81
+msgid "Resolution:"
+msgstr "Oppløsning:"
+
+#: qt-shell/pdf/PresetForm.cpp:86
+msgid "Task:"
+msgstr "Oppgave:"
+
+#: qt-shell/pdf/main.cpp:56
+msgid "Merge, split, rotate, compress and export PDF files."
+msgstr "Slå sammen, dele opp, rotere, komprimere og eksportere PDF-filer."
+
+#: qt-shell/pdf/main.cpp:57
+msgid "PDF files to process."
+msgstr "PDF-filer som skal behandles."
+
+#: qt-shell/pdf/main.cpp:58
+msgid "No PDF files selected."
+msgstr "Ingen PDF-filer valgt."
+
+#: qt-shell/pdf/main.cpp:59
+msgid "One “PDF tools” submenu"
+msgstr "Én undermeny «PDF-verktøy»"
+
+#: qt-shell/pdf/main.cpp:70
+msgid "Put the PDF files in order, then merge them."
+msgstr "Sett PDF-filene i rekkefølge, og slå dem deretter sammen."

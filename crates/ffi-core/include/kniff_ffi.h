@@ -61,6 +61,18 @@ int32_t kniff_video_ffmpeg_available(void);
 KniffJob *kniff_video_job_start(const char *preset_json, const char *const *files, size_t count, KniffProgressFn progress,
                                 KniffFractionFn fraction, KniffFinishedFn finished, void *ctx);
 
+/* ---- pdf (crates/ffi-pdf) ----------------------------------------------------------------- */
+
+char *kniff_pdf_presets_json(void);
+char *kniff_pdf_default_presets_json(void);
+char *kniff_pdf_groups_json(void);
+int32_t kniff_pdf_save_presets_json(const char *json, char **error);
+int32_t kniff_pdf_reset_presets(char **error);
+void kniff_pdf_refresh_servicemenu(void);
+/* merging combines all files into one; everything else is one PDF after another */
+KniffJob *kniff_pdf_job_start(const char *preset_json, const char *const *files, size_t count, KniffProgressFn progress,
+                              KniffFractionFn fraction, KniffFinishedFn finished, void *ctx);
+
 #ifdef __cplusplus
 }
 #endif

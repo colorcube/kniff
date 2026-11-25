@@ -55,15 +55,19 @@ QString groupTitle(const ToolApi &api, const QString &group)
 // Dialog for a one-off run; returns an empty object if cancelled.
 QJsonObject askCustom(const ToolApi &api, const QString &group, const QJsonArray &presets, int fileCount)
 {
-    QJsonObject base = firstOfGroup(presets, group);
+    // "--custom <preset id>" starts from that preset, "--custom <group>" from the group's first.
+    QJsonObject base = findPreset(presets, group);
+    const QString groupId = base.isEmpty() ? group : base.value(QStringLiteral("group")).toString();
+    if (base.isEmpty())
+        base = firstOfGroup(presets, group);
     if (base.isEmpty())
         base = QJsonObject{{QStringLiteral("params"), QJsonObject{}}, {QStringLiteral("output"), QJsonObject{}}};
     base.insert(QStringLiteral("id"), QStringLiteral("custom"));
-    base.insert(QStringLiteral("group"), group);
+    base.insert(QStringLiteral("group"), groupId);
     base.insert(QStringLiteral("name"), QStringLiteral("custom"));
 
     QDialog dlg;
-    dlg.setWindowTitle(groupTitle(api, group));
+    dlg.setWindowTitle(groupTitle(api, groupId));
     auto *lay = new QVBoxLayout(&dlg);
     PresetFormBase *form = api.makeForm(PresetFormBase::Mode::Custom, {}, &dlg);
     form->setPreset(base);
@@ -179,7 +183,7 @@ int runTool(int argc, char *argv[], const ToolApi &api)
         preset = askCustom(api, parser.value(customOpt), presets, int(files.size()));
         if (preset.isEmpty())
             return 0;
-        jobTitle = groupTitle(api, parser.value(customOpt));
+        jobTitle = groupTitle(api, preset.value(QStringLiteral("group")).toString());
     }
 
     BatchSession session(api.jobStart, jobTitle, api.desktopEntry, api.icon);

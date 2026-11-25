@@ -1,0 +1,264 @@
+# uk translation of kniff (pdf).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-25 00:00+0100\n"
+"PO-Revision-Date: 2026-11-25 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: kniff-pdf-cli
+msgid "PDF tools"
+msgstr "Інструменти для PDF"
+
+#: kniff-pdf-cli
+msgid "Merge and split"
+msgstr "Об'єднати і розділити"
+
+#: kniff-pdf-cli
+msgid "Rotate pages"
+msgstr "Обернути сторінки"
+
+#: kniff-pdf-cli
+msgid "Compress PDF"
+msgstr "Стиснути PDF"
+
+#: kniff-pdf-cli
+msgid "Export from PDF"
+msgstr "Експортувати з PDF"
+
+#: kniff-pdf-cli
+msgid "Merge into one PDF"
+msgstr "Об'єднати в один PDF"
+
+#: kniff-pdf-cli
+msgid "Split into single pages"
+msgstr "Розділити на окремі сторінки"
+
+#: kniff-pdf-cli
+msgid "Extract pages"
+msgstr "Видобути сторінки"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° clockwise"
+msgstr "Обернути на 90° за годинниковою стрілкою"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° counter-clockwise"
+msgstr "Обернути на 90° проти годинникової стрілки"
+
+#: kniff-pdf-cli
+msgid "Rotate 180°"
+msgstr "Обернути на 180°"
+
+#: kniff-pdf-cli
+msgid "Compress (images 150 dpi)"
+msgstr "Стиснути (зображення 150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress for screen (images 96 dpi)"
+msgstr "Стиснути для екрана (зображення 96 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: black and white (300 dpi)"
+msgstr "Стиснути скани: чорно-білі (300 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: 8 colours (200 dpi)"
+msgstr "Стиснути скани: 8 кольорів (200 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: JPEG (150 dpi)"
+msgstr "Стиснути скани: JPEG (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as PNG images (150 dpi)"
+msgstr "Сторінки як зображення PNG (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as JPEG images (150 dpi)"
+msgstr "Сторінки як зображення JPEG (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Extract images"
+msgstr "Видобути зображення"
+
+#: kniff-pdf-cli
+msgid "Extract text"
+msgstr "Видобути текст"
+
+#: kniff-pdf-cli
+msgid "Merge…"
+msgstr "Об'єднати…"
+
+#: kniff-pdf-cli
+msgid "Extract pages…"
+msgstr "Видобути сторінки…"
+
+#: kniff-pdf-cli
+msgid "Compress…"
+msgstr "Стиснути…"
+
+#: kniff-pdf-cli
+msgid "Settings…"
+msgstr "Параметри…"
+
+#: kniff-pdf-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Вже добре стиснено — результат не буде меншим"
+
+#: kniff-pdf-cli
+msgid "No scanned pages found — pages with text are left as they are"
+msgstr "Сканованих сторінок не знайдено — сторінки з текстом залишаються без змін"
+
+#: kniff-pdf-cli
+msgid "The document contains no images"
+msgstr "Документ не містить зображень"
+
+#: kniff-pdf-cli
+msgid "The document contains no text (scanned pages need OCR first)"
+msgstr "Документ не містить тексту (для сканованих сторінок спочатку потрібне OCR)"
+
+#: kniff-pdf-cli
+msgid "The document is password-protected."
+msgstr "Документ захищено паролем."
+
+#: kniff-pdf-cli
+msgid "Select at least two PDF files to merge."
+msgstr "Виберіть принаймні два файли PDF для об'єднання."
+
+#: qt-shell/pdf/MergeDialog.cpp:19 qt-shell/pdf/main.cpp:39
+msgid "Merge PDFs"
+msgstr "Об'єднання PDF"
+
+#: qt-shell/pdf/MergeDialog.cpp:31
+msgid "Drag the files into the order of the merged PDF."
+msgstr "Перетягніть файли у потрібному порядку для об'єднаного PDF."
+
+#: qt-shell/pdf/MergeDialog.cpp:56
+msgid "Merge"
+msgstr "Об'єднати"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress"
+msgstr "Стиснути"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress scans"
+msgstr "Стиснути скани"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Split"
+msgstr "Розділити"
+
+#: qt-shell/pdf/PresetForm.cpp:57
+msgid "Pages as images"
+msgstr "Сторінки як зображення"
+
+#: qt-shell/pdf/PresetForm.cpp:59
+msgid "Pages per file:"
+msgstr "Сторінок на файл:"
+
+#: qt-shell/pdf/PresetForm.cpp:62
+msgid "Pages:"
+msgstr "Сторінки:"
+
+#: qt-shell/pdf/PresetForm.cpp:64
+msgid "e.g. 1-3, 5, 8-  or  odd, even, last"
+msgstr "наприклад, 1-3, 5, 8-  або  odd, even, last"
+
+#: qt-shell/pdf/PresetForm.cpp:65
+msgid "Rotate:"
+msgstr "Обертання:"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° clockwise"
+msgstr "90° за годинниковою стрілкою"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° counter-clockwise"
+msgstr "90° проти годинникової стрілки"
+
+#: qt-shell/pdf/PresetForm.cpp:68
+msgid "Images:"
+msgstr "Зображення:"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "150 dpi, for printing at home"
+msgstr "150 dpi, для друку вдома"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "96 dpi, for reading on screen"
+msgstr "96 dpi, для читання з екрана"
+
+#: qt-shell/pdf/PresetForm.cpp:71
+msgid "Colours:"
+msgstr "Кольори:"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "16 colours"
+msgstr "16 кольорів"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "4 colours"
+msgstr "4 кольори"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "8 colours"
+msgstr "8 кольорів"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "Black and white"
+msgstr "Чорно-біле"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "JPEG (photos)"
+msgstr "JPEG (фотографії)"
+
+#: qt-shell/pdf/PresetForm.cpp:74
+msgid "Only pages without text (scans) are changed. Few colours suit printed text, JPEG suits photos."
+msgstr "Змінюються лише сторінки без тексту (скани). Мало кольорів пасує для друкованого тексту, JPEG — для фотографій."
+
+#: qt-shell/pdf/PresetForm.cpp:75
+msgid "JPEG quality:"
+msgstr "Якість JPEG:"
+
+#: qt-shell/pdf/PresetForm.cpp:78
+msgid "Format:"
+msgstr "Формат:"
+
+#: qt-shell/pdf/PresetForm.cpp:81
+msgid "Resolution:"
+msgstr "Роздільність:"
+
+#: qt-shell/pdf/PresetForm.cpp:86
+msgid "Task:"
+msgstr "Завдання:"
+
+#: qt-shell/pdf/main.cpp:56
+msgid "Merge, split, rotate, compress and export PDF files."
+msgstr "Об'єднання, розділення, обертання, стискання та експортування файлів PDF."
+
+#: qt-shell/pdf/main.cpp:57
+msgid "PDF files to process."
+msgstr "Файли PDF для обробки."
+
+#: qt-shell/pdf/main.cpp:58
+msgid "No PDF files selected."
+msgstr "Не вибрано жодного файла PDF."
+
+#: qt-shell/pdf/main.cpp:59
+msgid "One “PDF tools” submenu"
+msgstr "Одне підменю «Інструменти для PDF»"
+
+#: qt-shell/pdf/main.cpp:70
+msgid "Put the PDF files in order, then merge them."
+msgstr "Впорядкуйте файли PDF, потім об'єднайте їх."

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kniff\n"
 "Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
-"POT-Creation-Date: 2026-11-22 19:29+0100\n"
+"POT-Creation-Date: 2026-11-24 19:47+0100\n"
 "PO-Revision-Date: 2026-11-22 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -21,7 +21,7 @@ msgid "Processing {0} files…"
 msgstr "Processando {0} arquivos…"
 
 #: qt-shell/common/BatchSession.cpp:73 qt-shell/common/SettingsDialog.cpp:88
-#: qt-shell/common/ToolMain.cpp:73
+#: qt-shell/common/ToolMain.cpp:77
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -183,27 +183,27 @@ msgstr ""
 "Não foi possível salvar as predefinições:\n"
 "{0}"
 
-#: qt-shell/common/ToolMain.cpp:71
+#: qt-shell/common/ToolMain.cpp:75
 msgid "Start"
 msgstr "Iniciar"
 
-#: qt-shell/common/ToolMain.cpp:115
+#: qt-shell/common/ToolMain.cpp:119
 msgid "Run the preset with this id."
 msgstr "Executar a predefinição com este ID."
 
-#: qt-shell/common/ToolMain.cpp:116
+#: qt-shell/common/ToolMain.cpp:120
 msgid "Ask for the options of this submenu, then run."
 msgstr "Perguntar as opções deste submenu e depois executar."
 
-#: qt-shell/common/ToolMain.cpp:117
+#: qt-shell/common/ToolMain.cpp:121
 msgid "Open the preset editor."
 msgstr "Abrir o editor de predefinições."
 
-#: qt-shell/common/ToolMain.cpp:174
+#: qt-shell/common/ToolMain.cpp:178
 #, c++-format
 msgid "The preset “{0}” no longer exists. Open the settings to update the context menu."
 msgstr "A predefinição “{0}” não existe mais. Abra as configurações para atualizar o menu de contexto."
 
-#: qt-shell/common/ToolMain.cpp:188
+#: qt-shell/common/ToolMain.cpp:192
 msgid "The preset is invalid."
 msgstr "A predefinição é inválida."

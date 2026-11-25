@@ -1,0 +1,264 @@
+# ja translation of kniff (pdf).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-25 00:00+0100\n"
+"PO-Revision-Date: 2026-11-25 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: kniff-pdf-cli
+msgid "PDF tools"
+msgstr "PDF ツール"
+
+#: kniff-pdf-cli
+msgid "Merge and split"
+msgstr "結合と分割"
+
+#: kniff-pdf-cli
+msgid "Rotate pages"
+msgstr "ページを回転"
+
+#: kniff-pdf-cli
+msgid "Compress PDF"
+msgstr "PDF を圧縮"
+
+#: kniff-pdf-cli
+msgid "Export from PDF"
+msgstr "PDF からエクスポート"
+
+#: kniff-pdf-cli
+msgid "Merge into one PDF"
+msgstr "1 つの PDF に結合"
+
+#: kniff-pdf-cli
+msgid "Split into single pages"
+msgstr "単一ページに分割"
+
+#: kniff-pdf-cli
+msgid "Extract pages"
+msgstr "ページを抽出"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° clockwise"
+msgstr "時計回りに 90° 回転"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° counter-clockwise"
+msgstr "反時計回りに 90° 回転"
+
+#: kniff-pdf-cli
+msgid "Rotate 180°"
+msgstr "180° 回転"
+
+#: kniff-pdf-cli
+msgid "Compress (images 150 dpi)"
+msgstr "圧縮 (画像 150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress for screen (images 96 dpi)"
+msgstr "画面用に圧縮 (画像 96 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: black and white (300 dpi)"
+msgstr "スキャンを圧縮: 白黒 (300 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: 8 colours (200 dpi)"
+msgstr "スキャンを圧縮: 8 色 (200 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: JPEG (150 dpi)"
+msgstr "スキャンを圧縮: JPEG (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as PNG images (150 dpi)"
+msgstr "ページを PNG 画像に (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as JPEG images (150 dpi)"
+msgstr "ページを JPEG 画像に (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Extract images"
+msgstr "画像を抽出"
+
+#: kniff-pdf-cli
+msgid "Extract text"
+msgstr "テキストを抽出"
+
+#: kniff-pdf-cli
+msgid "Merge…"
+msgstr "結合…"
+
+#: kniff-pdf-cli
+msgid "Extract pages…"
+msgstr "ページを抽出…"
+
+#: kniff-pdf-cli
+msgid "Compress…"
+msgstr "圧縮…"
+
+#: kniff-pdf-cli
+msgid "Settings…"
+msgstr "設定…"
+
+#: kniff-pdf-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "すでに十分圧縮されています — 結果は小さくなりません"
+
+#: kniff-pdf-cli
+msgid "No scanned pages found — pages with text are left as they are"
+msgstr "スキャンされたページが見つかりません — テキストのあるページはそのままです"
+
+#: kniff-pdf-cli
+msgid "The document contains no images"
+msgstr "このドキュメントには画像がありません"
+
+#: kniff-pdf-cli
+msgid "The document contains no text (scanned pages need OCR first)"
+msgstr "このドキュメントにはテキストがありません (スキャンされたページには先に OCR が必要です)"
+
+#: kniff-pdf-cli
+msgid "The document is password-protected."
+msgstr "このドキュメントはパスワードで保護されています。"
+
+#: kniff-pdf-cli
+msgid "Select at least two PDF files to merge."
+msgstr "結合する PDF ファイルを 2 つ以上選択してください。"
+
+#: qt-shell/pdf/MergeDialog.cpp:19 qt-shell/pdf/main.cpp:39
+msgid "Merge PDFs"
+msgstr "PDF を結合"
+
+#: qt-shell/pdf/MergeDialog.cpp:31
+msgid "Drag the files into the order of the merged PDF."
+msgstr "ファイルをドラッグして、結合後の PDF の順序に並べてください。"
+
+#: qt-shell/pdf/MergeDialog.cpp:56
+msgid "Merge"
+msgstr "結合"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress"
+msgstr "圧縮"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress scans"
+msgstr "スキャンを圧縮"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Split"
+msgstr "分割"
+
+#: qt-shell/pdf/PresetForm.cpp:57
+msgid "Pages as images"
+msgstr "ページを画像に"
+
+#: qt-shell/pdf/PresetForm.cpp:59
+msgid "Pages per file:"
+msgstr "ファイルあたりのページ数:"
+
+#: qt-shell/pdf/PresetForm.cpp:62
+msgid "Pages:"
+msgstr "ページ:"
+
+#: qt-shell/pdf/PresetForm.cpp:64
+msgid "e.g. 1-3, 5, 8-  or  odd, even, last"
+msgstr "例: 1-3, 5, 8-  または  odd, even, last"
+
+#: qt-shell/pdf/PresetForm.cpp:65
+msgid "Rotate:"
+msgstr "回転:"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° clockwise"
+msgstr "時計回りに 90°"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° counter-clockwise"
+msgstr "反時計回りに 90°"
+
+#: qt-shell/pdf/PresetForm.cpp:68
+msgid "Images:"
+msgstr "画像:"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "150 dpi, for printing at home"
+msgstr "150 dpi、家庭での印刷向け"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "96 dpi, for reading on screen"
+msgstr "96 dpi、画面での閲覧向け"
+
+#: qt-shell/pdf/PresetForm.cpp:71
+msgid "Colours:"
+msgstr "色数:"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "16 colours"
+msgstr "16 色"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "4 colours"
+msgstr "4 色"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "8 colours"
+msgstr "8 色"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "Black and white"
+msgstr "白黒"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "JPEG (photos)"
+msgstr "JPEG (写真)"
+
+#: qt-shell/pdf/PresetForm.cpp:74
+msgid "Only pages without text (scans) are changed. Few colours suit printed text, JPEG suits photos."
+msgstr "テキストのないページ (スキャン) のみ変更されます。印刷された文字には少ない色数、写真には JPEG が適しています。"
+
+#: qt-shell/pdf/PresetForm.cpp:75
+msgid "JPEG quality:"
+msgstr "JPEG 品質:"
+
+#: qt-shell/pdf/PresetForm.cpp:78
+msgid "Format:"
+msgstr "形式:"
+
+#: qt-shell/pdf/PresetForm.cpp:81
+msgid "Resolution:"
+msgstr "解像度:"
+
+#: qt-shell/pdf/PresetForm.cpp:86
+msgid "Task:"
+msgstr "タスク:"
+
+#: qt-shell/pdf/main.cpp:56
+msgid "Merge, split, rotate, compress and export PDF files."
+msgstr "PDF ファイルの結合、分割、回転、圧縮、エクスポートを行います。"
+
+#: qt-shell/pdf/main.cpp:57
+msgid "PDF files to process."
+msgstr "処理する PDF ファイル。"
+
+#: qt-shell/pdf/main.cpp:58
+msgid "No PDF files selected."
+msgstr "PDF ファイルが選択されていません。"
+
+#: qt-shell/pdf/main.cpp:59
+msgid "One “PDF tools” submenu"
+msgstr "単一の「PDF ツール」サブメニュー"
+
+#: qt-shell/pdf/main.cpp:70
+msgid "Put the PDF files in order, then merge them."
+msgstr "PDF ファイルを並べ替えてから結合します。"

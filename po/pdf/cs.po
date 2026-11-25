@@ -1,0 +1,264 @@
+# cs translation of kniff (pdf).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-25 00:00+0100\n"
+"PO-Revision-Date: 2026-11-25 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: kniff-pdf-cli
+msgid "PDF tools"
+msgstr "Nástroje pro PDF"
+
+#: kniff-pdf-cli
+msgid "Merge and split"
+msgstr "Sloučit a rozdělit"
+
+#: kniff-pdf-cli
+msgid "Rotate pages"
+msgstr "Otočit stránky"
+
+#: kniff-pdf-cli
+msgid "Compress PDF"
+msgstr "Komprimovat PDF"
+
+#: kniff-pdf-cli
+msgid "Export from PDF"
+msgstr "Exportovat z PDF"
+
+#: kniff-pdf-cli
+msgid "Merge into one PDF"
+msgstr "Sloučit do jednoho PDF"
+
+#: kniff-pdf-cli
+msgid "Split into single pages"
+msgstr "Rozdělit na jednotlivé stránky"
+
+#: kniff-pdf-cli
+msgid "Extract pages"
+msgstr "Extrahovat stránky"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° clockwise"
+msgstr "Otočit o 90° po směru hodinových ručiček"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° counter-clockwise"
+msgstr "Otočit o 90° proti směru hodinových ručiček"
+
+#: kniff-pdf-cli
+msgid "Rotate 180°"
+msgstr "Otočit o 180°"
+
+#: kniff-pdf-cli
+msgid "Compress (images 150 dpi)"
+msgstr "Komprimovat (obrázky 150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress for screen (images 96 dpi)"
+msgstr "Komprimovat pro obrazovku (obrázky 96 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: black and white (300 dpi)"
+msgstr "Komprimovat skeny: černobíle (300 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: 8 colours (200 dpi)"
+msgstr "Komprimovat skeny: 8 barev (200 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: JPEG (150 dpi)"
+msgstr "Komprimovat skeny: JPEG (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as PNG images (150 dpi)"
+msgstr "Stránky jako obrázky PNG (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as JPEG images (150 dpi)"
+msgstr "Stránky jako obrázky JPEG (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Extract images"
+msgstr "Extrahovat obrázky"
+
+#: kniff-pdf-cli
+msgid "Extract text"
+msgstr "Extrahovat text"
+
+#: kniff-pdf-cli
+msgid "Merge…"
+msgstr "Sloučit…"
+
+#: kniff-pdf-cli
+msgid "Extract pages…"
+msgstr "Extrahovat stránky…"
+
+#: kniff-pdf-cli
+msgid "Compress…"
+msgstr "Komprimovat…"
+
+#: kniff-pdf-cli
+msgid "Settings…"
+msgstr "Nastavení…"
+
+#: kniff-pdf-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Již dobře komprimováno — výsledek by nebyl menší"
+
+#: kniff-pdf-cli
+msgid "No scanned pages found — pages with text are left as they are"
+msgstr "Nenalezeny žádné naskenované stránky — stránky s textem zůstávají beze změny"
+
+#: kniff-pdf-cli
+msgid "The document contains no images"
+msgstr "Dokument neobsahuje žádné obrázky"
+
+#: kniff-pdf-cli
+msgid "The document contains no text (scanned pages need OCR first)"
+msgstr "Dokument neobsahuje žádný text (naskenované stránky nejprve vyžadují OCR)"
+
+#: kniff-pdf-cli
+msgid "The document is password-protected."
+msgstr "Dokument je chráněn heslem."
+
+#: kniff-pdf-cli
+msgid "Select at least two PDF files to merge."
+msgstr "Vyberte alespoň dva soubory PDF ke sloučení."
+
+#: qt-shell/pdf/MergeDialog.cpp:19 qt-shell/pdf/main.cpp:39
+msgid "Merge PDFs"
+msgstr "Sloučit PDF"
+
+#: qt-shell/pdf/MergeDialog.cpp:31
+msgid "Drag the files into the order of the merged PDF."
+msgstr "Přetáhněte soubory do pořadí výsledného PDF."
+
+#: qt-shell/pdf/MergeDialog.cpp:56
+msgid "Merge"
+msgstr "Sloučit"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress"
+msgstr "Komprimovat"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress scans"
+msgstr "Komprimovat skeny"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Split"
+msgstr "Rozdělit"
+
+#: qt-shell/pdf/PresetForm.cpp:57
+msgid "Pages as images"
+msgstr "Stránky jako obrázky"
+
+#: qt-shell/pdf/PresetForm.cpp:59
+msgid "Pages per file:"
+msgstr "Stránek na soubor:"
+
+#: qt-shell/pdf/PresetForm.cpp:62
+msgid "Pages:"
+msgstr "Stránky:"
+
+#: qt-shell/pdf/PresetForm.cpp:64
+msgid "e.g. 1-3, 5, 8-  or  odd, even, last"
+msgstr "např. 1-3, 5, 8-  nebo  odd, even, last"
+
+#: qt-shell/pdf/PresetForm.cpp:65
+msgid "Rotate:"
+msgstr "Otočit:"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° clockwise"
+msgstr "90° po směru hodinových ručiček"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° counter-clockwise"
+msgstr "90° proti směru hodinových ručiček"
+
+#: qt-shell/pdf/PresetForm.cpp:68
+msgid "Images:"
+msgstr "Obrázky:"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "150 dpi, for printing at home"
+msgstr "150 dpi, pro tisk doma"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "96 dpi, for reading on screen"
+msgstr "96 dpi, pro čtení na obrazovce"
+
+#: qt-shell/pdf/PresetForm.cpp:71
+msgid "Colours:"
+msgstr "Barvy:"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "16 colours"
+msgstr "16 barev"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "4 colours"
+msgstr "4 barvy"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "8 colours"
+msgstr "8 barev"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "Black and white"
+msgstr "Černobílé"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "JPEG (photos)"
+msgstr "JPEG (fotografie)"
+
+#: qt-shell/pdf/PresetForm.cpp:74
+msgid "Only pages without text (scans) are changed. Few colours suit printed text, JPEG suits photos."
+msgstr "Mění se pouze stránky bez textu (skeny). Málo barev se hodí pro tištěný text, JPEG pro fotografie."
+
+#: qt-shell/pdf/PresetForm.cpp:75
+msgid "JPEG quality:"
+msgstr "Kvalita JPEG:"
+
+#: qt-shell/pdf/PresetForm.cpp:78
+msgid "Format:"
+msgstr "Formát:"
+
+#: qt-shell/pdf/PresetForm.cpp:81
+msgid "Resolution:"
+msgstr "Rozlišení:"
+
+#: qt-shell/pdf/PresetForm.cpp:86
+msgid "Task:"
+msgstr "Úloha:"
+
+#: qt-shell/pdf/main.cpp:56
+msgid "Merge, split, rotate, compress and export PDF files."
+msgstr "Slučování, rozdělování, otáčení, komprese a export souborů PDF."
+
+#: qt-shell/pdf/main.cpp:57
+msgid "PDF files to process."
+msgstr "Soubory PDF ke zpracování."
+
+#: qt-shell/pdf/main.cpp:58
+msgid "No PDF files selected."
+msgstr "Nejsou vybrány žádné soubory PDF."
+
+#: qt-shell/pdf/main.cpp:59
+msgid "One “PDF tools” submenu"
+msgstr "Jedna podnabídka „Nástroje pro PDF“"
+
+#: qt-shell/pdf/main.cpp:70
+msgid "Put the PDF files in order, then merge them."
+msgstr "Seřaďte soubory PDF a poté je slučte."

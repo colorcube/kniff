@@ -251,7 +251,7 @@ impl Progress for CallbackProgress {
         let c = |s: &str| CString::new(s.replace('\0', "")).ok();
         let input = c(&o.input.to_string_lossy()).unwrap_or_default();
         let (status, out, msg) = match &o.result {
-            Ok(Done::Written(p)) => (KNIFF_WRITTEN, c(&p.to_string_lossy()), None),
+            Ok(d @ (Done::Written(_) | Done::WrittenMany(_))) => (KNIFF_WRITTEN, d.written().and_then(|p| c(&p.to_string_lossy())), None),
             Ok(Done::Skipped(why)) => (KNIFF_SKIPPED, None, c(&self.tr.tr(why))),
             Err(e) => (KNIFF_FAILED, None, c(&self.tr.tr(e))),
         };
@@ -280,8 +280,13 @@ pub type ParallelFn = Box<dyn Fn(&Path) -> Result<Done, String> + Send + Sync>;
 /// Work on one file, run sequentially with progress and cancellation inside the file.
 pub type SequentialFn = Box<dyn Fn(&Path, &FileCtx<'_>) -> Result<Done, String> + Send + Sync>;
 
+/// Work on all files at once, producing one result (merging).
+pub type CombinedFn = Box<dyn Fn(&[PathBuf], &FileCtx<'_>) -> Result<Done, String> + Send + Sync>;
+
 /// How a tool processes its files.
 pub enum Work {
+    /// All files together into one result (e.g. merging PDFs, in the given order).
+    Combined(CombinedFn),
     /// All files at once (short, single-threaded work: images).
     Parallel(ParallelFn),
     /// One after another with progress inside a file (long work using all cores: video).
@@ -305,6 +310,11 @@ pub fn start_job(domain: &str, files: Vec<PathBuf>, cb: Callbacks, work: Work) -
         let report = match work {
             Work::Parallel(f) => run_batch(&files, &reporter, f),
             Work::Sequential(f) => run_batch_sequential(&files, &reporter, f),
+            Work::Combined(f) => {
+                // One outcome, reported for the first file.
+                let first: Vec<PathBuf> = files.first().cloned().into_iter().collect();
+                run_batch_sequential(&first, &reporter, |_, ctx| f(&files, ctx))
+            }
         };
         finished(ctx.0);
         report
@@ -334,8 +344,8 @@ pub unsafe extern "C" fn kniff_job_finish(job: *mut KniffJob) -> *mut c_char {
         let outputs: Vec<String> = report
             .outcomes
             .iter()
-            .filter_map(|o| o.result.as_ref().ok().and_then(Done::written))
-            .map(|p| p.display().to_string())
+            .filter_map(|o| o.result.as_ref().ok())
+            .flat_map(|d| d.paths().iter().map(|p| p.display().to_string()))
             .collect();
         let errors: Vec<_> = report
             .outcomes

@@ -1,0 +1,264 @@
+# nl translation of kniff (pdf).
+# This file is distributed under the same license as the kniff package (GPL-3.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kniff\n"
+"Report-Msgid-Bugs-To: https://github.com/colorcube/kniff/issues\n"
+"POT-Creation-Date: 2026-11-25 00:00+0100\n"
+"PO-Revision-Date: 2026-11-25 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: kniff-pdf-cli
+msgid "PDF tools"
+msgstr "PDF-hulpmiddelen"
+
+#: kniff-pdf-cli
+msgid "Merge and split"
+msgstr "Samenvoegen en splitsen"
+
+#: kniff-pdf-cli
+msgid "Rotate pages"
+msgstr "Pagina's draaien"
+
+#: kniff-pdf-cli
+msgid "Compress PDF"
+msgstr "PDF comprimeren"
+
+#: kniff-pdf-cli
+msgid "Export from PDF"
+msgstr "Uit PDF exporteren"
+
+#: kniff-pdf-cli
+msgid "Merge into one PDF"
+msgstr "Samenvoegen tot één PDF"
+
+#: kniff-pdf-cli
+msgid "Split into single pages"
+msgstr "Splitsen in losse pagina's"
+
+#: kniff-pdf-cli
+msgid "Extract pages"
+msgstr "Pagina's uitpakken"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° clockwise"
+msgstr "90° rechtsom draaien"
+
+#: kniff-pdf-cli
+msgid "Rotate 90° counter-clockwise"
+msgstr "90° linksom draaien"
+
+#: kniff-pdf-cli
+msgid "Rotate 180°"
+msgstr "180° draaien"
+
+#: kniff-pdf-cli
+msgid "Compress (images 150 dpi)"
+msgstr "Comprimeren (afbeeldingen 150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress for screen (images 96 dpi)"
+msgstr "Comprimeren voor scherm (afbeeldingen 96 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: black and white (300 dpi)"
+msgstr "Scans comprimeren: zwart-wit (300 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: 8 colours (200 dpi)"
+msgstr "Scans comprimeren: 8 kleuren (200 dpi)"
+
+#: kniff-pdf-cli
+msgid "Compress scans: JPEG (150 dpi)"
+msgstr "Scans comprimeren: JPEG (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as PNG images (150 dpi)"
+msgstr "Pagina's als PNG-afbeeldingen (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Pages as JPEG images (150 dpi)"
+msgstr "Pagina's als JPEG-afbeeldingen (150 dpi)"
+
+#: kniff-pdf-cli
+msgid "Extract images"
+msgstr "Afbeeldingen uitpakken"
+
+#: kniff-pdf-cli
+msgid "Extract text"
+msgstr "Tekst uitpakken"
+
+#: kniff-pdf-cli
+msgid "Merge…"
+msgstr "Samenvoegen…"
+
+#: kniff-pdf-cli
+msgid "Extract pages…"
+msgstr "Pagina's uitpakken…"
+
+#: kniff-pdf-cli
+msgid "Compress…"
+msgstr "Comprimeren…"
+
+#: kniff-pdf-cli
+msgid "Settings…"
+msgstr "Instellingen…"
+
+#: kniff-pdf-cli
+msgid "Already well compressed — the result would not be smaller"
+msgstr "Al goed gecomprimeerd — het resultaat zou niet kleiner zijn"
+
+#: kniff-pdf-cli
+msgid "No scanned pages found — pages with text are left as they are"
+msgstr "Geen gescande pagina's gevonden — pagina's met tekst blijven ongewijzigd"
+
+#: kniff-pdf-cli
+msgid "The document contains no images"
+msgstr "Het document bevat geen afbeeldingen"
+
+#: kniff-pdf-cli
+msgid "The document contains no text (scanned pages need OCR first)"
+msgstr "Het document bevat geen tekst (gescande pagina's hebben eerst OCR nodig)"
+
+#: kniff-pdf-cli
+msgid "The document is password-protected."
+msgstr "Het document is met een wachtwoord beveiligd."
+
+#: kniff-pdf-cli
+msgid "Select at least two PDF files to merge."
+msgstr "Selecteer minstens twee PDF-bestanden om samen te voegen."
+
+#: qt-shell/pdf/MergeDialog.cpp:19 qt-shell/pdf/main.cpp:39
+msgid "Merge PDFs"
+msgstr "PDF's samenvoegen"
+
+#: qt-shell/pdf/MergeDialog.cpp:31
+msgid "Drag the files into the order of the merged PDF."
+msgstr "Sleep de bestanden in de volgorde van de samengevoegde PDF."
+
+#: qt-shell/pdf/MergeDialog.cpp:56
+msgid "Merge"
+msgstr "Samenvoegen"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress"
+msgstr "Comprimeren"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Compress scans"
+msgstr "Scans comprimeren"
+
+#: qt-shell/pdf/PresetForm.cpp:56
+msgid "Split"
+msgstr "Splitsen"
+
+#: qt-shell/pdf/PresetForm.cpp:57
+msgid "Pages as images"
+msgstr "Pagina's als afbeeldingen"
+
+#: qt-shell/pdf/PresetForm.cpp:59
+msgid "Pages per file:"
+msgstr "Pagina's per bestand:"
+
+#: qt-shell/pdf/PresetForm.cpp:62
+msgid "Pages:"
+msgstr "Pagina's:"
+
+#: qt-shell/pdf/PresetForm.cpp:64
+msgid "e.g. 1-3, 5, 8-  or  odd, even, last"
+msgstr "bijv. 1-3, 5, 8-  of  odd, even, last"
+
+#: qt-shell/pdf/PresetForm.cpp:65
+msgid "Rotate:"
+msgstr "Draaien:"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° clockwise"
+msgstr "90° rechtsom"
+
+#: qt-shell/pdf/PresetForm.cpp:67
+msgid "90° counter-clockwise"
+msgstr "90° linksom"
+
+#: qt-shell/pdf/PresetForm.cpp:68
+msgid "Images:"
+msgstr "Afbeeldingen:"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "150 dpi, for printing at home"
+msgstr "150 dpi, om thuis af te drukken"
+
+#: qt-shell/pdf/PresetForm.cpp:70
+msgid "96 dpi, for reading on screen"
+msgstr "96 dpi, om op het scherm te lezen"
+
+#: qt-shell/pdf/PresetForm.cpp:71
+msgid "Colours:"
+msgstr "Kleuren:"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "16 colours"
+msgstr "16 kleuren"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "4 colours"
+msgstr "4 kleuren"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "8 colours"
+msgstr "8 kleuren"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "Black and white"
+msgstr "Zwart-wit"
+
+#: qt-shell/pdf/PresetForm.cpp:73
+msgid "JPEG (photos)"
+msgstr "JPEG (foto's)"
+
+#: qt-shell/pdf/PresetForm.cpp:74
+msgid "Only pages without text (scans) are changed. Few colours suit printed text, JPEG suits photos."
+msgstr "Alleen pagina's zonder tekst (scans) worden gewijzigd. Weinig kleuren passen bij gedrukte tekst, JPEG bij foto's."
+
+#: qt-shell/pdf/PresetForm.cpp:75
+msgid "JPEG quality:"
+msgstr "JPEG-kwaliteit:"
+
+#: qt-shell/pdf/PresetForm.cpp:78
+msgid "Format:"
+msgstr "Formaat:"
+
+#: qt-shell/pdf/PresetForm.cpp:81
+msgid "Resolution:"
+msgstr "Resolutie:"
+
+#: qt-shell/pdf/PresetForm.cpp:86
+msgid "Task:"
+msgstr "Taak:"
+
+#: qt-shell/pdf/main.cpp:56
+msgid "Merge, split, rotate, compress and export PDF files."
+msgstr "PDF-bestanden samenvoegen, splitsen, draaien, comprimeren en exporteren."
+
+#: qt-shell/pdf/main.cpp:57
+msgid "PDF files to process."
+msgstr "Te verwerken PDF-bestanden."
+
+#: qt-shell/pdf/main.cpp:58
+msgid "No PDF files selected."
+msgstr "Geen PDF-bestanden geselecteerd."
+
+#: qt-shell/pdf/main.cpp:59
+msgid "One “PDF tools” submenu"
+msgstr "Eén submenu ‘PDF-hulpmiddelen’"
+
+#: qt-shell/pdf/main.cpp:70
+msgid "Put the PDF files in order, then merge them."
+msgstr "De PDF-bestanden ordenen en daarna samenvoegen."

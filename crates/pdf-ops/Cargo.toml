@@ -1,0 +1,25 @@
+[package]
+name = "kniff-pdf-ops"
+description = "PDF operations of kniff-pdf: merge, split, extract, rotate, compress (incl. scans), export (facade over pdfcraft)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+kniff-core.workspace = true
+pdfcraft-cos.workspace = true
+pdfcraft-organize.workspace = true
+pdfcraft-optimize.workspace = true
+pdfcraft-create.workspace = true
+pdfcraft-render.workspace = true
+craft-image-codecs.workspace = true
+fast_image_resize.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

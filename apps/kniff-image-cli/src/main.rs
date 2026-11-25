@@ -144,6 +144,7 @@ impl Progress for Printer {
     fn file_done(&self, done: usize, total: usize, o: &FileOutcome) {
         match &o.result {
             Ok(Done::Written(p)) => println!("[{done}/{total}] {} → {}", o.input.display(), p.display()),
+            Ok(Done::WrittenMany(v)) => println!("[{done}/{total}] {} → {} files", o.input.display(), v.len()),
             Ok(Done::Skipped(why)) => println!("[{done}/{total}] {}: {}", o.input.display(), Translator::from_env(TOOL).tr(why)),
             Err(e) => eprintln!("[{done}/{total}] {}: {e}", o.input.display()),
         }
