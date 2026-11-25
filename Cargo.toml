@@ -26,8 +26,8 @@ kniff-ffi-core = { path = "crates/ffi-core" }
 
 # craft-libs: unreleased and changing daily, so it is pinned to a commit. For local development
 # against the checkout, see scripts/dev-patch.sh (writes a git-ignored .cargo/config.toml).
-craft-image-codecs = { git = "https://github.com/storytold/craft-libs", rev = "a49329e71e32ad93794ab595c41f33209a7d2220", features = ["avif", "heif", "threads"] }
-craft-metadata = { git = "https://github.com/storytold/craft-libs", rev = "a49329e71e32ad93794ab595c41f33209a7d2220" }
+craft-image-codecs = { git = "https://github.com/storytold/craft-libs", rev = "0a6e42b80bfd586aee6ee1144aa98cf1ea37a844", features = ["avif", "heif", "threads"] }
+craft-metadata = { git = "https://github.com/storytold/craft-libs", rev = "0a6e42b80bfd586aee6ee1144aa98cf1ea37a844" }
 
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
