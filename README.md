@@ -55,10 +55,22 @@ cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 scripts/smoke-test.sh build
 scripts/install-local.sh          # into ~/.local (needs ~/.local/bin in PATH)
-scripts/build-packages.sh         # one .deb/.rpm per tool into dist/ (needs dpkg-deb / rpmbuild)
 ```
 
 Single tools: `-DKNIFF_BUILD_IMAGE=OFF`, `-DKNIFF_BUILD_VIDEO=OFF`, `-DKNIFF_BUILD_PDF=OFF`.
+
+### Packages
+
+```sh
+scripts/build-packages-container.sh   # one .deb and .rpm per tool into dist/, built in Debian 12
+scripts/test-packages.sh              # install them on Debian, Ubuntu, Fedora, openSUSE and run the smoke test
+```
+
+The packages are built on the oldest supported system (Debian 12: glibc 2.36, Qt 6.4), so one
+.deb fits Debian 12+ and Ubuntu 24.04+, and one .rpm fits Fedora and openSUSE (it names its
+libraries by soname). They are made with [nfpm](https://nfpm.goreleaser.com/), which
+`scripts/build-packages.sh` downloads if needed. The release workflow does the same for x86_64
+and aarch64 and publishes a GitHub release for a `v*` tag.
 
 ### craft-libs and pdfcraft
 

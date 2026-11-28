@@ -1,54 +1,90 @@
-# Builds one .deb and one .rpm per tool.
+# Builds one .deb and one .rpm per tool and architecture in a Debian 12 container (the oldest
+# supported system, so the packages also run on newer Debian/Ubuntu, Fedora and openSUSE),
+# installs them on every supported distribution and, for a version tag, publishes them as a
+# GitHub release. Run manually to get the packages as build artifacts without a release.
 #
-# Publishing is switched off until craft-libs has releases: the workflow only runs manually and
-# uploads the packages as build artifacts. To publish, add the tag trigger below and the
-# "publish" job (see kmark's release.yml for the GitHub Release step).
-#
-# on:
-#   push:
-#     tags: ["v*.*.*"]
+# Optional repository variable KNIFF_MAINTAINER: "Name <address>" for the package metadata.
 name: Packages
 
 on:
+  push:
+    tags: ["v*.*.*"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  deb:
-    name: .deb (Ubuntu 24.04)
-    runs-on: ubuntu-24.04
+  build:
+    name: Build (${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    container:
+      image: debian:12
     steps:
+      - name: Install git
+        run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
       - name: Install build dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends cmake g++ ninja-build pkg-config dpkg-dev file qt6-base-dev libgl1-mesa-dev
+          scripts/install-build-deps.sh
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: debian12-${{ matrix.arch }}
       - name: Build packages
-        run: ./scripts/build-packages.sh
+        env:
+          KNIFF_MAINTAINER: ${{ vars.KNIFF_MAINTAINER }}
+        run: scripts/build-packages.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: packages-deb
-          path: dist/*.deb
+          name: packages-${{ matrix.arch }}
+          path: |
+            dist/*.deb
+            dist/*.rpm
 
-  rpm:
-    name: .rpm (Fedora)
-    runs-on: ubuntu-24.04
-    container:
-      image: fedora:latest
+  test:
+    name: Install test (${{ matrix.arch }})
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install build dependencies and Rust
-        run: |
-          dnf install -y cmake gcc-c++ ninja-build rpm-build file git curl ca-certificates qt6-qtbase-devel
-          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
-          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
-      - name: Build packages
-        run: ./scripts/build-packages.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          name: packages-rpm
-          path: dist/*.rpm
+          name: packages-${{ matrix.arch }}
+          path: dist
+      - name: Install and run on each distribution
+        run: ENGINE=docker scripts/test-packages.sh
+
+  publish:
+    name: GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: packages-*
+          path: dist
+          merge-multiple: true
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum *.deb *.rpm > SHA256SUMS
+          gh release create "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}" --title "kniff ${GITHUB_REF_NAME#v}" \
+            --notes "Packages for Debian 12+, Ubuntu 24.04+, Fedora 44+ and openSUSE (x86_64 and aarch64). Install only the tools you need: kniff-image, kniff-video (needs ffmpeg), kniff-pdf." \
+            *.deb *.rpm SHA256SUMS

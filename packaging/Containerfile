@@ -1,0 +1,7 @@
+# Build environment for the release packages: the oldest supported system (Debian 12:
+# glibc 2.36, Qt 6.4), so the packages also run on newer Debian/Ubuntu, Fedora and openSUSE.
+# Used by scripts/build-packages-container.sh (build context: scripts/).
+FROM docker.io/library/debian:12
+COPY install-build-deps.sh /tmp/
+RUN /tmp/install-build-deps.sh && rm -rf /var/lib/apt/lists/*
+ENV PATH=/root/.cargo/bin:$PATH
