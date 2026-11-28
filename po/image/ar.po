@@ -24,8 +24,8 @@ msgid "Resize image"
 msgstr "غيّر حجم الصورة"
 
 #: kniff-image-cli
-msgid "Compress image"
-msgstr "اضغط الصورة"
+msgid "Optimise image"
+msgstr "تحسين الصورة"
 
 #: kniff-image-cli
 msgid "Convert image"
@@ -56,28 +56,32 @@ msgid "Resize to 50 %"
 msgstr "غيّر الحجم إلى 50 %"
 
 #: kniff-image-cli
-msgid "Resize for sharing (1600 px, no metadata)"
-msgstr "غيّر الحجم للمشاركة (1600 px، دون بيانات وصفية)"
-
-#: kniff-image-cli
 msgid "Resize for social media (1200 × 630)"
 msgstr "غيّر الحجم لوسائل التواصل الاجتماعي (1200 × 630)"
 
 #: kniff-image-cli
-msgid "Compress: high quality (90)"
-msgstr "اضغط: جودة عالية (90)"
+msgid "Optimise for e-mail"
+msgstr "تحسين للبريد الإلكتروني"
 
 #: kniff-image-cli
-msgid "Compress: medium quality (80)"
-msgstr "اضغط: جودة متوسطة (80)"
+msgid "Optimise for sharing"
+msgstr "تحسين للمشاركة"
 
 #: kniff-image-cli
-msgid "Compress: small file (70)"
-msgstr "اضغط: ملف صغير (70)"
+msgid "Optimise for websites"
+msgstr "تحسين لمواقع الويب"
 
 #: kniff-image-cli
-msgid "Optimise for web"
-msgstr "حسّن للويب"
+msgid "Optimise for online galleries"
+msgstr "تحسين لمعارض الصور على الإنترنت"
+
+#: kniff-image-cli
+msgid "Optimise for online galleries (without location)"
+msgstr "تحسين لمعارض الصور على الإنترنت (دون الموقع)"
+
+#: kniff-image-cli
+msgid "Shrink losslessly"
+msgstr "تصغير دون فقدان"
 
 #: kniff-image-cli
 msgid "Convert to JPEG"
@@ -128,8 +132,8 @@ msgid "Resize…"
 msgstr "غيّر الحجم…"
 
 #: kniff-image-cli
-msgid "Compress…"
-msgstr "اضغط…"
+msgid "Optimise…"
+msgstr "تحسين…"
 
 #: kniff-image-cli
 msgid "Convert to…"
@@ -295,6 +299,10 @@ msgstr "الإعدادات…"
 msgid "Already well compressed — the result would not be smaller"
 msgstr "مضغوطة جيدًا بالفعل — لن تكون النتيجة أصغر"
 
+#: kniff-image-cli
+msgid "Lossless optimisation is only possible for JPEG and PNG"
+msgstr "التحسين دون فقدان ممكن فقط لـ JPEG وPNG"
+
 #: qt-shell/image/MetadataDialog.cpp:44
 msgid "Close"
 msgstr "أغلق"
@@ -344,28 +352,48 @@ msgid "Rotate:"
 msgstr "التدوير:"
 
 #: qt-shell/image/PresetForm.cpp:88
+msgid "Automatic: JPEG for photos, PNG for graphics and transparency"
+msgstr "تلقائي: JPEG للصور، PNG للرسوم والشفافية"
+
+#: qt-shell/image/PresetForm.cpp:88
 msgid "Keep format"
 msgstr "أبقِ على التنسيق"
 
-#: qt-shell/image/PresetForm.cpp:89
+#: qt-shell/image/PresetForm.cpp:90
 msgid "Quality:"
 msgstr "الجودة:"
 
-#: qt-shell/image/PresetForm.cpp:97
+#: qt-shell/image/PresetForm.cpp:98
 msgid "Progressive JPEG"
 msgstr "JPEG تدريجي"
 
-#: qt-shell/image/PresetForm.cpp:98
-msgid "Remove metadata (Exif, GPS, XMP, comments)"
-msgstr "أزل البيانات الوصفية (Exif، GPS، XMP، التعليقات)"
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Keep"
+msgstr "إبقاء"
 
-#: qt-shell/image/PresetForm.cpp:99
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove all (Exif, GPS, XMP, comments)"
+msgstr "إزالة الكل (Exif، GPS، XMP، التعليقات)"
+
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove location (GPS)"
+msgstr "إزالة الموقع (GPS)"
+
+#: qt-shell/image/PresetForm.cpp:101
 msgid "Keep colour profile"
 msgstr "أبقِ على ملف تعريف الألوان"
 
-#: qt-shell/image/PresetForm.cpp:100
+#: qt-shell/image/PresetForm.cpp:102
+msgid "Lossless only (JPEG and PNG; size, rotation and format stay)"
+msgstr "دون فقدان فقط (JPEG وPNG؛ يبقى الحجم والتدوير والصيغة)"
+
+#: qt-shell/image/PresetForm.cpp:103
 msgid "Format:"
 msgstr "التنسيق:"
+
+#: qt-shell/image/PresetForm.cpp:106
+msgid "Metadata:"
+msgstr "البيانات الوصفية:"
 
 #: qt-shell/image/main.cpp:17
 msgid "Resize, compress, convert and rotate images, remove metadata."

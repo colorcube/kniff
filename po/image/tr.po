@@ -24,8 +24,8 @@ msgid "Resize image"
 msgstr "Görüntüyü yeniden boyutlandır"
 
 #: kniff-image-cli
-msgid "Compress image"
-msgstr "Görüntüyü sıkıştır"
+msgid "Optimise image"
+msgstr "Görüntüyü iyileştir"
 
 #: kniff-image-cli
 msgid "Convert image"
@@ -56,28 +56,32 @@ msgid "Resize to 50 %"
 msgstr "%50 olarak yeniden boyutlandır"
 
 #: kniff-image-cli
-msgid "Resize for sharing (1600 px, no metadata)"
-msgstr "Paylaşım için yeniden boyutlandır (1600 px, üst veri yok)"
-
-#: kniff-image-cli
 msgid "Resize for social media (1200 × 630)"
 msgstr "Sosyal medya için yeniden boyutlandır (1200 × 630)"
 
 #: kniff-image-cli
-msgid "Compress: high quality (90)"
-msgstr "Sıkıştır: yüksek kalite (90)"
+msgid "Optimise for e-mail"
+msgstr "E-posta için iyileştir"
 
 #: kniff-image-cli
-msgid "Compress: medium quality (80)"
-msgstr "Sıkıştır: orta kalite (80)"
+msgid "Optimise for sharing"
+msgstr "Paylaşım için iyileştir"
 
 #: kniff-image-cli
-msgid "Compress: small file (70)"
-msgstr "Sıkıştır: küçük dosya (70)"
+msgid "Optimise for websites"
+msgstr "Web siteleri için iyileştir"
 
 #: kniff-image-cli
-msgid "Optimise for web"
-msgstr "Web için eniyile"
+msgid "Optimise for online galleries"
+msgstr "Çevrimiçi galeriler için iyileştir"
+
+#: kniff-image-cli
+msgid "Optimise for online galleries (without location)"
+msgstr "Çevrimiçi galeriler için iyileştir (konum olmadan)"
+
+#: kniff-image-cli
+msgid "Shrink losslessly"
+msgstr "Kayıpsız küçült"
 
 #: kniff-image-cli
 msgid "Convert to JPEG"
@@ -128,8 +132,8 @@ msgid "Resize…"
 msgstr "Yeniden boyutlandır…"
 
 #: kniff-image-cli
-msgid "Compress…"
-msgstr "Sıkıştır…"
+msgid "Optimise…"
+msgstr "İyileştir…"
 
 #: kniff-image-cli
 msgid "Convert to…"
@@ -295,6 +299,10 @@ msgstr "Ayarlar…"
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Zaten iyi sıkıştırılmış — sonuç daha küçük olmazdı"
 
+#: kniff-image-cli
+msgid "Lossless optimisation is only possible for JPEG and PNG"
+msgstr "Kayıpsız iyileştirme yalnızca JPEG ve PNG için mümkündür"
+
 #: qt-shell/image/MetadataDialog.cpp:44
 msgid "Close"
 msgstr "Kapat"
@@ -344,28 +352,48 @@ msgid "Rotate:"
 msgstr "Döndür:"
 
 #: qt-shell/image/PresetForm.cpp:88
+msgid "Automatic: JPEG for photos, PNG for graphics and transparency"
+msgstr "Otomatik: fotoğraflar için JPEG, grafikler ve saydamlık için PNG"
+
+#: qt-shell/image/PresetForm.cpp:88
 msgid "Keep format"
 msgstr "Biçimi koru"
 
-#: qt-shell/image/PresetForm.cpp:89
+#: qt-shell/image/PresetForm.cpp:90
 msgid "Quality:"
 msgstr "Kalite:"
 
-#: qt-shell/image/PresetForm.cpp:97
+#: qt-shell/image/PresetForm.cpp:98
 msgid "Progressive JPEG"
 msgstr "Aşamalı JPEG"
 
-#: qt-shell/image/PresetForm.cpp:98
-msgid "Remove metadata (Exif, GPS, XMP, comments)"
-msgstr "Üst veriyi kaldır (Exif, GPS, XMP, yorumlar)"
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Keep"
+msgstr "Koru"
 
-#: qt-shell/image/PresetForm.cpp:99
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove all (Exif, GPS, XMP, comments)"
+msgstr "Tümünü kaldır (Exif, GPS, XMP, yorumlar)"
+
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove location (GPS)"
+msgstr "Konumu kaldır (GPS)"
+
+#: qt-shell/image/PresetForm.cpp:101
 msgid "Keep colour profile"
 msgstr "Renk profilini koru"
 
-#: qt-shell/image/PresetForm.cpp:100
+#: qt-shell/image/PresetForm.cpp:102
+msgid "Lossless only (JPEG and PNG; size, rotation and format stay)"
+msgstr "Yalnızca kayıpsız (JPEG ve PNG; boyut, döndürme ve biçim korunur)"
+
+#: qt-shell/image/PresetForm.cpp:103
 msgid "Format:"
 msgstr "Biçim:"
+
+#: qt-shell/image/PresetForm.cpp:106
+msgid "Metadata:"
+msgstr "Üst veri:"
 
 #: qt-shell/image/main.cpp:17
 msgid "Resize, compress, convert and rotate images, remove metadata."

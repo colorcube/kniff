@@ -24,8 +24,8 @@ msgid "Resize image"
 msgstr "Zmień rozmiar obrazu"
 
 #: kniff-image-cli
-msgid "Compress image"
-msgstr "Skompresuj obraz"
+msgid "Optimise image"
+msgstr "Optymalizuj obraz"
 
 #: kniff-image-cli
 msgid "Convert image"
@@ -56,28 +56,32 @@ msgid "Resize to 50 %"
 msgstr "Zmień rozmiar na 50 %"
 
 #: kniff-image-cli
-msgid "Resize for sharing (1600 px, no metadata)"
-msgstr "Zmień rozmiar do udostępniania (1600 px, bez metadanych)"
-
-#: kniff-image-cli
 msgid "Resize for social media (1200 × 630)"
 msgstr "Zmień rozmiar dla mediów społecznościowych (1200 × 630)"
 
 #: kniff-image-cli
-msgid "Compress: high quality (90)"
-msgstr "Skompresuj: wysoka jakość (90)"
+msgid "Optimise for e-mail"
+msgstr "Optymalizuj do e-maila"
 
 #: kniff-image-cli
-msgid "Compress: medium quality (80)"
-msgstr "Skompresuj: średnia jakość (80)"
+msgid "Optimise for sharing"
+msgstr "Optymalizuj do udostępniania"
 
 #: kniff-image-cli
-msgid "Compress: small file (70)"
-msgstr "Skompresuj: mały plik (70)"
+msgid "Optimise for websites"
+msgstr "Optymalizuj do stron internetowych"
 
 #: kniff-image-cli
-msgid "Optimise for web"
-msgstr "Optymalizuj dla sieci"
+msgid "Optimise for online galleries"
+msgstr "Optymalizuj do galerii online"
+
+#: kniff-image-cli
+msgid "Optimise for online galleries (without location)"
+msgstr "Optymalizuj do galerii online (bez lokalizacji)"
+
+#: kniff-image-cli
+msgid "Shrink losslessly"
+msgstr "Zmniejsz bezstratnie"
 
 #: kniff-image-cli
 msgid "Convert to JPEG"
@@ -128,8 +132,8 @@ msgid "Resize…"
 msgstr "Zmień rozmiar…"
 
 #: kniff-image-cli
-msgid "Compress…"
-msgstr "Skompresuj…"
+msgid "Optimise…"
+msgstr "Optymalizuj…"
 
 #: kniff-image-cli
 msgid "Convert to…"
@@ -295,6 +299,10 @@ msgstr "Ustawienia…"
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Już dobrze skompresowany — wynik nie byłby mniejszy"
 
+#: kniff-image-cli
+msgid "Lossless optimisation is only possible for JPEG and PNG"
+msgstr "Optymalizacja bezstratna jest możliwa tylko dla JPEG i PNG"
+
 #: qt-shell/image/MetadataDialog.cpp:44
 msgid "Close"
 msgstr "Zamknij"
@@ -344,28 +352,48 @@ msgid "Rotate:"
 msgstr "Obrót:"
 
 #: qt-shell/image/PresetForm.cpp:88
+msgid "Automatic: JPEG for photos, PNG for graphics and transparency"
+msgstr "Automatycznie: JPEG dla zdjęć, PNG dla grafik i przezroczystości"
+
+#: qt-shell/image/PresetForm.cpp:88
 msgid "Keep format"
 msgstr "Zachowaj format"
 
-#: qt-shell/image/PresetForm.cpp:89
+#: qt-shell/image/PresetForm.cpp:90
 msgid "Quality:"
 msgstr "Jakość:"
 
-#: qt-shell/image/PresetForm.cpp:97
+#: qt-shell/image/PresetForm.cpp:98
 msgid "Progressive JPEG"
 msgstr "Progresywny JPEG"
 
-#: qt-shell/image/PresetForm.cpp:98
-msgid "Remove metadata (Exif, GPS, XMP, comments)"
-msgstr "Usuń metadane (Exif, GPS, XMP, komentarze)"
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Keep"
+msgstr "Zachowaj"
 
-#: qt-shell/image/PresetForm.cpp:99
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove all (Exif, GPS, XMP, comments)"
+msgstr "Usuń wszystko (Exif, GPS, XMP, komentarze)"
+
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove location (GPS)"
+msgstr "Usuń lokalizację (GPS)"
+
+#: qt-shell/image/PresetForm.cpp:101
 msgid "Keep colour profile"
 msgstr "Zachowaj profil barw"
 
-#: qt-shell/image/PresetForm.cpp:100
+#: qt-shell/image/PresetForm.cpp:102
+msgid "Lossless only (JPEG and PNG; size, rotation and format stay)"
+msgstr "Tylko bezstratnie (JPEG i PNG; rozmiar, obrót i format bez zmian)"
+
+#: qt-shell/image/PresetForm.cpp:103
 msgid "Format:"
 msgstr "Format:"
+
+#: qt-shell/image/PresetForm.cpp:106
+msgid "Metadata:"
+msgstr "Metadane:"
 
 #: qt-shell/image/main.cpp:17
 msgid "Resize, compress, convert and rotate images, remove metadata."

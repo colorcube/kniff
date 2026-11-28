@@ -19,6 +19,11 @@ pub struct ImageParams {
     pub strip_metadata: bool,
     /// Keep the colour profile when stripping metadata (recommended: colours stay correct).
     pub keep_icc: bool,
+    /// Remove the location (GPS) and keep the other metadata. Implied by `strip_metadata`.
+    pub remove_gps: bool,
+    /// Never re-encode lossily: JPEG keeps its compressed data, PNG is only recompressed.
+    /// Size, rotation, format and quality are ignored.
+    pub lossless: bool,
 }
 
 impl Default for ImageParams {
@@ -32,6 +37,8 @@ impl Default for ImageParams {
             progressive: false,
             strip_metadata: false,
             keep_icc: true,
+            remove_gps: false,
+            lossless: false,
         }
     }
 }
@@ -84,6 +91,8 @@ pub enum OutFormat {
     /// Same format as the input (formats kniff cannot write become JPEG or, with alpha, PNG).
     #[default]
     Keep,
+    /// JPEG for photos; PNG for images with transparency and for graphics (few colours).
+    Auto,
     Jpeg,
     Png,
     Webp,
@@ -91,15 +100,19 @@ pub enum OutFormat {
 }
 
 impl OutFormat {
-    pub fn resolve(self, source: Format, has_alpha: bool) -> Format {
+    /// `transparent`: the image uses its alpha channel; `graphic`: a lossless source with few
+    /// colours (screenshot, diagram, logo).
+    pub fn resolve(self, source: Format, transparent: bool, graphic: bool) -> Format {
         match self {
+            OutFormat::Auto if transparent || graphic => Format::Png,
+            OutFormat::Auto => Format::Jpeg,
             OutFormat::Jpeg => Format::Jpeg,
             OutFormat::Png => Format::Png,
             OutFormat::Webp => Format::WebP,
             OutFormat::Avif => Format::Avif,
             OutFormat::Keep => match source {
                 Format::Jpeg | Format::Png | Format::WebP | Format::Avif | Format::Tiff | Format::Bmp => source,
-                _ if has_alpha => Format::Png,
+                _ if transparent => Format::Png,
                 _ => Format::Jpeg,
             },
         }

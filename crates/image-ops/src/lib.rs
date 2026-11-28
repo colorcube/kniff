@@ -5,12 +5,14 @@
 //!
 //! This crate is the only place that talks to craft-image-codecs, so API changes there stay here.
 
+mod gps;
 mod info;
 mod params;
 mod presets;
 mod resize;
 mod strip;
 
+use std::collections::HashSet;
 use std::fs;
 use std::path::Path;
 
@@ -18,6 +20,7 @@ use codecs::{ChannelLayout, EncodeOptions, Format, Image, JpegFormat, Metadata, 
 use craft_image_codecs as codecs;
 use kniff_core::job::Done;
 use kniff_core::output::{OutputRule, target_path, write_atomic};
+use strip::Strip;
 
 pub use info::{Gps, ImageInfo, Section, image_info};
 pub use params::{ImageParams, OutFormat, ResizeMode, Transform};
@@ -43,23 +46,28 @@ pub enum ImageError {
 
 /// Why a file was left alone; shown to the user.
 pub const SKIPPED_NOT_SMALLER: &str = "Already well compressed — the result would not be smaller";
+pub const SKIPPED_LOSSLESS_FORMAT: &str = "Lossless optimisation is only possible for JPEG and PNG";
 
 /// Processes one file.
 pub fn process(input: &Path, params: &ImageParams, rule: &OutputRule) -> Result<Done, ImageError> {
     let bytes = fs::read(input)?;
     let src_format = codecs::detect(&bytes).ok_or(ImageError::UnknownFormat)?;
 
+    if params.lossless {
+        return lossless(input, params, rule, src_format, &bytes);
+    }
     // Lossless metadata removal: nothing else to do and the container supports it.
     if params.only_strips_metadata()
-        && let Some(stripped) = strip::lossless(src_format, &bytes)
+        && let Some(stripped) = strip::lossless(src_format, &bytes, Strip::All)
     {
-        let out = target_path(input, &extension_for(src_format, input), rule);
-        write_atomic(&out, &stripped)?;
-        return Ok(Done::Written(out));
+        return write(input, rule, src_format, &stripped);
     }
 
     let mut img = codecs::decode(&bytes)?;
-    let out_format = params.format.resolve(src_format, img.layout().has_alpha());
+    let source_dims = img.dimensions();
+    let transparent = img.layout().has_alpha() && uses_alpha(&img);
+    let graphic = params.format == OutFormat::Auto && !transparent && is_lossless(src_format) && few_colours(&img, 256);
+    let out_format = params.format.resolve(src_format, transparent, graphic);
 
     if let Some(t) = params.transform {
         img = transform(img, t)?;
@@ -67,25 +75,106 @@ pub fn process(input: &Path, params: &ImageParams, rule: &OutputRule) -> Result<
     if let Some(mode) = params.resize {
         img = resize::resize(img, mode, params.allow_upscale)?;
     }
-    if params.strip_metadata {
-        img.meta = Metadata::default();
-        if !params.keep_icc {
-            img.icc = None;
-        }
-    }
+    apply_metadata(&mut img, params);
     if out_format == Format::Jpeg && img.layout().has_alpha() {
         img = flatten_on_white(&img)?;
     }
 
     let opts = encode_options(params, src_format, &bytes);
     let encoded = codecs::encode(&img, out_format, &opts)?;
-    // Compressing (same format, same pixels) must never produce a larger file.
-    if params.is_compression_only() && out_format == src_format && encoded.len() >= bytes.len() {
-        return Ok(Done::Skipped(SKIPPED_NOT_SMALLER.to_owned()));
+    // Same pixels, same format: a re-encode must never produce a larger file. When metadata
+    // had to go, the lossless removal takes its place, or the larger file is written anyway.
+    let same_pixels = params.transform.is_none() && img.dimensions() == source_dims && out_format == src_format;
+    if same_pixels && encoded.len() >= bytes.len() {
+        match metadata_change(params) {
+            None => return Ok(Done::Skipped(SKIPPED_NOT_SMALLER.to_owned())),
+            Some(what) => {
+                if let Some(stripped) = strip::lossless(src_format, &bytes, what) {
+                    return write(input, rule, src_format, &stripped);
+                }
+            }
+        }
     }
-    let out = target_path(input, &extension_for(out_format, input), rule);
-    write_atomic(&out, &encoded)?;
+    write(input, rule, out_format, &encoded)
+}
+
+fn write(input: &Path, rule: &OutputRule, format: Format, bytes: &[u8]) -> Result<Done, ImageError> {
+    let out = target_path(input, &extension_for(format, input), rule);
+    write_atomic(&out, bytes)?;
     Ok(Done::Written(out))
+}
+
+fn metadata_change(params: &ImageParams) -> Option<Strip> {
+    if params.strip_metadata {
+        Some(Strip::All)
+    } else if params.remove_gps {
+        Some(Strip::Location)
+    } else {
+        None
+    }
+}
+
+fn apply_metadata(img: &mut Image, params: &ImageParams) {
+    if params.strip_metadata {
+        img.meta = Metadata::default();
+        if !params.keep_icc {
+            img.icc = None;
+        }
+    } else if params.remove_gps {
+        gps::remove_location(&mut img.meta);
+    }
+}
+
+/// Without touching the pixels: JPEG keeps its compressed data and loses metadata segments, PNG
+/// is recompressed as tightly as possible.
+fn lossless(input: &Path, params: &ImageParams, rule: &OutputRule, src: Format, bytes: &[u8]) -> Result<Done, ImageError> {
+    let what = metadata_change(params);
+    let out = match src {
+        Format::Jpeg => what.and_then(|w| strip::lossless(src, bytes, w)),
+        Format::Png => {
+            let mut img = codecs::decode(bytes)?;
+            apply_metadata(&mut img, params);
+            let opts = EncodeOptions {
+                png_compression: PngCompression::Best,
+                embed_metadata: !params.strip_metadata,
+                embed_icc: !params.strip_metadata || params.keep_icc,
+                ..EncodeOptions::default()
+            };
+            let encoded = codecs::encode(&img, Format::Png, &opts)?;
+            // Dropping chunks may beat recompressing (an indexed PNG stays indexed that way).
+            let stripped = what.and_then(|w| strip::lossless(src, bytes, w)).filter(|s| s.len() < encoded.len());
+            Some(stripped.unwrap_or(encoded))
+        }
+        _ => return Ok(Done::Skipped(SKIPPED_LOSSLESS_FORMAT.to_owned())),
+    };
+    match out {
+        // Removing metadata counts even when the file does not get smaller.
+        Some(out) if out != bytes && (what.is_some() || out.len() < bytes.len()) => write(input, rule, src, &out),
+        _ => Ok(Done::Skipped(SKIPPED_NOT_SMALLER.to_owned())),
+    }
+}
+
+/// Whether any pixel is not fully opaque.
+fn uses_alpha(img: &Image) -> bool {
+    let rgba = img.convert(ChannelLayout::Rgba, SampleType::U8);
+    rgba.data().as_chunks::<4>().0.iter().any(|px| px[3] != 255)
+}
+
+/// At most `max` distinct colours: a screenshot, diagram or logo rather than a photo.
+fn few_colours(img: &Image, max: usize) -> bool {
+    let rgb = img.convert(ChannelLayout::Rgb, SampleType::U8);
+    let mut seen = HashSet::new();
+    for px in rgb.data().as_chunks::<3>().0 {
+        if seen.insert(*px) && seen.len() > max {
+            return false;
+        }
+    }
+    true
+}
+
+/// Formats that store pixels exactly, so few colours really mean a graphic.
+fn is_lossless(f: Format) -> bool {
+    matches!(f, Format::Png | Format::Gif | Format::Bmp | Format::Qoi | Format::Pnm | Format::Tga | Format::Tiff)
 }
 
 fn encode_options(params: &ImageParams, src: Format, src_bytes: &[u8]) -> EncodeOptions {

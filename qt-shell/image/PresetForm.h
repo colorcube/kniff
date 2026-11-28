@@ -30,6 +30,7 @@ private:
     QCheckBox *m_setQuality;
     QSpinBox *m_quality;
     QCheckBox *m_progressive;
-    QCheckBox *m_strip;
+    QComboBox *m_metadata;
     QCheckBox *m_keepIcc;
+    QCheckBox *m_lossless;
 };

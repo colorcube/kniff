@@ -24,8 +24,8 @@ msgid "Resize image"
 msgstr "Grootte afbeelding wijzigen"
 
 #: kniff-image-cli
-msgid "Compress image"
-msgstr "Afbeelding comprimeren"
+msgid "Optimise image"
+msgstr "Afbeelding optimaliseren"
 
 #: kniff-image-cli
 msgid "Convert image"
@@ -56,28 +56,32 @@ msgid "Resize to 50 %"
 msgstr "Grootte wijzigen naar 50 %"
 
 #: kniff-image-cli
-msgid "Resize for sharing (1600 px, no metadata)"
-msgstr "Grootte wijzigen om te delen (1600 px, zonder metagegevens)"
-
-#: kniff-image-cli
 msgid "Resize for social media (1200 × 630)"
 msgstr "Grootte wijzigen voor sociale media (1200 × 630)"
 
 #: kniff-image-cli
-msgid "Compress: high quality (90)"
-msgstr "Comprimeren: hoge kwaliteit (90)"
+msgid "Optimise for e-mail"
+msgstr "Optimaliseren voor e-mail"
 
 #: kniff-image-cli
-msgid "Compress: medium quality (80)"
-msgstr "Comprimeren: gemiddelde kwaliteit (80)"
+msgid "Optimise for sharing"
+msgstr "Optimaliseren voor delen"
 
 #: kniff-image-cli
-msgid "Compress: small file (70)"
-msgstr "Comprimeren: klein bestand (70)"
+msgid "Optimise for websites"
+msgstr "Optimaliseren voor websites"
 
 #: kniff-image-cli
-msgid "Optimise for web"
-msgstr "Optimaliseren voor het web"
+msgid "Optimise for online galleries"
+msgstr "Optimaliseren voor online galerijen"
+
+#: kniff-image-cli
+msgid "Optimise for online galleries (without location)"
+msgstr "Optimaliseren voor online galerijen (zonder locatie)"
+
+#: kniff-image-cli
+msgid "Shrink losslessly"
+msgstr "Verliesvrij verkleinen"
 
 #: kniff-image-cli
 msgid "Convert to JPEG"
@@ -128,8 +132,8 @@ msgid "Resize…"
 msgstr "Grootte wijzigen…"
 
 #: kniff-image-cli
-msgid "Compress…"
-msgstr "Comprimeren…"
+msgid "Optimise…"
+msgstr "Optimaliseren…"
 
 #: kniff-image-cli
 msgid "Convert to…"
@@ -295,6 +299,10 @@ msgstr "Instellingen…"
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Al goed gecomprimeerd — het resultaat zou niet kleiner zijn"
 
+#: kniff-image-cli
+msgid "Lossless optimisation is only possible for JPEG and PNG"
+msgstr "Verliesvrije optimalisatie is alleen mogelijk voor JPEG en PNG"
+
 #: qt-shell/image/MetadataDialog.cpp:44
 msgid "Close"
 msgstr "Sluiten"
@@ -344,28 +352,48 @@ msgid "Rotate:"
 msgstr "Draaien:"
 
 #: qt-shell/image/PresetForm.cpp:88
+msgid "Automatic: JPEG for photos, PNG for graphics and transparency"
+msgstr "Automatisch: JPEG voor foto’s, PNG voor afbeeldingen met vlakken en transparantie"
+
+#: qt-shell/image/PresetForm.cpp:88
 msgid "Keep format"
 msgstr "Formaat behouden"
 
-#: qt-shell/image/PresetForm.cpp:89
+#: qt-shell/image/PresetForm.cpp:90
 msgid "Quality:"
 msgstr "Kwaliteit:"
 
-#: qt-shell/image/PresetForm.cpp:97
+#: qt-shell/image/PresetForm.cpp:98
 msgid "Progressive JPEG"
 msgstr "Progressieve JPEG"
 
-#: qt-shell/image/PresetForm.cpp:98
-msgid "Remove metadata (Exif, GPS, XMP, comments)"
-msgstr "Metagegevens verwijderen (Exif, GPS, XMP, commentaar)"
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Keep"
+msgstr "Behouden"
 
-#: qt-shell/image/PresetForm.cpp:99
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove all (Exif, GPS, XMP, comments)"
+msgstr "Alles verwijderen (Exif, GPS, XMP, opmerkingen)"
+
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove location (GPS)"
+msgstr "Locatie verwijderen (GPS)"
+
+#: qt-shell/image/PresetForm.cpp:101
 msgid "Keep colour profile"
 msgstr "Kleurprofiel behouden"
 
-#: qt-shell/image/PresetForm.cpp:100
+#: qt-shell/image/PresetForm.cpp:102
+msgid "Lossless only (JPEG and PNG; size, rotation and format stay)"
+msgstr "Alleen verliesvrij (JPEG en PNG; grootte, rotatie en formaat blijven)"
+
+#: qt-shell/image/PresetForm.cpp:103
 msgid "Format:"
 msgstr "Formaat:"
+
+#: qt-shell/image/PresetForm.cpp:106
+msgid "Metadata:"
+msgstr "Metadata:"
 
 #: qt-shell/image/main.cpp:17
 msgid "Resize, compress, convert and rotate images, remove metadata."

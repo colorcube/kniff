@@ -20,7 +20,7 @@ pub struct Group {
 
 pub const GROUPS: &[Group] = &[
     Group { id: "resize", title: "Resize image", icon: "transform-scale", custom: Some(("Resize…", "document-edit")) },
-    Group { id: "compress", title: "Compress image", icon: "archive-insert", custom: Some(("Compress…", "document-edit")) },
+    Group { id: "optimize", title: "Optimise image", icon: "archive-insert", custom: Some(("Optimise…", "document-edit")) },
     Group { id: "convert", title: "Convert image", icon: "document-export", custom: Some(("Convert to…", "document-edit")) },
     Group { id: "rotate", title: "Rotate image", icon: "object-rotate-right", custom: None },
     Group { id: "metadata", title: "Image metadata", icon: "exifinfo", custom: None },
@@ -75,8 +75,23 @@ fn long_edge(px: u32) -> ImageParams {
     ImageParams { resize: Some(ResizeMode::LongEdge { px }), ..ImageParams::default() }
 }
 
-fn quality(q: u8) -> ImageParams {
-    ImageParams { quality: Some(q), ..ImageParams::default() }
+/// Which metadata a purpose preset keeps.
+enum Meta {
+    None,
+    NoLocation,
+    All,
+}
+
+fn purpose(px: u32, format: OutFormat, quality: u8, meta: Meta) -> ImageParams {
+    ImageParams {
+        resize: Some(ResizeMode::LongEdge { px }),
+        format,
+        quality: Some(quality),
+        progressive: true,
+        strip_metadata: matches!(meta, Meta::None),
+        remove_gps: matches!(meta, Meta::NoLocation),
+        ..ImageParams::default()
+    }
 }
 
 fn format(f: OutFormat, q: Option<u8>) -> ImageParams {
@@ -102,19 +117,6 @@ pub fn default_presets() -> ImagePresetFile {
             "_50",
         ),
         preset(
-            "resize-share",
-            "resize",
-            "Resize for sharing (1600 px, no metadata)",
-            "document-send",
-            ImageParams {
-                resize: Some(ResizeMode::LongEdge { px: 1600 }),
-                quality: Some(80),
-                strip_metadata: true,
-                ..ImageParams::default()
-            },
-            "_share",
-        ),
-        preset(
             "resize-social",
             "resize",
             "Resize for social media (1200 × 630)",
@@ -122,17 +124,47 @@ pub fn default_presets() -> ImagePresetFile {
             ImageParams { resize: Some(ResizeMode::Cover { width: 1200, height: 630 }), ..ImageParams::default() },
             "_1200x630",
         ),
-        // Compress
-        preset("compress-90", "compress", "Compress: high quality (90)", "archive-insert", quality(90), "_q90"),
-        preset("compress-80", "compress", "Compress: medium quality (80)", "archive-insert", quality(80), "_q80"),
-        preset("compress-70", "compress", "Compress: small file (70)", "archive-insert", quality(70), "_q70"),
+        // Optimise for a purpose: size, format, quality and metadata together.
         preset(
-            "compress-web",
-            "compress",
-            "Optimise for web",
-            "globe",
-            ImageParams { quality: Some(82), progressive: true, strip_metadata: true, ..ImageParams::default() },
-            "_web",
+            "optimize-email",
+            "optimize",
+            "Optimise for e-mail",
+            "mail-attachment",
+            purpose(1600, OutFormat::Auto, 80, Meta::None),
+            "_email",
+        ),
+        preset(
+            "optimize-share",
+            "optimize",
+            "Optimise for sharing",
+            "document-send",
+            purpose(2048, OutFormat::Auto, 82, Meta::None),
+            "_share",
+        ),
+        preset("optimize-web", "optimize", "Optimise for websites", "globe", purpose(1920, OutFormat::Webp, 80, Meta::None), "_web"),
+        preset(
+            "optimize-gallery",
+            "optimize",
+            "Optimise for online galleries",
+            "camera-photo",
+            purpose(2560, OutFormat::Auto, 88, Meta::All),
+            "_gallery",
+        ),
+        preset(
+            "optimize-gallery-private",
+            "optimize",
+            "Optimise for online galleries (without location)",
+            "camera-photo",
+            purpose(2560, OutFormat::Auto, 88, Meta::NoLocation),
+            "_gallery_nogps",
+        ),
+        preset(
+            "optimize-lossless",
+            "optimize",
+            "Shrink losslessly",
+            "archive-insert",
+            ImageParams { lossless: true, strip_metadata: true, ..ImageParams::default() },
+            "_small",
         ),
         // Convert
         preset("convert-jpeg", "convert", "Convert to JPEG", "image-jpeg", format(OutFormat::Jpeg, None), ""),
@@ -233,5 +265,6 @@ pub fn msgids() -> Vec<String> {
     ids.extend(crate::info::MSGIDS.iter().map(|s| (*s).to_owned()));
     ids.push("Settings…".into());
     ids.push(crate::SKIPPED_NOT_SMALLER.into());
+    ids.push(crate::SKIPPED_LOSSLESS_FORMAT.into());
     ids
 }

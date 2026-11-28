@@ -24,8 +24,8 @@ msgid "Resize image"
 msgstr "Ŝanĝi bildgrandecon"
 
 #: kniff-image-cli
-msgid "Compress image"
-msgstr "Kunpremi bildon"
+msgid "Optimise image"
+msgstr "Optimumigi bildon"
 
 #: kniff-image-cli
 msgid "Convert image"
@@ -56,28 +56,32 @@ msgid "Resize to 50 %"
 msgstr "Ŝanĝi grandecon al 50 %"
 
 #: kniff-image-cli
-msgid "Resize for sharing (1600 px, no metadata)"
-msgstr "Ŝanĝi grandecon por kunhavigo (1600 px, sen metadatenoj)"
-
-#: kniff-image-cli
 msgid "Resize for social media (1200 × 630)"
 msgstr "Ŝanĝi grandecon por sociaj retoj (1200 × 630)"
 
 #: kniff-image-cli
-msgid "Compress: high quality (90)"
-msgstr "Kunpremi: alta kvalito (90)"
+msgid "Optimise for e-mail"
+msgstr "Optimumigi por retpoŝto"
 
 #: kniff-image-cli
-msgid "Compress: medium quality (80)"
-msgstr "Kunpremi: meza kvalito (80)"
+msgid "Optimise for sharing"
+msgstr "Optimumigi por kunhavigo"
 
 #: kniff-image-cli
-msgid "Compress: small file (70)"
-msgstr "Kunpremi: malgranda dosiero (70)"
+msgid "Optimise for websites"
+msgstr "Optimumigi por retejoj"
 
 #: kniff-image-cli
-msgid "Optimise for web"
-msgstr "Optimumigi por la reto"
+msgid "Optimise for online galleries"
+msgstr "Optimumigi por retaj galerioj"
+
+#: kniff-image-cli
+msgid "Optimise for online galleries (without location)"
+msgstr "Optimumigi por retaj galerioj (sen loko)"
+
+#: kniff-image-cli
+msgid "Shrink losslessly"
+msgstr "Malgrandigi senperde"
 
 #: kniff-image-cli
 msgid "Convert to JPEG"
@@ -128,8 +132,8 @@ msgid "Resize…"
 msgstr "Ŝanĝi grandecon…"
 
 #: kniff-image-cli
-msgid "Compress…"
-msgstr "Kunpremi…"
+msgid "Optimise…"
+msgstr "Optimumigi…"
 
 #: kniff-image-cli
 msgid "Convert to…"
@@ -295,6 +299,10 @@ msgstr "Agordoj…"
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Jam bone kunpremita — la rezulto ne estus pli malgranda"
 
+#: kniff-image-cli
+msgid "Lossless optimisation is only possible for JPEG and PNG"
+msgstr "Senperda optimumigo eblas nur por JPEG kaj PNG"
+
 #: qt-shell/image/MetadataDialog.cpp:44
 msgid "Close"
 msgstr "Fermi"
@@ -344,28 +352,48 @@ msgid "Rotate:"
 msgstr "Rotacii:"
 
 #: qt-shell/image/PresetForm.cpp:88
+msgid "Automatic: JPEG for photos, PNG for graphics and transparency"
+msgstr "Aŭtomate: JPEG por fotoj, PNG por grafikaĵoj kaj travidebleco"
+
+#: qt-shell/image/PresetForm.cpp:88
 msgid "Keep format"
 msgstr "Konservi formaton"
 
-#: qt-shell/image/PresetForm.cpp:89
+#: qt-shell/image/PresetForm.cpp:90
 msgid "Quality:"
 msgstr "Kvalito:"
 
-#: qt-shell/image/PresetForm.cpp:97
+#: qt-shell/image/PresetForm.cpp:98
 msgid "Progressive JPEG"
 msgstr "Progresema JPEG"
 
-#: qt-shell/image/PresetForm.cpp:98
-msgid "Remove metadata (Exif, GPS, XMP, comments)"
-msgstr "Forigi metadatenojn (Exif, GPS, XMP, komentoj)"
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Keep"
+msgstr "Konservi"
 
-#: qt-shell/image/PresetForm.cpp:99
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove all (Exif, GPS, XMP, comments)"
+msgstr "Forigi ĉion (Exif, GPS, XMP, komentoj)"
+
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove location (GPS)"
+msgstr "Forigi lokon (GPS)"
+
+#: qt-shell/image/PresetForm.cpp:101
 msgid "Keep colour profile"
 msgstr "Konservi kolorprofilon"
 
-#: qt-shell/image/PresetForm.cpp:100
+#: qt-shell/image/PresetForm.cpp:102
+msgid "Lossless only (JPEG and PNG; size, rotation and format stay)"
+msgstr "Nur senperde (JPEG kaj PNG; grandeco, turno kaj formato restas)"
+
+#: qt-shell/image/PresetForm.cpp:103
 msgid "Format:"
 msgstr "Formato:"
+
+#: qt-shell/image/PresetForm.cpp:106
+msgid "Metadata:"
+msgstr "Metadatenoj:"
 
 #: qt-shell/image/main.cpp:17
 msgid "Resize, compress, convert and rotate images, remove metadata."

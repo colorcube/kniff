@@ -9,7 +9,7 @@ Every tool is a separate package:
 
 | Package | What it does | Status |
 |---|---|---|
-| `kniff-image` | resize, compress, convert (JPEG, PNG, WebP, AVIF), rotate, show and remove metadata | first version |
+| `kniff-image` | optimise for e-mail, sharing, websites and online galleries (with or without location), shrink losslessly, resize, convert (JPEG, PNG, WebP, AVIF), rotate, show and remove metadata | first version |
 | `kniff-pdf` | merge (sorted or in your order), split, extract and rotate pages, compress (incl. scans to a few colours), export pages/images/text | first version |
 | `kniff-video` | compress (by quality or to a file size), convert to MP4, remove/extract audio — uses ffmpeg | first version |
 

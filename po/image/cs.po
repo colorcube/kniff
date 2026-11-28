@@ -24,8 +24,8 @@ msgid "Resize image"
 msgstr "Změnit velikost obrázku"
 
 #: kniff-image-cli
-msgid "Compress image"
-msgstr "Komprimovat obrázek"
+msgid "Optimise image"
+msgstr "Optimalizovat obrázek"
 
 #: kniff-image-cli
 msgid "Convert image"
@@ -56,28 +56,32 @@ msgid "Resize to 50 %"
 msgstr "Změnit velikost na 50 %"
 
 #: kniff-image-cli
-msgid "Resize for sharing (1600 px, no metadata)"
-msgstr "Změnit velikost pro sdílení (1600 px, bez metadat)"
-
-#: kniff-image-cli
 msgid "Resize for social media (1200 × 630)"
 msgstr "Změnit velikost pro sociální sítě (1200 × 630)"
 
 #: kniff-image-cli
-msgid "Compress: high quality (90)"
-msgstr "Komprimovat: vysoká kvalita (90)"
+msgid "Optimise for e-mail"
+msgstr "Optimalizovat pro e-mail"
 
 #: kniff-image-cli
-msgid "Compress: medium quality (80)"
-msgstr "Komprimovat: střední kvalita (80)"
+msgid "Optimise for sharing"
+msgstr "Optimalizovat pro sdílení"
 
 #: kniff-image-cli
-msgid "Compress: small file (70)"
-msgstr "Komprimovat: malý soubor (70)"
+msgid "Optimise for websites"
+msgstr "Optimalizovat pro webové stránky"
 
 #: kniff-image-cli
-msgid "Optimise for web"
-msgstr "Optimalizovat pro web"
+msgid "Optimise for online galleries"
+msgstr "Optimalizovat pro online galerie"
+
+#: kniff-image-cli
+msgid "Optimise for online galleries (without location)"
+msgstr "Optimalizovat pro online galerie (bez polohy)"
+
+#: kniff-image-cli
+msgid "Shrink losslessly"
+msgstr "Zmenšit bezztrátově"
 
 #: kniff-image-cli
 msgid "Convert to JPEG"
@@ -128,8 +132,8 @@ msgid "Resize…"
 msgstr "Změnit velikost…"
 
 #: kniff-image-cli
-msgid "Compress…"
-msgstr "Komprimovat…"
+msgid "Optimise…"
+msgstr "Optimalizovat…"
 
 #: kniff-image-cli
 msgid "Convert to…"
@@ -295,6 +299,10 @@ msgstr "Nastavení…"
 msgid "Already well compressed — the result would not be smaller"
 msgstr "Již dobře komprimováno — výsledek by nebyl menší"
 
+#: kniff-image-cli
+msgid "Lossless optimisation is only possible for JPEG and PNG"
+msgstr "Bezztrátová optimalizace je možná jen pro JPEG a PNG"
+
 #: qt-shell/image/MetadataDialog.cpp:44
 msgid "Close"
 msgstr "Zavřít"
@@ -344,28 +352,48 @@ msgid "Rotate:"
 msgstr "Otočit:"
 
 #: qt-shell/image/PresetForm.cpp:88
+msgid "Automatic: JPEG for photos, PNG for graphics and transparency"
+msgstr "Automaticky: JPEG pro fotografie, PNG pro grafiku a průhlednost"
+
+#: qt-shell/image/PresetForm.cpp:88
 msgid "Keep format"
 msgstr "Zachovat formát"
 
-#: qt-shell/image/PresetForm.cpp:89
+#: qt-shell/image/PresetForm.cpp:90
 msgid "Quality:"
 msgstr "Kvalita:"
 
-#: qt-shell/image/PresetForm.cpp:97
+#: qt-shell/image/PresetForm.cpp:98
 msgid "Progressive JPEG"
 msgstr "Progresivní JPEG"
 
-#: qt-shell/image/PresetForm.cpp:98
-msgid "Remove metadata (Exif, GPS, XMP, comments)"
-msgstr "Odstranit metadata (Exif, GPS, XMP, komentáře)"
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Keep"
+msgstr "Ponechat"
 
-#: qt-shell/image/PresetForm.cpp:99
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove all (Exif, GPS, XMP, comments)"
+msgstr "Odstranit vše (Exif, GPS, XMP, komentáře)"
+
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove location (GPS)"
+msgstr "Odstranit polohu (GPS)"
+
+#: qt-shell/image/PresetForm.cpp:101
 msgid "Keep colour profile"
 msgstr "Zachovat barevný profil"
 
-#: qt-shell/image/PresetForm.cpp:100
+#: qt-shell/image/PresetForm.cpp:102
+msgid "Lossless only (JPEG and PNG; size, rotation and format stay)"
+msgstr "Jen bezztrátově (JPEG a PNG; velikost, otočení a formát zůstanou)"
+
+#: qt-shell/image/PresetForm.cpp:103
 msgid "Format:"
 msgstr "Formát:"
+
+#: qt-shell/image/PresetForm.cpp:106
+msgid "Metadata:"
+msgstr "Metadata:"
 
 #: qt-shell/image/main.cpp:17
 msgid "Resize, compress, convert and rotate images, remove metadata."

@@ -24,8 +24,8 @@ msgid "Resize image"
 msgstr "調整影像大小"
 
 #: kniff-image-cli
-msgid "Compress image"
-msgstr "壓縮影像"
+msgid "Optimise image"
+msgstr "最佳化影像"
 
 #: kniff-image-cli
 msgid "Convert image"
@@ -56,28 +56,32 @@ msgid "Resize to 50 %"
 msgstr "調整大小為 50 %"
 
 #: kniff-image-cli
-msgid "Resize for sharing (1600 px, no metadata)"
-msgstr "調整大小以便分享（1600 px，無中繼資料）"
-
-#: kniff-image-cli
 msgid "Resize for social media (1200 × 630)"
 msgstr "調整為社群媒體尺寸（1200 × 630）"
 
 #: kniff-image-cli
-msgid "Compress: high quality (90)"
-msgstr "壓縮：高品質（90）"
+msgid "Optimise for e-mail"
+msgstr "為電子郵件最佳化"
 
 #: kniff-image-cli
-msgid "Compress: medium quality (80)"
-msgstr "壓縮：中等品質（80）"
+msgid "Optimise for sharing"
+msgstr "為分享最佳化"
 
 #: kniff-image-cli
-msgid "Compress: small file (70)"
-msgstr "壓縮：小檔案（70）"
+msgid "Optimise for websites"
+msgstr "為網站最佳化"
 
 #: kniff-image-cli
-msgid "Optimise for web"
-msgstr "針對網頁最佳化"
+msgid "Optimise for online galleries"
+msgstr "為線上相簿最佳化"
+
+#: kniff-image-cli
+msgid "Optimise for online galleries (without location)"
+msgstr "為線上相簿最佳化（不含位置）"
+
+#: kniff-image-cli
+msgid "Shrink losslessly"
+msgstr "無損縮小"
 
 #: kniff-image-cli
 msgid "Convert to JPEG"
@@ -128,8 +132,8 @@ msgid "Resize…"
 msgstr "調整大小…"
 
 #: kniff-image-cli
-msgid "Compress…"
-msgstr "壓縮…"
+msgid "Optimise…"
+msgstr "最佳化…"
 
 #: kniff-image-cli
 msgid "Convert to…"
@@ -295,6 +299,10 @@ msgstr "設定…"
 msgid "Already well compressed — the result would not be smaller"
 msgstr "已充分壓縮 — 結果不會更小"
 
+#: kniff-image-cli
+msgid "Lossless optimisation is only possible for JPEG and PNG"
+msgstr "無損最佳化僅支援 JPEG 和 PNG"
+
 #: qt-shell/image/MetadataDialog.cpp:44
 msgid "Close"
 msgstr "關閉"
@@ -344,28 +352,48 @@ msgid "Rotate:"
 msgstr "旋轉："
 
 #: qt-shell/image/PresetForm.cpp:88
+msgid "Automatic: JPEG for photos, PNG for graphics and transparency"
+msgstr "自動：相片用 JPEG，圖形和透明影像用 PNG"
+
+#: qt-shell/image/PresetForm.cpp:88
 msgid "Keep format"
 msgstr "保留格式"
 
-#: qt-shell/image/PresetForm.cpp:89
+#: qt-shell/image/PresetForm.cpp:90
 msgid "Quality:"
 msgstr "品質："
 
-#: qt-shell/image/PresetForm.cpp:97
+#: qt-shell/image/PresetForm.cpp:98
 msgid "Progressive JPEG"
 msgstr "漸進式 JPEG"
 
-#: qt-shell/image/PresetForm.cpp:98
-msgid "Remove metadata (Exif, GPS, XMP, comments)"
-msgstr "移除中繼資料（Exif、GPS、XMP、註解）"
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Keep"
+msgstr "保留"
 
-#: qt-shell/image/PresetForm.cpp:99
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove all (Exif, GPS, XMP, comments)"
+msgstr "全部移除（Exif、GPS、XMP、註解）"
+
+#: qt-shell/image/PresetForm.cpp:100
+msgid "Remove location (GPS)"
+msgstr "移除位置（GPS）"
+
+#: qt-shell/image/PresetForm.cpp:101
 msgid "Keep colour profile"
 msgstr "保留色彩描述檔"
 
-#: qt-shell/image/PresetForm.cpp:100
+#: qt-shell/image/PresetForm.cpp:102
+msgid "Lossless only (JPEG and PNG; size, rotation and format stay)"
+msgstr "僅無損（JPEG 和 PNG；尺寸、旋轉和格式不變）"
+
+#: qt-shell/image/PresetForm.cpp:103
 msgid "Format:"
 msgstr "格式："
+
+#: qt-shell/image/PresetForm.cpp:106
+msgid "Metadata:"
+msgstr "中繼資料："
 
 #: qt-shell/image/main.cpp:17
 msgid "Resize, compress, convert and rotate images, remove metadata."

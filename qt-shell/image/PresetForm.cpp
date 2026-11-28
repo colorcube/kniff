@@ -15,7 +15,7 @@ namespace {
 // Values of the serde enums in kniff-image-ops/src/params.rs.
 const char *const kResizeModes[] = {"", "long-edge", "percent", "fit", "cover"};
 const char *const kTransforms[] = {"", "auto", "rotate90", "rotate180", "rotate270", "flip-horizontal", "flip-vertical"};
-const char *const kFormats[] = {"keep", "jpeg", "png", "webp", "avif"};
+const char *const kFormats[] = {"keep", "auto", "jpeg", "png", "webp", "avif"};
 
 template<size_t N>
 int indexOf(const char *const (&values)[N], const QString &v)
@@ -85,7 +85,8 @@ ImagePresetForm::ImagePresetForm(Mode mode, const QJsonArray &groups, QWidget *p
     auto *file = new QGroupBox(TR("File"), this);
     auto *ff = new QFormLayout(file);
     m_format = new QComboBox(file);
-    m_format->addItems({TR("Keep format"), QStringLiteral("JPEG"), QStringLiteral("PNG"), QStringLiteral("WebP"), QStringLiteral("AVIF")});
+    m_format->addItems({TR("Keep format"), TR("Automatic: JPEG for photos, PNG for graphics and transparency"), QStringLiteral("JPEG"),
+                        QStringLiteral("PNG"), QStringLiteral("WebP"), QStringLiteral("AVIF")});
     m_setQuality = new QCheckBox(TR("Quality:"), file);
     m_quality = new QSpinBox(file);
     m_quality->setRange(1, 100);
@@ -95,20 +96,23 @@ ImagePresetForm::ImagePresetForm(Mode mode, const QJsonArray &groups, QWidget *p
     qRow->addWidget(m_quality);
     qRow->addStretch();
     m_progressive = new QCheckBox(TR("Progressive JPEG"), file);
-    m_strip = new QCheckBox(TR("Remove metadata (Exif, GPS, XMP, comments)"), file);
+    m_metadata = new QComboBox(file);
+    m_metadata->addItems({TR("Keep"), TR("Remove location (GPS)"), TR("Remove all (Exif, GPS, XMP, comments)")});
     m_keepIcc = new QCheckBox(TR("Keep colour profile"), file);
+    m_lossless = new QCheckBox(TR("Lossless only (JPEG and PNG; size, rotation and format stay)"), file);
     ff->addRow(TR("Format:"), m_format);
     ff->addRow(QString(), qRow);
     ff->addRow(QString(), m_progressive);
-    ff->addRow(QString(), m_strip);
+    ff->addRow(TR("Metadata:"), m_metadata);
     ff->addRow(QString(), m_keepIcc);
+    ff->addRow(QString(), m_lossless);
     contentLayout()->addWidget(file);
 
-    for (QComboBox *c : {m_resizeMode, m_transform, m_format})
+    for (QComboBox *c : {m_resizeMode, m_transform, m_format, m_metadata})
         connect(c, &QComboBox::currentIndexChanged, this, &ImagePresetForm::emitChanged);
     for (QSpinBox *s : {m_size1, m_size2, m_quality})
         connect(s, &QSpinBox::valueChanged, this, &ImagePresetForm::emitChanged);
-    for (QCheckBox *c : {m_upscale, m_setQuality, m_progressive, m_strip, m_keepIcc})
+    for (QCheckBox *c : {m_upscale, m_setQuality, m_progressive, m_keepIcc, m_lossless})
         connect(c, &QCheckBox::toggled, this, &ImagePresetForm::emitChanged);
     finishLayout();
 }
@@ -137,7 +141,8 @@ void ImagePresetForm::loadParams(const QJsonObject &p)
     if (q.isDouble())
         m_quality->setValue(q.toInt());
     m_progressive->setChecked(p.value(QStringLiteral("progressive")).toBool());
-    m_strip->setChecked(p.value(QStringLiteral("strip_metadata")).toBool());
+    m_metadata->setCurrentIndex(p.value(QStringLiteral("strip_metadata")).toBool() ? 2 : p.value(QStringLiteral("remove_gps")).toBool() ? 1 : 0);
+    m_lossless->setChecked(p.value(QStringLiteral("lossless")).toBool());
     m_keepIcc->setChecked(p.value(QStringLiteral("keep_icc")).toBool(true));
 }
 
@@ -164,7 +169,9 @@ QJsonObject ImagePresetForm::storeParams(QJsonObject p) const
     p.insert(QStringLiteral("format"), QLatin1String(kFormats[m_format->currentIndex()]));
     p.insert(QStringLiteral("quality"), m_setQuality->isChecked() ? QJsonValue(m_quality->value()) : QJsonValue(QJsonValue::Null));
     p.insert(QStringLiteral("progressive"), m_progressive->isChecked());
-    p.insert(QStringLiteral("strip_metadata"), m_strip->isChecked());
+    p.insert(QStringLiteral("strip_metadata"), m_metadata->currentIndex() == 2);
+    p.insert(QStringLiteral("remove_gps"), m_metadata->currentIndex() == 1);
+    p.insert(QStringLiteral("lossless"), m_lossless->isChecked());
     p.insert(QStringLiteral("keep_icc"), m_keepIcc->isChecked());
     return p;
 }
@@ -172,13 +179,18 @@ QJsonObject ImagePresetForm::storeParams(QJsonObject p) const
 void ImagePresetForm::updateEnabled()
 {
     const int rm = m_resizeMode->currentIndex();
-    m_size1->setEnabled(rm != 0);
+    const bool lossy = !m_lossless->isChecked();
+    for (QWidget *w : {static_cast<QWidget *>(m_resizeMode), static_cast<QWidget *>(m_transform), static_cast<QWidget *>(m_format),
+                       static_cast<QWidget *>(m_setQuality), static_cast<QWidget *>(m_progressive)})
+        w->setEnabled(lossy);
+    m_size1->setEnabled(lossy && rm != 0);
     m_size1->setSuffix(rm == 2 ? QStringLiteral(" %") : QStringLiteral(" px"));
     const bool box = rm == 3 || rm == 4;
     m_times->setVisible(box);
     m_size2->setVisible(box);
     m_size2->setSuffix(QStringLiteral(" px"));
-    m_upscale->setEnabled(rm != 0);
-    m_quality->setEnabled(m_setQuality->isChecked());
-    m_keepIcc->setEnabled(m_strip->isChecked());
+    m_size2->setEnabled(lossy);
+    m_upscale->setEnabled(lossy && rm != 0);
+    m_quality->setEnabled(lossy && m_setQuality->isChecked());
+    m_keepIcc->setEnabled(m_metadata->currentIndex() == 2);
 }
