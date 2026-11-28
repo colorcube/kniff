@@ -1,6 +1,6 @@
 # Kniff
 
-This is a collection of KDE service menus with tools for **Images**, **PDF** files and **Videos**.
+This is a collection of KDE Dolphin service menus with tools for **Images**, **PDF** files and **Videos**.
 
 Instead of shell scripts that call ImageMagick and friends, every menu entry runs a small native
 program: a Rust core with a Qt6 shell. All tools have a setup app where you can **define your own functions without coding**.
