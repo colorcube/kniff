@@ -3,15 +3,35 @@
 Small tools for Dolphin's context menu (KDE Plasma 6). Instead of shell scripts that call ImageMagick
 and friends, every menu entry runs a small native program: a Rust core with a Qt6 shell.
 
-For all toolare installation packages provided (de, rpm). The goal ist that the installation ist as smooth as possible (where other service menus are often hard to install because of the dependencies). If an installation packe for your distro is missing feel free to file an issue.
-
-Every tool is a separate package:
+Every tool is a separate package, so you install only what you need:
 
 | Package | What it does | Status |
 |---|---|---|
 | `kniff-image` | optimise for e-mail, sharing, websites and online galleries (with or without location), shrink losslessly, resize, convert (JPEG, PNG, WebP, AVIF), rotate, show and remove metadata | first version |
 | `kniff-pdf` | merge (sorted or in your order), split, extract and rotate pages, compress (incl. scans to a few colours), export pages/images/text | first version |
 | `kniff-video` | compress (by quality or to a file size), convert to MP4, remove/extract audio — uses ffmpeg | first version |
+
+![Settings of kniff-image: presets grouped by task, each with its own icon](docs/screenshots/image-settings.png)
+
+## Installation
+
+Many service menus are hard to install because of their dependencies. kniff comes as ready-made
+packages that pull in everything they need. Download them from the
+[releases](https://github.com/colorcube/kniff/releases) page:
+
+```sh
+sudo apt install ./kniff-image_*_amd64.deb                          # Debian 12+, Ubuntu 24.04+
+sudo dnf install ./kniff-image-*.x86_64.rpm                         # Fedora 44+
+sudo zypper install --allow-unsigned-rpm ./kniff-image-*.x86_64.rpm # openSUSE Tumbleweed, Leap 16
+```
+
+The same goes for `kniff-pdf` and `kniff-video`; aarch64 packages are there too. The entries
+show up in Dolphin's context menu right away (or after restarting Dolphin).
+
+kniff-video uses the distribution's ffmpeg. Fedora's `ffmpeg-free` and openSUSE's ffmpeg work; the
+full ffmpeg from RPM Fusion or Packman (with x264) gives smaller files at the same quality.
+
+Packages for your distribution missing? Please [open an issue](https://github.com/colorcube/kniff/issues).
 
 ## How it works
 
@@ -25,7 +45,11 @@ Every tool is a separate package:
 * All entries are presets you can edit. Start the tool without arguments, or use
   **Settings…** at the bottom of a submenu. Saving writes your own service menu into
   `~/.local/share/kio/servicemenus/`, which replaces the packaged one. "Restore defaults" removes it.
-* Presets live in `~/.config/kniff/image.toml`.
+* Presets live in `~/.config/kniff/` (`image.toml`, `pdf.toml`, `video.toml`).
+
+| A preset run with options (here "Optimise…") | Merging PDFs in your own order |
+|---|---|
+| ![Optimise dialog: size, automatic format, quality, metadata](docs/screenshots/image-optimise.png) | ![Merge dialog with a reorderable file list](docs/screenshots/pdf-merge.png) |
 
 Command line (scripts, tests):
 
