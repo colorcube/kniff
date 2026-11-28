@@ -1,17 +1,82 @@
-# kniff
+# Kniff
 
-Small tools for Dolphin's context menu (KDE Plasma 6). Instead of shell scripts that call ImageMagick
-and friends, every menu entry runs a small native program: a Rust core with a Qt6 shell.
+This is a collection of KDE service menus with tools for **Images**, **PDF** files and **Videos**.
 
-Every tool is a separate package, so you install only what you need:
+Instead of shell scripts that call ImageMagick and friends, every menu entry runs a small native
+program: a Rust core with a Qt6 shell. All tools have a setup app where you can **define your own functions without coding**.
 
-| Package | What it does | Status |
-|---|---|---|
-| `kniff-image` | optimise for e-mail, sharing, websites and online galleries (with or without location), shrink losslessly, resize, convert (JPEG, PNG, WebP, AVIF), rotate, show and remove metadata | first version |
-| `kniff-pdf` | merge (sorted or in your order), split, extract and rotate pages, compress (incl. scans to a few colours), export pages/images/text | first version |
-| `kniff-video` | compress (by quality or to a file size), convert to MP4, remove/extract audio — uses ffmpeg | first version |
+Every tool is a separate package, so you install only what you need.
 
-![Settings of kniff-image: presets grouped by task, each with its own icon](docs/screenshots/image-settings.png)
+## Kniff Image
+
+Get pictures ready for e-mail, messengers, websites and online galleries in one click: the right
+size, format and quality together, with the metadata you want to share and nothing more. No
+ImageMagick needed.
+
+* **Optimise for** e-mail, sharing, websites (WebP) and online galleries, with or without the
+  location. The format is picked automatically: JPEG for photos, PNG for graphics and transparency.
+* **Shrink losslessly:** removes metadata from JPEG without re-encoding and recompresses PNG.
+* **Resize** to 800, 1280 or 1920 px, to 50 %, or to 1200 × 630 for social media.
+* **Convert** to JPEG, PNG, WebP or AVIF. Reads HEIC, TIFF, BMP, GIF, QOI and more.
+* **Rotate and mirror**, or straighten using the Exif orientation.
+* **Show metadata** (camera, lens, exposure, date, location) and **remove all metadata**.
+
+<table>
+  <tr>
+    <th>Context menu</th>
+    <th>Setup app</th>
+  </tr>
+  <tr>
+    <td valign="top" width="44%"><img src="docs/screenshots/image-menu.png" alt="The &quot;Image tools&quot; submenu in Dolphin's context menu"></td>
+    <td valign="top"><img src="docs/screenshots/image-settings.png" alt="The setup app of kniff-image: presets grouped by task, each with its own icon"></td>
+  </tr>
+</table>
+
+## Kniff PDF
+
+Everyday PDF work without opening an editor: put files together, take pages out, and make big
+scans small enough to send.
+
+* **Merge** into one PDF, sorted by name the way Dolphin shows them ("Part 2" before "Part 10"),
+  or in your own order with **Merge…**.
+* **Split** into single pages and **extract pages** (`1-3, 5`, `8-`, `odd`, `even`, `last`).
+* **Rotate** pages by 90° or 180° without touching their content.
+* **Compress** for printing (images at 150 dpi) or for the screen (96 dpi).
+* **Compress scans** to black and white, 8 colours or JPEG. Only scanned pages are changed; text
+  pages and an OCR text layer stay as they are. A noisy 5.6 MB scan becomes 0.26 MB in black and white.
+* **Export** pages as PNG or JPEG, extract the embedded images or the text.
+
+<table>
+  <tr>
+    <th>Context menu</th>
+    <th>Setup app</th>
+  </tr>
+  <tr>
+    <td valign="top" width="44%"><img src="docs/screenshots/pdf-menu.png" alt="The &quot;PDF tools&quot; submenu in Dolphin's context menu"></td>
+    <td valign="top"><img src="docs/screenshots/pdf-settings.png" alt="The setup app of kniff-pdf: presets grouped by task, each with its own icon"></td>
+  </tr>
+</table>
+
+## Kniff Video
+
+Make videos small enough to share, or reach a size limit exactly. Uses ffmpeg.
+
+* **Compress for sharing** (720p, small) or **with good quality** (1080p).
+* **Compress to 25 MB or 10 MB**: two passes aim at the size, for mail and messenger limits.
+* **Compress with H.265** (1080p, about half the size).
+* **Convert to MP4** that plays everywhere (H.264/AAC).
+* **Remove the audio** track or **extract** it without re-encoding.
+
+<table>
+  <tr>
+    <th>Context menu</th>
+    <th>Setup app</th>
+  </tr>
+  <tr>
+    <td valign="top" width="44%"><img src="docs/screenshots/video-menu.png" alt="The &quot;Video tools&quot; submenu in Dolphin's context menu"></td>
+    <td valign="top"><img src="docs/screenshots/video-settings.png" alt="The setup app of kniff-video: presets grouped by task, each with its own icon"></td>
+  </tr>
+</table>
 
 ## Installation
 
